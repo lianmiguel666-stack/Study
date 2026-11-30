@@ -33,4 +33,4 @@ Republicado após a Retificação nº 4 (DOE nº 192, de 15/10/2026). Execução
 
 ## Conteúdo programático
 
-A lista completa de tópicos por cargo (Anexo II) está codificada no app, nas constantes `PT`, `RL`, `INF`, `LEG` e `ESP` de `app/index.html`.
+A lista completa de tópicos por cargo (Anexo II) está codificada no app, nas constantes `PT`, `RL`, `INF`, `LEG` e `ESP` de `index.html`.
