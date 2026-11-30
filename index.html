@@ -8,7 +8,6 @@
 </head>
 <body>
 <title>Estudos Curitiba 2026</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -221,7 +220,6 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
   <button class="tab" role="tab" id="t-questoes" aria-selected="true" data-v="questoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Questões</button>
   <button class="tab" role="tab" id="t-simulado" aria-selected="false" data-v="simulado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Simulado</button>
   <button class="tab" role="tab" id="t-podcast" aria-selected="false" data-v="podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Podcast</button>
-  <button class="tab ai-only" role="tab" id="t-diarias" aria-selected="false" data-v="diarias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Do dia</button>
   <button class="tab" role="tab" id="t-desempenho" aria-selected="false" data-v="desempenho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Desempenho</button>
 </nav></div></div>
 
@@ -232,18 +230,12 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 <section id="v-questoes">
   <div class="panel">
     <h2>Treinar por tópico</h2>
-    <p class="lede">Escolha uma área e um tópico do conteúdo programático (Anexo II). As questões seguem o formato da prova: 5 alternativas (A a E), uma correta, com correção comentada.</p>
+    <p class="lede">Escolha a área e responda. As questões seguem o formato da prova: 5 alternativas (A a E), uma correta, com correção comentada.</p>
     <div class="row" style="margin-top:14px">
       <div class="field"><label for="area">Área</label><select id="area"></select></div>
-      <div class="field" style="flex-basis:320px"><label for="topico">Tópico do edital</label><select id="topico"></select></div>
     </div>
     <div class="row" style="margin-top:10px">
-      <div class="field" style="flex:0 1 160px"><label for="nivel">Dificuldade</label>
-        <select id="nivel"><option value="médio">Médio</option><option value="fácil">Fácil</option><option value="difícil">Difícil</option></select></div>
-      <div class="field" style="flex:0 1 120px"><label for="qtd">Quantidade</label>
-        <select id="qtd"><option>3</option><option selected>5</option><option>10</option></select></div>
-      <button class="btn ai-only" id="gerar">Gerar questões com IA</button>
-      <button class="btn ghost" id="banco">Ver questões do banco</button>
+      <button class="btn" id="banco">Embaralhar questões</button>
     </div>
     <p class="status" id="gstatus"></p>
   </div>
@@ -277,7 +269,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
         <span class="eyebrow">Podcast de revisão · Rafa e Bia</span>
         <h3 id="ptitle">Princípios da Administração Pública</h3>
         <div class="prog"><i id="pfill"></i></div>
-        <div class="pmeta"><span id="ppos">Fala 1 de 8</span><span id="peng">Toque no play para ouvir</span></div>
+        <div class="pmeta"><span id="ppos">Fala 1 de 8</span><span id="peng">Voz do aparelho</span></div>
       </div>
     </div>
     <div class="ctrls">
@@ -286,25 +278,10 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
       <button class="iconbtn" id="pstop" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
       <label class="note" for="pvel" style="margin-left:6px">Velocidade</label>
       <select id="pvel"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select>
-      <label class="note" for="pengsel">Voz</label>
-      <select id="pengsel"><option value="auto" selected>Automática</option><option value="claude">Voz do Claude</option><option value="browser">Voz do aparelho</option></select>
     </div>
     <p class="status" id="pstatus" role="status"></p>
     <button class="btn ghost" id="ptest" type="button" style="align-self:flex-start;margin-top:8px">Testar o som</button>
     <div class="eplist" id="eplist" aria-label="Episódios"></div>
-  </div>
-
-  <div class="panel ai-only">
-    <h3>Criar um episódio novo</h3>
-    <p class="lede">Escolha o tópico do edital e a IA escreve o roteiro. Depois é só apertar o play.</p>
-    <div class="row" style="margin-top:14px">
-      <div class="field"><label for="parea">Área</label><select id="parea"></select></div>
-      <div class="field" style="flex-basis:320px"><label for="ptopico">Tópico</label><select id="ptopico"></select></div>
-      <div class="field" style="flex:0 1 170px"><label for="pdur">Duração</label>
-        <select id="pdur"><option value="curto">Curto (~3 min)</option><option value="medio" selected>Médio (~6 min)</option><option value="longo">Longo (~10 min)</option></select></div>
-      <button class="btn" id="pgen" type="button">Criar episódio</button>
-    </div>
-    <p class="status" id="pgstatus"></p>
   </div>
 
   <div class="panel">
@@ -312,16 +289,6 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
     <p class="note" style="margin:4px 0 0">Toque em uma fala para ouvir a partir dela.</p>
     <div class="script" id="pscript"></div>
   </div>
-</section>
-
-<!-- DIÁRIAS -->
-<section id="v-diarias" hidden>
-  <div class="panel">
-    <h2>Questões do dia</h2>
-    <p class="lede">Todo dia uma nova rodada de questões aparece aqui, misturando as áreas da prova. As mesmas questões também podem chegar no seu e-mail.</p>
-    <p class="status" id="dstatus">Carregando…</p>
-  </div>
-  <div id="dlist" class="qstack"></div>
 </section>
 
 <!-- DESEMPENHO -->
@@ -402,16 +369,51 @@ const SEED=[
 {c:"AA",a:"esp",t:"Correspondência comercial e redação oficial",s:"Segundo o Manual de Redação da Presidência da República, em uma comunicação oficial dirigida ao Prefeito Municipal, o pronome de tratamento adequado é:",o:["Vossa Senhoria","Vossa Magnificência","Vossa Excelência","Vossa Eminência","Vossa Santidade"],r:2,e:"Prefeitos, assim como governadores, deputados e juízes, recebem o tratamento Vossa Excelência. Vossa Senhoria é usado para as demais autoridades e particulares; Vossa Magnificência, para reitores; Vossa Eminência, para cardeais."},
 {c:"AA",a:"esp",t:"Planejamento, organização, direção e controle",s:"A função administrativa que consiste em acompanhar e medir os resultados alcançados, compará-los com o que foi planejado e corrigir desvios é a função de:",o:["planejamento","organização","direção","controle","coordenação"],r:3,e:"No ciclo PODC, controle é medir o desempenho, comparar com os objetivos e corrigir. Planejamento define objetivos e meios; organização distribui tarefas e recursos; direção conduz e motiva as pessoas."},
 {c:"AA",a:"esp",t:"Bens públicos",s:"A característica dos bens públicos que impede que eles sejam adquiridos por usucapião é a:",o:["alienabilidade","impenhorabilidade","imprescritibilidade","não onerabilidade","inalienabilidade absoluta"],r:2,e:"Imprescritibilidade significa que os bens públicos não podem ser adquiridos por usucapião (CF, arts. 183, § 3º, e 191, parágrafo único). Impenhorabilidade impede que sejam penhorados; não onerabilidade impede que sejam dados em garantia."},
+{c:"*",a:"pt",t:"Ortografia: acentuação, letra e fonema, sílaba, encontros vocálicos e consonantais, dígrafos",s:"Assinale a alternativa cuja palavra é acentuada pela mesma regra de “público”.",o:["café","lâmpada","fácil","saúde","também"],r:1,e:"“Público” e “lâmpada” são proparoxítonas, e todas as proparoxítonas são acentuadas. “Café” e “também” são oxítonas; “fácil” é paroxítona terminada em L; “saúde” leva acento pela regra do hiato."},
+{c:"*",a:"pt",t:"Coesão e coerência textual",s:"Em “Os servidores chegaram cedo; contudo, o atendimento atrasou”, o conector “contudo” estabelece entre as orações uma relação de:",o:["causa","conclusão","oposição","explicação","condição"],r:2,e:"“Contudo” é conjunção adversativa, como “mas”, “porém” e “entretanto”: indica oposição ou quebra de expectativa. Conclusão seria “portanto”; causa, “porque”; condição, “se”."},
+{c:"*",a:"pt",t:"Concordância nominal e verbal",s:"Assinale a alternativa CORRETA quanto à concordância nominal.",o:["Seguem anexo os documentos solicitados.","Elas mesmo resolveram o problema.","“Obrigado”, disse a servidora ao cidadão.","É proibida a entrada de pessoas estranhas ao serviço.","As salas estavam bastante cheia."],r:3,e:"Com artigo, “proibida” concorda com “a entrada”. Sem artigo ficaria “É proibido entrada”. As demais deveriam ser: “seguem anexos os documentos”, “elas mesmas”, “obrigada” (dito por mulher) e “bastante cheias”."},
+{c:"*",a:"pt",t:"Gêneros e tipologias textuais",s:"Um manual com o passo a passo para abrir um protocolo no sistema da prefeitura pertence predominantemente ao tipo textual:",o:["narrativo","descritivo","dissertativo-argumentativo","injuntivo","expositivo"],r:3,e:"O texto injuntivo (ou instrucional) orienta o leitor a fazer algo, geralmente com verbos no imperativo: receitas, manuais, bulas e regulamentos. O narrativo conta fatos; o descritivo caracteriza; o dissertativo-argumentativo defende uma tese."},
+{c:"*",a:"pt",t:"Comunicação, linguagem e variações linguísticas",s:"As diferenças de vocabulário e de pronúncia entre os falantes de Curitiba e de Recife são exemplos de variação:",o:["histórica (diacrônica)","regional (diatópica)","social (diastrática)","situacional (diafásica)","estilística individual"],r:1,e:"A variação diatópica, ou regional, ocorre conforme o lugar. A diacrônica muda com o tempo; a diastrática, com o grupo social; a diafásica, com a situação de comunicação (formal ou informal)."},
+{c:"*",a:"pt",t:"Funções sintáticas",s:"Na oração “Os candidatos aguardavam o resultado”, o termo “o resultado” exerce a função de:",o:["sujeito","objeto direto","objeto indireto","predicativo do sujeito","adjunto adverbial"],r:1,e:"“Aguardar” é verbo transitivo direto: quem aguarda, aguarda algo, sem preposição. O complemento sem preposição é o objeto direto. O sujeito é “os candidatos”."},
+{c:"*",a:"rl",t:"Regra de três simples e composta",s:"Quatro servidores digitalizam um arquivo em 15 dias. Mantido o mesmo ritmo, em quantos dias seis servidores fariam o mesmo trabalho?",o:["8","10","12","18","22,5"],r:1,e:"Grandezas inversamente proporcionais: mais servidores, menos dias. 4 × 15 = 6 × x, então x = 60 ÷ 6 = 10 dias. A alternativa E (22,5) é o erro de montar a regra de três como direta."},
+{c:"*",a:"rl",t:"Grandezas proporcionais, razão e proporção",s:"Em uma sala de treinamento há 12 homens e 18 mulheres. A razão entre o número de homens e o número de mulheres é:",o:["2/5","3/2","2/3","3/5","1/2"],r:2,e:"Razão homens/mulheres = 12/18, que simplificada por 6 dá 2/3. Cuidado com 2/5, que é a razão entre homens e o total de pessoas (12/30)."},
+{c:"*",a:"rl",t:"Probabilidade: espaço amostral, evento, eventos dependentes e independentes, união e interseção",s:"Ao lançar um dado comum, de seis faces numeradas de 1 a 6, qual a probabilidade de sair um número par ou o número 5?",o:["1/6","1/3","1/2","2/3","5/6"],r:3,e:"Pares: 2, 4 e 6 (3 casos). Mais o 5, que não é par: 4 casos favoráveis em 6 possíveis. P = 4/6 = 2/3. Como os eventos não têm interseção, basta somar: 3/6 + 1/6."},
+{c:"*",a:"rl",t:"Estatística: média, moda e mediana",s:"Em um processo seletivo interno, a prova teórica tem peso 2 e a prática, peso 1. Um servidor tirou 6 na teórica e 9 na prática. Sua média ponderada é:",o:["6,5","7,0","7,5","8,0","8,5"],r:1,e:"Média ponderada = (6 × 2 + 9 × 1) ÷ (2 + 1) = 21 ÷ 3 = 7,0. A média simples seria 7,5 (alternativa C), que ignora os pesos."},
+{c:"*",a:"rl",t:"Noções de direção (norte, sul, leste, oeste, esquerda, direita)",s:"Uma pessoa está de frente para o norte. Ela gira 90° para a direita e, em seguida, 180°. Para qual direção ela fica de frente?",o:["Norte","Sul","Leste","Oeste","Nordeste"],r:3,e:"De frente para o norte, girar 90° à direita leva ao leste. Girar mais 180° inverte a direção: do leste para o oeste."},
+{c:"*",a:"rl",t:"Matemática financeira: sistema monetário, porcentagem, juros simples",s:"Um capital de R$ 5.000,00 rendeu R$ 600,00 de juros simples em 4 meses. A taxa mensal de juros foi de:",o:["1,2%","2,5%","3%","4%","12%"],r:2,e:"J = C × i × t, então 600 = 5.000 × i × 4, ou seja, i = 600 ÷ 20.000 = 0,03 = 3% ao mês. Os 12% (alternativa E) são a taxa do período inteiro, não a mensal."},
+{c:"*",a:"inf",t:"Conceitos de informática, hardware de entrada e saída, software",s:"Assinale a alternativa que apresenta um dispositivo exclusivamente de ENTRADA de dados.",o:["Monitor","Impressora","Teclado","Caixa de som","Projetor"],r:2,e:"O teclado só envia dados ao computador. Monitor, impressora, caixa de som e projetor são dispositivos de saída. Uma tela sensível ao toque ou um pen drive seriam dispositivos de entrada e saída."},
+{c:"*",a:"inf",t:"Segurança de dados",s:"Qual prática aumenta de forma mais eficaz a segurança de acesso a uma conta de e-mail institucional?",o:["Usar a data de nascimento como senha.","Anotar a senha em um papel colado no monitor.","Ativar a verificação em duas etapas.","Usar a mesma senha em todos os sites.","Compartilhar a senha apenas com colegas de setor."],r:2,e:"A verificação em duas etapas exige, além da senha, um segundo fator, como um código no celular. Assim, mesmo que a senha vaze, a conta continua protegida. As demais práticas enfraquecem a segurança."},
+{c:"*",a:"inf",t:"Google Drive e armazenamento em nuvem",s:"No Google Drive, para que um colega possa alterar o conteúdo de um documento compartilhado, deve-se conceder a ele o papel de:",o:["Leitor","Comentarista","Editor","Visitante","Convidado de leitura"],r:2,e:"No Google Drive, Leitor apenas visualiza; Comentarista visualiza e comenta; Editor pode alterar o conteúdo e compartilhar. Transferir a propriedade não é necessário para editar."},
+{c:"*",a:"inf",t:"Navegadores de internet e busca na Web",s:"No Google Chrome, o atalho que abre uma nova janela anônima, que não salva histórico de navegação, é:",o:["Ctrl + T","Ctrl + N","Ctrl + Shift + N","Ctrl + H","Ctrl + Shift + T"],r:2,e:"Ctrl + Shift + N abre a janela anônima no Chrome (no Firefox, a janela privativa é Ctrl + Shift + P). Ctrl + T abre nova aba, Ctrl + N abre nova janela comum, Ctrl + H mostra o histórico e Ctrl + Shift + T reabre a última aba fechada."},
+{c:"*",a:"inf",t:"Inteligência artificial generativa: ChatGPT, Copilot, Gemini",s:"Ao usar ferramentas de IA generativa, como ChatGPT, Copilot ou Gemini, o fenômeno em que a ferramenta apresenta informações falsas de forma convincente é chamado de:",o:["phishing","alucinação","criptografia","backup","spam"],r:1,e:"Alucinação é quando a IA gera respostas plausíveis, mas incorretas ou inventadas. Por isso, toda informação produzida por IA deve ser conferida antes de ser usada no trabalho, e dados pessoais ou sigilosos não devem ser inseridos nessas ferramentas."},
+{c:"*",a:"leg",t:"CF/88: princípios fundamentais (arts. 1º a 4º)",s:"NÃO é fundamento da República Federativa do Brasil, segundo o art. 1º da Constituição Federal:",o:["a soberania","a cidadania","a dignidade da pessoa humana","o pluralismo político","garantir o desenvolvimento nacional"],r:4,e:"Os fundamentos do art. 1º são soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa e pluralismo político (macete SO-CI-DI-VA-PLU). Garantir o desenvolvimento nacional é objetivo fundamental (art. 3º)."},
+{c:"*",a:"leg",t:"Lei de Acesso à Informação (Lei 12.527/2011)",s:"Segundo a Lei nº 12.527/2011, o prazo máximo de restrição de acesso à informação classificada como SECRETA é de:",o:["5 anos","10 anos","15 anos","25 anos","50 anos"],r:2,e:"Art. 24, § 1º: ultrassecreta, 25 anos; secreta, 15 anos; reservada, 5 anos. Os prazos contam da data de produção da informação."},
+{c:"*",a:"leg",t:"LGPD (Lei 13.709/2018), Capítulo IV: tratamento de dados pelo poder público",s:"De acordo com o Capítulo IV da LGPD, o tratamento de dados pessoais pelas pessoas jurídicas de direito público deve ser realizado:",o:["somente com autorização judicial.","para o atendimento de sua finalidade pública, na persecução do interesse público.","apenas para fins comerciais autorizados pelo titular.","livremente, sem qualquer limitação legal.","exclusivamente por empresas privadas contratadas."],r:1,e:"É o que diz o art. 23 da LGPD: o tratamento pelo poder público deve atender sua finalidade pública, na persecução do interesse público, com o objetivo de executar as competências legais ou cumprir as atribuições legais do serviço público."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Conforme o art. 37, III, da Constituição Federal, o prazo de validade do concurso público será de:",o:["até 1 ano, improrrogável.","até 2 anos, prorrogável uma vez, por igual período.","até 2 anos, prorrogável sucessivas vezes.","exatamente 4 anos.","até 5 anos, prorrogável uma vez."],r:1,e:"O concurso vale por até 2 anos, prorrogável uma vez por igual período. Este concurso de Curitiba, por exemplo, tem validade de 2 anos, prorrogável por mais 2 a critério da Administração."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Segundo o art. 37, II, da Constituição Federal, a investidura em cargo ou emprego público depende de aprovação prévia em concurso público, ressalvadas as nomeações para:",o:["cargos de nível médio.","cargos em comissão declarados em lei de livre nomeação e exoneração.","qualquer cargo municipal.","cargos técnicos de engenharia.","empregos em autarquias."],r:1,e:"A exceção constitucional à regra do concurso são os cargos em comissão declarados em lei de livre nomeação e exoneração, destinados apenas às atribuições de direção, chefia e assessoramento."},
+{c:"*",a:"leg",t:"Improbidade administrativa: Lei 8.429/1992 com a Lei 14.230/2021",s:"Um servidor recebe dinheiro de uma empresa para agilizar a liberação de um alvará. Pela Lei de Improbidade Administrativa, essa conduta configura, em regra, ato de improbidade que:",o:["importa enriquecimento ilícito.","causa apenas prejuízo ao erário.","atenta contra os princípios, sem outras consequências.","não configura improbidade.","é mera infração disciplinar leve."],r:0,e:"Receber vantagem econômica para facilitar ato de ofício é enriquecimento ilícito (art. 9º), a espécie mais grave da lei. As outras espécies são prejuízo ao erário (art. 10) e atentado aos princípios (art. 11), todas exigindo dolo após a Lei 14.230/2021."},
+{c:"AA",a:"esp",t:"Atos administrativos",s:"Quanto à extinção dos atos administrativos, é CORRETO afirmar que:",o:["a revogação ocorre por ilegalidade e tem efeitos retroativos.","a anulação ocorre por razões de conveniência e oportunidade.","a revogação ocorre por conveniência e oportunidade, com efeitos a partir dela (ex nunc).","somente o Poder Judiciário pode revogar atos administrativos.","atos ilegais não podem ser anulados pela própria Administração."],r:2,e:"Revogação: ato válido que deixa de ser conveniente ou oportuno, feita só pela Administração, com efeitos ex nunc. Anulação: ato ilegal, pode ser feita pela Administração ou pelo Judiciário, com efeitos ex tunc (retroativos). Súmula 473 do STF."},
+{c:"AA",a:"esp",t:"Serviços públicos",s:"O princípio dos serviços públicos que impõe que sua prestação não seja interrompida, salvo nas hipóteses previstas em lei, é o princípio da:",o:["modicidade","continuidade","cortesia","atualidade","generalidade"],r:1,e:"Continuidade: o serviço público não pode parar. Modicidade trata de tarifas acessíveis; cortesia, do bom tratamento ao usuário; atualidade, da modernização das técnicas; generalidade, do atendimento a todos sem discriminação."},
+{c:"AA",a:"esp",t:"Arquivologia e gestão documental; Lei 8.159/1991",s:"O princípio arquivístico segundo o qual os documentos de uma mesma origem (órgão ou pessoa) não devem ser misturados aos de outras origens é o princípio da:",o:["proveniência","temporalidade","pertinência temática","acumulação","cumulatividade"],r:0,e:"O princípio da proveniência, ou respeito aos fundos, exige que os arquivos de uma instituição sejam mantidos juntos, sem mistura com os de outra. Organizar por assunto, ignorando a origem, seria o critério de pertinência, rejeitado pela arquivologia."},
+{c:"AA",a:"esp",t:"Gestão de pessoas",s:"Na hierarquia das necessidades de Maslow, as necessidades situadas na base da pirâmide são as:",o:["de autorrealização","de estima","sociais","de segurança","fisiológicas"],r:4,e:"De baixo para cima: fisiológicas (comida, sono), segurança, sociais (pertencimento), estima (reconhecimento) e autorrealização (topo). Pela teoria, as necessidades de nível mais baixo precisam ser atendidas primeiro."},
+{c:"AA",a:"esp",t:"Direitos do usuário de serviços públicos: Lei 13.460/2017",s:"De acordo com a Lei nº 13.460/2017, a ouvidoria deve encaminhar ao usuário a decisão administrativa final sobre sua manifestação no prazo de:",o:["10 dias, improrrogável.","15 dias, prorrogável por mais 5.","20 dias, prorrogável por mais 10.","30 dias, prorrogável uma única vez, de forma justificada, por igual período.","60 dias."],r:3,e:"Art. 16 da Lei 13.460/2017: 30 dias, prorrogável de forma justificada uma única vez, por igual período. Não confunda com a LAI, em que o prazo é de 20 dias prorrogáveis por mais 10."},
+{c:"AA",a:"esp",t:"Correspondência comercial e redação oficial",s:"NÃO é característica da redação oficial, segundo o Manual de Redação da Presidência da República:",o:["clareza","concisão","impessoalidade","formalidade e padronização","uso de linguagem rebuscada e de jargões"],r:4,e:"A redação oficial deve ser clara, concisa, impessoal, formal, padronizada e usar a norma-padrão. Linguagem rebuscada, jargões e floreios prejudicam a compreensão e devem ser evitados."},
+{c:"AA",a:"esp",t:"Poder constituinte; normas constitucionais e hierarquia das normas; interpretação",s:"Segundo o art. 60, § 4º, da Constituição Federal, NÃO será objeto de deliberação a proposta de emenda tendente a abolir, EXCETO:",o:["a forma federativa de Estado.","o voto direto, secreto, universal e periódico.","a separação dos Poderes.","os direitos e garantias individuais.","a forma republicana de governo."],r:4,e:"As cláusulas pétreas expressas são forma federativa, voto direto, secreto, universal e periódico, separação dos Poderes e direitos e garantias individuais. A forma republicana não está nessa lista, pegadinha clássica de prova."},
+{c:"AA",a:"esp",t:"Licitações e contratos: Lei 14.133/2021",s:"NÃO é critério de julgamento previsto no art. 33 da Lei nº 14.133/2021:",o:["menor preço","maior desconto","técnica e preço","maior lance, no caso de leilão","sorteio entre os interessados"],r:4,e:"O art. 33 prevê menor preço, maior desconto, melhor técnica ou conteúdo artístico, técnica e preço, maior lance (leilão) e maior retorno econômico. Sorteio não é critério de julgamento; pode aparecer apenas como critério de desempate em situações específicas."},
+{c:"FI",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente",s:"Segundo o art. 4º da Lei nº 12.651/2012, as áreas no entorno das nascentes e dos olhos d’água perenes são consideradas de preservação permanente em um raio mínimo de:",o:["15 metros","30 metros","50 metros","100 metros","200 metros"],r:2,e:"Art. 4º, IV: entorno das nascentes e olhos d’água perenes, qualquer que seja a situação topográfica, no raio mínimo de 50 metros."},
+{c:"FI",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente",s:"De acordo com o art. 4º da Lei nº 12.651/2012, em zonas urbanas, a faixa de APP no entorno de lagos e lagoas naturais tem largura mínima de:",o:["15 metros","30 metros","50 metros","100 metros","200 metros"],r:1,e:"Art. 4º, II: entorno de lagos e lagoas naturais, 100 metros em zonas rurais (50 metros se o corpo d’água tiver até 20 hectares) e 30 metros em zonas urbanas."},
+{c:"FO",a:"esp",t:"ABNT NBR 9050: acessibilidade a edificações e espaços urbanos",s:"Segundo a ABNT NBR 9050, a faixa livre das calçadas, destinada exclusivamente à circulação de pedestres, deve ter largura mínima recomendável de:",o:["0,80 m","0,90 m","1,00 m","1,20 m","2,00 m"],r:3,e:"A NBR 9050 divide a calçada em faixa de serviço, faixa livre e faixa de acesso. A faixa livre deve ter no mínimo 1,20 m de largura, ser contínua, sem obstáculos, e ter altura livre mínima de 2,10 m."},
+{c:"FO",a:"esp",t:"Lei Brasileira de Inclusão (Lei 13.146/2015): acessibilidade",s:"A Lei Brasileira de Inclusão (Lei nº 13.146/2015) classifica as barreiras à acessibilidade em diversas categorias. NÃO é uma delas a barreira:",o:["urbanística","arquitetônica","atitudinal","tecnológica","genética"],r:4,e:"O art. 3º, IV, da LBI classifica as barreiras em urbanísticas, arquitetônicas, nos transportes, nas comunicações e na informação, atitudinais e tecnológicas. Não existe a categoria barreira genética."},
 {c:"FO",a:"esp",t:"Código Civil, art. 1.288: águas entre prédios (direito de vizinhança)",s:"Nos termos do art. 1.288 do Código Civil, quanto às águas que correm naturalmente do prédio superior para o inferior, é CORRETO afirmar que o dono ou possuidor do prédio inferior:",o:["pode construir barreiras para impedir o fluxo.","é obrigado a recebê-las, não podendo realizar obras que embaracem seu fluxo.","pode exigir indenização sempre que receber as águas.","só é obrigado a recebê-las se houver contrato.","pode desviá-las para a via pública."],r:1,e:"Art. 1.288: o dono ou possuidor do prédio inferior é obrigado a receber as águas que correm naturalmente do superior, não podendo realizar obras que embaracem o seu fluxo; e a condição natural e anterior do prédio inferior não pode ser agravada por obras feitas pelo dono do prédio superior."}
 ];
 
 /* ---------- Estado e utilidades ---------- */
 const $=s=>document.querySelector(s);
-const HOSTED=!!(window.claude&&window.claude.use);
+const HOSTED=false;
 if(!HOSTED)document.documentElement.classList.add("standalone");
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let sample=null, tts=null, db=null, uid=null;
+
 let cargo=LS.get("cargo","AA");
 let stats=LS.get("stats",{}); // {area:{n,ok}}
 let erros=LS.get("erros",[]);
@@ -421,7 +423,7 @@ function updKpis(){let n=0,ok=0;Object.values(stats).forEach(v=>{n+=v.n||0;ok+=v
 dias();updKpis();
 
 /* ---------- Abas ---------- */
-const VIEWS=["questoes","simulado","podcast","diarias","desempenho"];
+const VIEWS=["questoes","simulado","podcast","desempenho"];
 function show(v){if(!VIEWS.includes(v))v="questoes";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;$("#t-"+x).setAttribute("aria-selected",x===v)});if(v==="desempenho")renderStats()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
@@ -430,15 +432,13 @@ show(location.hash.slice(1));
 /* ---------- Seletores ---------- */
 function fillArea(sel){sel.innerHTML="";AREAS.forEach(([k,n])=>{const o=el("option",null,n);o.value=k;sel.append(o)})}
 function fillTopics(areaSel,topSel){const list=topicsOf(areaSel.value,cargo);topSel.innerHTML="";const all=el("option",null,"Todos os tópicos da área (sortear)");all.value="";topSel.append(all);list.forEach(t=>{const o=el("option",null,t);o.value=t;topSel.append(o)})}
-fillArea($("#area"));fillArea($("#parea"));
+fillArea($("#area"));
 $("#cargo").value=cargo;
-function refreshSelectors(){fillTopics($("#area"),$("#topico"));fillTopics($("#parea"),$("#ptopico"));renderDist()}
-$("#area").onchange=()=>fillTopics($("#area"),$("#topico"));
-$("#parea").onchange=()=>fillTopics($("#parea"),$("#ptopico"));
+function refreshSelectors(){renderDist()}
 $("#cargo").onchange=()=>{cargo=$("#cargo").value;LS.set("cargo",cargo);refreshSelectors();showBank()};
 function renderDist(){const b=$("#distBox");b.innerHTML="";AREAS.forEach(([k,n,q])=>{const d=el("div");d.append(el("b",null,q+" questões"),el("span",null,n+" · "+(q*2.5).toLocaleString("pt-BR")+" pts"));b.append(d)})}
 refreshSelectors();
-if(!HOSTED){$("#simFull").textContent="Simulado com todo o banco";$("#gstatus").textContent=""}
+$("#simFull").textContent="Simulado com todo o banco";
 
 /* ---------- Renderização de questão ---------- */
 const LET="ABCDE";
@@ -463,11 +463,7 @@ function qCard(q,opts={}){
     box.append(el("p","verdict "+(ok?"ok":"bad"),ok?"Correta! Gabarito: "+LET[q.r]:(i==null?"Não respondida. ":"Você marcou "+LET[i]+". ")+"Gabarito: "+LET[q.r]));
     box.append(el("p",null,q.e||""));
     if(q.why&&q.why.length){const u=el("ul");q.why.forEach((w,j)=>{if(w)u.append(el("li",null,LET[j]+") "+w))});box.append(u)}
-    const deep=el("p","deep");
-    const ask=el("button","btn ghost",ok?"Aprofundar o assunto":"Explique por que errei");ask.type="button";ask.style.alignSelf="flex-start";
-    ask.onclick=()=>explain(q,i,deep,ask);
-    if(sample)box.append(ask);
-    box.append(deep);fb.append(box);
+fb.append(box);
   };
   card._reveal=reveal;
   btns.forEach((b,i)=>b.onclick=()=>{
@@ -477,52 +473,16 @@ function qCard(q,opts={}){
   return card;
 }
 
-async function explain(q,i,out,btn){
-  btn.disabled=true;out.textContent="Pensando…";
-  const p=`Você é um professor de cursinho preparatório para concursos, explicando para um candidato do concurso da Prefeitura de Curitiba (banca FAFIPA), cargo ${CARGOS[cargo]}.
-Questão (${areaName(q.a)} – ${q.t||""}):
-${q.s}
-${q.o.map((t,j)=>LET[j]+") "+t).join("\n")}
-Gabarito: ${LET[q.r]}. ${i!=null&&i!==q.r?"O candidato marcou "+LET[i]+".":"O candidato acertou."}
-${i!=null&&i!==q.r?"Explique por que a alternativa marcada está errada e qual raciocínio leva ao gabarito.":"Aprofunde o assunto da questão."} Depois dê uma dica de memorização e mencione uma pegadinha comum da banca sobre esse tema. Cite artigo de lei apenas se tiver certeza do número. Responda em português do Brasil, em texto simples sem Markdown, no máximo 200 palavras.`;
-  try{await sample(p,{onText:({text})=>{out.textContent=text}})}
-  catch(e){out.textContent=e.text||errMsg(e)}
-  finally{btn.disabled=false}
-}
-function errMsg(e){return {not_granted:"A IA não foi autorizada nesta página. Você pode permitir nas permissões do artefato.",rate_limited:"Muitas solicitações seguidas. Aguarde um minuto e tente de novo.",invalid_json:"A resposta veio em formato inesperado. Tente gerar de novo."}[e&&e.code]||"Não foi possível falar com a IA agora. Tente de novo em instantes."}
 
-/* ---------- Geração com IA ---------- */
-function genPrompt(area,topic,n,nivel){
-  const list=topicsOf(area,cargo);
-  return `Você elabora questões para o Concurso Público nº 4/2026 da Prefeitura Municipal de Curitiba (PR), banca Fundação FAFIPA, cargo ${CARGOS[cargo]} (nível ${cargo==="FO"?"médio-técnico":"médio"}).
-Área: ${areaName(area)}.
-${topic?"Tópico do edital: "+topic+".":"Sorteie tópicos variados desta lista do edital: "+list.join("; ")+"."}
-Crie ${n} questões inéditas de múltipla escolha, dificuldade ${nivel}, no estilo FAFIPA: enunciado objetivo (às vezes com um pequeno texto, situação-problema ou assertivas I, II, III para julgar), comandos como "Assinale a alternativa CORRETA", "INCORRETA" ou "Estão corretas apenas as assertivas", e exatamente 5 alternativas com uma única correta. Varie a letra do gabarito entre as questões. Em legislação, siga o texto literal da norma e só cite artigos dos quais tenha certeza; considere leis municipais de Curitiba apenas no que for amplamente conhecido, sem inventar números de artigos. Em Raciocínio Lógico, confira as contas.
-Responda somente com um array JSON, sem texto fora dele, no formato:
-[{"t":"tópico curto","s":"enunciado","o":["A","B","C","D","E"],"r":0,"e":"explicação do gabarito em 2 a 4 frases","why":["por que A está certa/errada","...B","...C","...D","...E"]}]
-onde "r" é o índice (0 a 4) da alternativa correta. Não coloque letras (A), B)) dentro das alternativas.`;
-}
+
+/* ---------- Geração ---------- */
 function valid(q){return q&&typeof q.s==="string"&&Array.isArray(q.o)&&q.o.length===5&&Number.isInteger(q.r)&&q.r>=0&&q.r<5}
-async function generate(area,topic,n,nivel){
-  const arr=await sample.json(genPrompt(area,topic,n,nivel),{cache:false});
-  if(!Array.isArray(arr))throw {code:"invalid_json"};
-  return arr.filter(valid).map(q=>({a:area,t:String(q.t||topic||""),s:String(q.s),o:q.o.map(String),r:q.r,e:String(q.e||""),why:Array.isArray(q.why)?q.why.map(String):[],src:"Gerada por IA"}));
-}
-$("#gerar").onclick=async()=>{
-  if(!sample){$("#gstatus").textContent="A geração com IA não está disponível nesta visualização. Abra a página no claude.ai, conectado à sua conta.";return}
-  const b=$("#gerar");b.disabled=true;$("#gstatus").textContent="Elaborando questões… (pode levar até um minuto)";
-  try{const qs=await generate($("#area").value,$("#topico").value,+$("#qtd").value,$("#nivel").value);
-    const list=$("#qlist");list.innerHTML="";qs.forEach((q,i)=>list.append(qCard(q,{num:i+1})));
-    $("#gstatus").textContent=qs.length+" questões prontas. Clique em uma alternativa para corrigir."}
-  catch(e){$("#gstatus").textContent=errMsg(e)}
-  finally{b.disabled=false}
-};
 function showBank(){
   const area=$("#area").value;const list=$("#qlist");list.innerHTML="";
   const qs=SEED.filter(q=>(q.c==="*"||q.c===cargo)&&(q.a===area));
-  const pool=qs.length?qs:SEED.filter(q=>q.c==="*"||q.c===cargo);
+  const pool=shuffle(qs.length?qs:SEED.filter(q=>q.c==="*"||q.c===cargo));
   pool.forEach((q,i)=>list.append(qCard(Object.assign({src:"Banco"},q),{num:i+1})));
-  $("#gstatus").textContent=pool.length+" questões do banco ("+(qs.length?areaName(area):"todas as áreas")+")."+(HOSTED?" Para mais, use “Gerar questões com IA”.":"");
+  $("#gstatus").textContent=pool.length+" questões do banco ("+(qs.length?areaName(area):"todas as áreas")+").";
 }
 $("#banco").onclick=showBank;
 $("#area").addEventListener("change",showBank);
@@ -531,7 +491,7 @@ showBank();
 /* ---------- Simulado ---------- */
 let simCards=[],simT=null,simStart=0;
 async function runSim(full){
-  if(!sample){bankSim(full);return}
+  bankSim(full);return;
   const plan=full?AREAS.map(([k,,q])=>[k,q]):[["pt",1],["rl",1],["inf",1],["leg",1],["esp",6]];
   $("#simMini").disabled=$("#simFull").disabled=true;$("#simResult").hidden=true;$("#simEnd").hidden=true;
   const list=$("#simList");list.innerHTML="";simCards=[];let num=0;
@@ -559,7 +519,7 @@ function bankSim(full){
   if(want&&pick.length<10)pick=pick.concat(shuffle(pool.filter(q=>!pick.includes(q))).slice(0,10-pick.length));
   $("#simResult").hidden=true;const list=$("#simList");list.innerHTML="";simCards=[];let num=0,last="";
   pick.forEach(q=>{if(q.a!==last){list.append(el("h3",null,areaName(q.a)));last=q.a}const qq=Object.assign({},q);const c=qCard(qq,{exam:true,num:++num});c._q=qq;simCards.push(c);list.append(c)});
-  $("#sstatus").textContent=simCards.length+" questões do banco"+(HOSTED?"":" (no link do GitHub o simulado usa o banco de questões)")+". Bom simulado!";
+  $("#sstatus").textContent=simCards.length+" questões do banco"+". Bom simulado!";
   $("#simEnd").hidden=false;simStart=Date.now();
   const lim=(full?240:60)*60e3;const tm=$("#simTimer");tm.hidden=false;
   clearInterval(simT);simT=setInterval(()=>{const r=Math.max(0,lim-(Date.now()-simStart));const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);tm.textContent="Tempo restante "+String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")+":"+String(s).padStart(2,"0");if(r===0)endSim()},1000);
@@ -587,8 +547,7 @@ function record(q,ok){
   else erros=erros.filter(x=>x.s!==q.s);
   LS.set("stats",stats);LS.set("erros",erros);saveRemote();updKpis();
 }
-let saveT=null;
-function saveRemote(){if(!db||!uid)return;clearTimeout(saveT);saveT=setTimeout(()=>{db.doc("data/users/"+uid+"/progresso").set({stats,erros,cargo,atualizado:new Date().toISOString()}).catch(()=>{})},800)}
+function saveRemote(){}
 function renderStats(){
   const tb=$("#stbody");tb.innerHTML="";let tn=0,tok=0;
   AREAS.forEach(([k,n])=>{const s=stats[k]||{n:0,ok:0};tn+=s.n;tok+=s.ok;const pct=s.n?Math.round(s.ok/s.n*100):null;
@@ -599,19 +558,6 @@ function renderStats(){
   if(!erros.length)box.append(el("p","empty","Nenhum erro registrado ainda."));
   erros.forEach((q,i)=>box.append(qCard(Object.assign({src:"Caderno de erros"},q),{num:i+1})));
 }
-
-/* ---------- Questões do dia (gravadas pela automação diária) ---------- */
-function renderDaily(docs){
-  const list=$("#dlist");list.innerHTML="";
-  const ds=docs.map(d=>Object.assign({id:d.id},d.data())).filter(d=>Array.isArray(d.questoes)).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
-  if(!ds.length){$("#dstatus").textContent="Ainda não há questões do dia. Assim que o envio automático estiver ligado, cada rodada aparece aqui.";return}
-  $("#dstatus").textContent="Rodada de "+fmtDate(ds[0].id)+(ds.length>1?" · "+(ds.length-1)+" rodadas anteriores abaixo":"");
-  ds.slice(0,7).forEach((d,di)=>{
-    if(di>0)list.append(el("h3",null,"Rodada de "+fmtDate(d.id)));
-    d.questoes.filter(valid).forEach((q,i)=>{const area=AREAS.some(a=>a[0]===q.a)?q.a:"esp";list.append(qCard({a:area,t:String(q.t||""),s:String(q.s),o:q.o.map(String),r:q.r,e:String(q.e||""),why:Array.isArray(q.why)?q.why.map(String):[],src:"Questão do dia"},{num:i+1}))});
-  });
-}
-function fmtDate(id){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(id);return m?m[3]+"/"+m[2]+"/"+m[1]:id}
 
 /* ---------- Podcast ---------- */
 const EPISODES=[
@@ -647,7 +593,40 @@ const EPISODES=[
 {h:1,text:"Segundo: por quê, separado e com acento. É o mesmo caso, mas quando aparece no fim da frase, antes de ponto. Exemplo: você faltou por quê?"},
 {h:2,text:"Terceiro: porque, junto e sem acento. É a explicação, a resposta, e equivale a pois. Exemplo: faltei porque estava doente."},
 {h:1,text:"Quarto: porquê, junto e com acento. É um substantivo, vem com artigo antes. Exemplo: ninguém explicou o porquê da mudança."},
-{h:2,text:"Dica: viu artigo, o ou um, antes? É porquê junto e com acento. Fim de frase com pergunta? Por quê separado com acento. Bons estudos!"}]}
+{h:2,text:"Dica: viu artigo, o ou um, antes? É porquê junto e com acento. Fim de frase com pergunta? Por quê separado com acento. Bons estudos!"}]},
+{title:"Concordância: haver, fazer e existir",lines:[
+{h:1,text:"Olá! Hoje o episódio é de Língua Portuguesa: a concordância dos verbos haver, fazer e existir. É ponto quase certo na prova."},
+{h:2,text:"A regra de ouro: haver, no sentido de existir, é impessoal. Fica sempre no singular. Houve muitas reclamações, e não houveram."},
+{h:1,text:"E o mesmo vale para o auxiliar que acompanha o haver. Deve haver soluções, e não devem haver. Pode haver atrasos, e não podem haver."},
+{h:2,text:"Já o verbo existir é pessoal, concorda normalmente com o sujeito. Existem muitos processos. Devem existir soluções. Aqui o plural está certo."},
+{h:1,text:"E o verbo fazer, quando indica tempo decorrido, também é impessoal. Faz dois anos que o setor mudou. Faz cinco meses que aguardamos. Nunca fazem dois anos."},
+{h:2,text:"Questão rápida: qual está correta? Houveram falhas, ou houve falhas? Houve falhas, no singular."},
+{h:1,text:"Resumo: haver como existir, singular. Fazer como tempo, singular. Existir, concorda com o sujeito. Bons estudos!"}]},
+{title:"Porcentagem e juros simples",lines:[
+{h:1,text:"Oi, pessoal! Episódio de Raciocínio Lógico: porcentagem e juros simples, que aparecem quase sempre na prova."},
+{h:2,text:"Primeiro truque: porcentagem vira multiplicação. Aumentar vinte por cento é multiplicar por um vírgula dois. Descontar vinte por cento é multiplicar por zero vírgula oito."},
+{h:1,text:"E a pegadinha clássica: aumentar dez por cento e depois descontar dez por cento não volta ao preço original. Um vírgula um vezes zero vírgula nove dá zero vírgula noventa e nove. Ou seja, o preço final fica um por cento menor."},
+{h:2,text:"Agora juros simples. A fórmula é J igual a C vezes i vezes t. Capital, taxa e tempo. E o montante é o capital mais os juros."},
+{h:1,text:"Exemplo: dois mil reais a três por cento ao mês, durante cinco meses. Juros: dois mil vezes zero vírgula zero três vezes cinco, que dá trezentos reais. Montante: dois mil e trezentos."},
+{h:2,text:"Atenção: a taxa e o tempo precisam estar na mesma unidade. Taxa ao mês com tempo em meses. Se a taxa for ao ano e o tempo em meses, converta antes."},
+{h:1,text:"Resumo: porcentagem é multiplicar, juros simples é C vezes i vezes t, e unidades sempre iguais. Até a próxima!"}]},
+{title:"Lei de Acesso à Informação",lines:[
+{h:1,text:"Olá! Hoje vamos revisar a Lei de Acesso à Informação, a Lei doze mil quinhentos e vinte e sete, de dois mil e onze. Ela está no bloco de Legislação."},
+{h:2,text:"A ideia central: a publicidade é a regra e o sigilo é a exceção. Qualquer interessado pode pedir informação, e não precisa dizer o motivo do pedido."},
+{h:1,text:"Os prazos caem muito. Se a informação não puder ser dada na hora, o órgão tem até vinte dias para responder, prorrogáveis por mais dez, com justificativa."},
+{h:2,text:"E tem a classificação do sigilo. Ultrassecreta, vinte e cinco anos. Secreta, quinze anos. Reservada, cinco anos. Um macete: vinte e cinco, quinze, cinco, do mais grave para o mais leve."},
+{h:1,text:"Outro ponto: o serviço de busca e fornecimento da informação é gratuito. Só pode ser cobrado o custo de reprodução, como cópias, e quem não puder pagar fica isento."},
+{h:2,text:"Questão rápida: o cidadão precisa justificar o pedido de informação? Não! A lei proíbe exigir os motivos."},
+{h:1,text:"Resumo: publicidade como regra, vinte mais dez dias, e vinte e cinco, quinze e cinco anos de sigilo. Bons estudos!"}]},
+{title:"Arquivologia: as três idades",lines:[
+{h:1,text:"Oi! Episódio de Arquivologia, tema de Conhecimentos Específicos para Agente Administrativo."},
+{h:2,text:"A teoria das três idades organiza o ciclo de vida dos documentos, e está na Lei oito mil cento e cinquenta e nove, de mil novecentos e noventa e um."},
+{h:1,text:"Primeira idade: arquivo corrente. São documentos em uso frequente, que ficam perto de quem trabalha com eles, no próprio setor."},
+{h:2,text:"Segunda idade: arquivo intermediário. São documentos pouco usados, que aguardam o prazo para serem eliminados ou recolhidos ao arquivo permanente."},
+{h:1,text:"Terceira idade: arquivo permanente. São documentos de valor histórico, probatório e informativo, que devem ser preservados para sempre."},
+{h:2,text:"E quem define quanto tempo cada documento fica em cada fase é a tabela de temporalidade. Outro conceito que cai é o princípio da proveniência: não misturar documentos de origens diferentes."},
+{h:1,text:"Questão rápida: um processo encerrado que aguarda o prazo de eliminação está em qual arquivo? No intermediário!"},
+{h:2,text:"Resumo: corrente, intermediário e permanente, tabela de temporalidade e proveniência. Até o próximo episódio!"}]}
 ];
 let ep=EPISODES[0],epIdx=0,cur=0,playing=false,runId=0,engine=null;
 const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
@@ -668,7 +647,7 @@ function updUI(){
 }
 function finish(){playing=false;cur=0;updUI();$("#pfill").style.width="100%";pstat("Fim do episódio.")}
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-function stopAll(){runId++;playing=false;try{tts&&tts.stop()}catch(e){}try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}clearInterval(keepAlive);updUI()}
+function stopAll(){runId++;playing=false;try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}clearInterval(keepAlive);updUI()}
 
 /* Voz do aparelho (Web Speech API) */
 let bVoices=[],keepAlive=null;
@@ -677,7 +656,7 @@ function loadVoices(){try{const all=speechSynthesis.getVoices();const pt=all.fil
 if("speechSynthesis" in window){loadVoices();try{speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
 function chunks(t){const parts=t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t];const out=[];let b="";parts.forEach(p=>{if((b+p).length>180&&b){out.push(b);b=p}else b+=p});if(b.trim())out.push(b);return out}
 function playBrowser(from){
-  if(!("speechSynthesis" in window)){playing=false;updUI();pstat("Este aparelho não tem leitura em voz alta. Tente no Chrome do computador ou no app do Claude no computador.",true);return}
+  if(!("speechSynthesis" in window)){playing=false;updUI();pstat("Este aparelho não tem leitura em voz alta. Tente abrir no Chrome.",true);return}
   const synth=speechSynthesis;const run=runId;engine="browser";
   const rate=+$("#pvel").value;let i=from,parts=chunks(ep.lines[i].text),k=0,started=false;
   $("#peng").textContent="Voz do aparelho"+(bVoices[0]?" ("+bVoices[0].name.replace(/\s*\(.*\)/,"")+")":"");
@@ -689,7 +668,7 @@ function playBrowser(from){
     u.pitch=(ep.lines[i].h===2&&!bVoices[1])?1.25:1;
     u.onstart=()=>{started=true;pstat("")};
     u.onend=say;
-    u.onerror=e=>{if(run!==runId||e.error==="interrupted"||e.error==="canceled")return;playing=false;updUI();pstat(e.error==="not-allowed"?"O navegador bloqueou o som. Toque no play de novo.":"A voz do aparelho falhou ("+e.error+"). Tente outra opção em Voz.",true)};
+    u.onerror=e=>{if(run!==runId||e.error==="interrupted"||e.error==="canceled")return;playing=false;updUI();pstat(e.error==="not-allowed"?"O navegador bloqueou o som. Toque no play de novo.":"A voz do aparelho falhou ("+e.error+"). Toque em Testar o som para conferir.",true)};
     synth.speak(u);
   };
   say();
@@ -697,77 +676,22 @@ function playBrowser(from){
   setTimeout(()=>{if(run===runId&&!started&&playing){pstat(bVoices.length?"O som não começou. Confira se o aparelho não está no silencioso e toque no play de novo.":"Seu aparelho não tem voz em português instalada. Tente no Chrome do computador ou instale a voz pt-BR nas configurações de acessibilidade.",true)}},3500);
 }
 
-/* Voz do Claude */
-async function playClaude(from){
-  const run=runId;engine="claude";$("#peng").textContent="Voz do Claude";
-  const rate=+$("#pvel").value;
-  const lines=ep.lines.slice(from).map((l,j)=>({text:l.text.slice(0,1990),voice:l.h===2?"airy":"buttery",language:"pt-BR",rate,id:"ln"+(from+j)}));
-  let heard=false;
-  const offL=tts.onLine?tts.onLine(({id})=>{if(run!==runId)return;heard=true;const n=parseInt(String(id||"").slice(2),10);if(!isNaN(n)){cur=n;updUI()}}):null;
-  try{await tts.speak(lines);if(run===runId)finish()}
-  catch(e){
-    if(run!==runId)return;
-    if(e&&e.code==="viewer_stopped"){playing=false;updUI();return}
-    if(!heard){pstat("A voz do Claude não respondeu aqui; usando a voz do aparelho.");playBrowser(cur);return}
-    playing=false;updUI();pstat(e&&e.code==="rate_limited"?"Muitos áudios seguidos. Espere um minuto e toque no play.":"O áudio parou. Toque no play para continuar.",true);
-  }finally{if(typeof offL==="function")try{offL()}catch(_){}}
-}
 function playFrom(i){
   stopAll();cur=Math.max(0,Math.min(i,ep.lines.length-1));playing=true;pstat("");updUI();
-  const pick=$("#pengsel").value;
-  if(tts&&pick!=="browser")playClaude(cur);
-  else{if(pick==="claude"&&!tts)pstat("A voz do Claude não está disponível neste aparelho; usando a voz do aparelho.");playBrowser(cur)}
+  playBrowser(cur);
 }
 $("#pplay").onclick=()=>{if(playing){stopAll();pstat("Pausado. Toque no play para continuar desta fala.")}else playFrom(cur)};
-$("#ptest").onclick=()=>{stopAll();if(tts&&$("#pengsel").value!=="browser"){tts.speak({text:"Teste de áudio. Se você está ouvindo, o podcast vai funcionar.",language:"pt-BR"}).then(()=>pstat("Som funcionando com a voz do Claude.")).catch(()=>pstat("A voz do Claude falhou; escolha Voz do aparelho.",true));return}
-  if(!("speechSynthesis" in window)){pstat("Este navegador não tem leitura em voz alta.",true);return}
+$("#ptest").onclick=()=>{stopAll();  if(!("speechSynthesis" in window)){pstat("Este navegador não tem leitura em voz alta.",true);return}
   loadVoices();const u=new SpeechSynthesisUtterance("Teste de áudio. Se você está ouvindo, o podcast vai funcionar.");u.lang="pt-BR";if(bVoices[0])u.voice=bVoices[0];let ok=false;u.onstart=()=>{ok=true;pstat("Som funcionando"+(bVoices[0]?" com a voz "+bVoices[0].name:"")+".")};u.onerror=e=>pstat("O aparelho não conseguiu falar ("+e.error+").",true);speechSynthesis.speak(u);
   setTimeout(()=>{if(!ok)pstat(IOS?"Sem som? No iPhone, aumente o volume com os botões laterais, desligue o modo silencioso e confira em Ajustes › Acessibilidade › Conteúdo Falado › Vozes se há voz em Português (Brasil).":"Sem som? Confira o volume e se há voz em português instalada.",true)},2500)};
 $("#pstop").onclick=()=>{stopAll();cur=0;updUI();pstat("")};
 $("#pprev").onclick=()=>{const was=playing;cur=Math.max(0,cur-1);if(was)playFrom(cur);else updUI()};
 $("#pnext").onclick=()=>{const was=playing;cur=Math.min(ep.lines.length-1,cur+1);if(was)playFrom(cur);else updUI()};
-$("#pvel").onchange=()=>{if(engine==="claude"&&playing&&tts&&tts.setRate){try{tts.setRate(+$("#pvel").value)}catch(e){}}else if(playing)playFrom(cur)};
-$("#pengsel").onchange=()=>{if(playing)playFrom(cur)};
+$("#pvel").onchange=()=>{if(playing)playFrom(cur)};
 EPISODES.forEach(e=>e.builtin=true);
 (()=>{const saved=LS.get("eps",[]);if(Array.isArray(saved))saved.filter(e=>e&&Array.isArray(e.lines)&&e.lines.length).slice(0,6).reverse().forEach(e=>EPISODES.splice(0,0,e));ep=EPISODES[0]})();
 renderEpList();renderEp();
-$("#pgen").onclick=async()=>{
-  const gs=$("#pgstatus");
-  if(!sample){gs.textContent="Criar episódios novos usa a IA e só funciona no claude.ai, conectado à sua conta. Os episódios prontos tocam normalmente.";return}
-  const area=$("#parea").value;const tl=topicsOf(area,cargo);const topic=$("#ptopico").value||tl[Math.floor(Math.random()*tl.length)];
-  const falas={curto:"10 a 12",medio:"18 a 22",longo:"30 a 36"}[$("#pdur").value];
-  const b=$("#pgen");b.disabled=true;gs.textContent="Escrevendo o roteiro… (até um minuto)";
-  const p=`Escreva o roteiro de um episódio de podcast de revisão para quem vai prestar o concurso da Prefeitura de Curitiba (banca FAFIPA), cargo ${CARGOS[cargo]}, prova em 13/12/2026.
-Tema: ${areaName(area)} – ${topic}.
-Dois apresentadores conversam de forma leve e didática: Rafa (h=1) conduz e Bia (h=2) traz exemplos, macetes e as pegadinhas mais comuns em prova. Abra apresentando o tema, explique os pontos que mais caem, dê exemplos concretos do dia a dia de um servidor municipal, faça uma "questão rápida" oral com resposta e feche com um resumo de três pontos. Use ${falas} falas, cada uma com 1 a 4 frases. O texto será lido em voz alta: escreva números de leis e anos por extenso quando ajudar a pronúncia, sem Markdown, sem emojis. Cite artigos de lei apenas quando tiver certeza.
-Responda somente com JSON no formato {"title":"título curto do episódio","lines":[{"h":1,"text":"..."},{"h":2,"text":"..."}]}.`;
-  try{const r=await sample.json(p,{cache:false});
-    if(!r||!Array.isArray(r.lines)||!r.lines.length)throw {code:"invalid_json"};
-    const ne={title:String(r.title||topic).slice(0,90),lines:r.lines.filter(l=>l&&l.text).map(l=>({h:l.h===2?2:1,text:String(l.text)}))};
-    stopAll();EPISODES.unshift(ne);ep=ne;cur=0;renderEpList();renderEp();
-    LS.set("eps",EPISODES.filter(e=>!e.builtin).slice(0,6));
-    gs.textContent="Episódio pronto. Toque no play lá em cima.";$("#v-podcast").scrollIntoView({behavior:"smooth"});
-  }catch(e){gs.textContent=errMsg(e)}
-  finally{b.disabled=false}
-};
 
-/* ---------- Capacidades ---------- */
-(async()=>{
-  if(!window.claude||!claude.use){$("#dstatus").textContent="As questões do dia aparecem quando a página é aberta no claude.ai.";return}
-  claude.use("sample").then(s=>{sample=s;if(!s){$("#gstatus").textContent="A geração com IA não está disponível nesta visualização; o banco de questões funciona normalmente."}});
-  claude.use("tts").then(t=>{tts=t;$("#peng").textContent=t?"Voz do Claude disponível":"Voz do aparelho";});
-  const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
-  db=d;
-  if(!db){$("#dstatus").textContent="Entre na sua conta do claude.ai para ver as questões do dia.";return}
-  const to=setTimeout(()=>{if($("#dstatus").textContent==="Carregando…")$("#dstatus").textContent="As questões do dia estão demorando para carregar. Recarregue a página mais tarde."},10000);
-  db.collection("diarias").onSnapshot(s=>{clearTimeout(to);renderDaily(s.docs)},()=>{clearTimeout(to);$("#dstatus").textContent="Não foi possível carregar as questões do dia."});
-  try{uid=u?await u.id():null}catch(e){uid=null}
-  if(uid){try{const snap=await db.doc("data/users/"+uid+"/progresso").get();if(snap.exists){const v=snap.data()||{};
-    // mescla: mantém o maior contador de cada área
-    const rs=v.stats||{};Object.keys(rs).forEach(k=>{const a=rs[k]||{},b=stats[k]||{n:0,ok:0};if((a.n||0)>b.n)stats[k]={n:a.n||0,ok:a.ok||0}});
-    if(Array.isArray(v.erros)&&v.erros.length>erros.length)erros=v.erros;
-    LS.set("stats",stats);LS.set("erros",erros);updKpis();if(!$("#v-desempenho").hidden)renderStats()}}catch(e){}}
-})();
 </script>
 
 </body>
