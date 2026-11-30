@@ -23,6 +23,8 @@
   --amber:#e6a65c; --amber-soft:#3a2a16; --hero:#10291f; --hero-fg:#e8f3ed; --hero-muted:#8fb3a1;
   --ok:#5cc98a; --ok-soft:#163726; --bad:#f07f74; --bad-soft:#3f1c19; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
+.standalone .ai-only{display:none!important}
+.hosted-only{}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
@@ -210,7 +212,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
   <button class="tab" role="tab" id="t-questoes" aria-selected="true" data-v="questoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Questões</button>
   <button class="tab" role="tab" id="t-simulado" aria-selected="false" data-v="simulado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Simulado</button>
   <button class="tab" role="tab" id="t-podcast" aria-selected="false" data-v="podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Podcast</button>
-  <button class="tab" role="tab" id="t-diarias" aria-selected="false" data-v="diarias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Do dia</button>
+  <button class="tab ai-only" role="tab" id="t-diarias" aria-selected="false" data-v="diarias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Do dia</button>
   <button class="tab" role="tab" id="t-desempenho" aria-selected="false" data-v="desempenho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Desempenho</button>
 </nav></div></div>
 
@@ -231,7 +233,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
         <select id="nivel"><option value="médio">Médio</option><option value="fácil">Fácil</option><option value="difícil">Difícil</option></select></div>
       <div class="field" style="flex:0 1 120px"><label for="qtd">Quantidade</label>
         <select id="qtd"><option>3</option><option selected>5</option><option>10</option></select></div>
-      <button class="btn" id="gerar">Gerar questões com IA</button>
+      <button class="btn ai-only" id="gerar">Gerar questões com IA</button>
       <button class="btn ghost" id="banco">Ver questões do banco</button>
     </div>
     <p class="status" id="gstatus"></p>
@@ -283,7 +285,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
     <div class="eplist" id="eplist" aria-label="Episódios"></div>
   </div>
 
-  <div class="panel">
+  <div class="panel ai-only">
     <h3>Criar um episódio novo</h3>
     <p class="lede">Escolha o tópico do edital e a IA escreve o roteiro. Depois é só apertar o play.</p>
     <div class="row" style="margin-top:14px">
@@ -374,11 +376,30 @@ const SEED=[
 {c:"FI",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente",s:"De acordo com o art. 4º da Lei nº 12.651/2012, para cursos d’água naturais com menos de 10 metros de largura, a faixa marginal considerada Área de Preservação Permanente, em zonas rurais ou urbanas, tem largura mínima de:",o:["15 metros","30 metros","50 metros","100 metros","200 metros"],r:1,e:"Art. 4º, I, “a”: 30 metros para cursos d’água de menos de 10 m de largura. As demais faixas são 50 m (10 a 50 m de largura), 100 m (50 a 200 m), 200 m (200 a 600 m) e 500 m (acima de 600 m)."},
 {c:"FO",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: APPs",s:"De acordo com o art. 4º da Lei nº 12.651/2012, para cursos d’água naturais com menos de 10 metros de largura, a faixa marginal de APP tem largura mínima de:",o:["15 metros","30 metros","50 metros","100 metros","200 metros"],r:1,e:"Art. 4º, I, “a”: 30 metros para cursos d’água de menos de 10 m de largura. As outras faixas são 50, 100, 200 e 500 metros conforme a largura do rio aumenta."},
 {c:"FO",a:"esp",t:"ABNT NBR 9050: acessibilidade a edificações e espaços urbanos",s:"Segundo a ABNT NBR 9050, a inclinação máxima admitida para rampas, em situações gerais, é de:",o:["5,00% (1:20)","6,25% (1:16)","8,33% (1:12)","10,00% (1:10)","12,50% (1:8)"],r:2,e:"A NBR 9050 fixa 8,33% (1:12) como inclinação máxima para rampas, com limites de desnível por segmento. Abaixo de 5% (1:20) a superfície nem é considerada rampa. Em reformas, quando esgotadas as alternativas, a norma admite inclinações maiores em desníveis pequenos."},
+{c:"*",a:"pt",t:"Semântica: sinônimos, antônimos, conotação e denotação",s:"Na frase “O secretário ratificou a decisão tomada pela comissão”, o verbo destacado pode ser substituído, sem alteração de sentido, por:",o:["corrigiu","confirmou","anulou","questionou","adiou"],r:1,e:"Ratificar significa confirmar, validar. Não confunda com retificar, que significa corrigir (alternativa A). Esse par de parônimos é muito cobrado."},
+{c:"*",a:"pt",t:"Emprego das classes de palavras",s:"Assinale a alternativa em que a palavra “meio” está empregada de acordo com a norma-padrão.",o:["A servidora ficou meia preocupada com o prazo.","As portas estavam meias abertas.","Ela chegou ao meio-dia e meio.","A candidata estava meio nervosa antes da prova.","Comprou meio garrafa de água."],r:3,e:"Quando significa “um pouco”, “meio” é advérbio e não varia: “meio nervosa”, “meio abertas”. Quando é numeral (metade), concorda com o substantivo: “meia garrafa”, “meio-dia e meia” (meia hora)."},
+{c:"*",a:"pt",t:"Literatura brasileira: prosa, poesia, autores, obras e figuras de linguagem",s:"Na frase “Nas férias, li Machado de Assis inteiro”, ocorre a figura de linguagem chamada:",o:["metáfora","hipérbole","metonímia","antítese","eufemismo"],r:2,e:"Metonímia é o uso de um termo no lugar de outro com o qual tem relação de proximidade: aqui, o autor no lugar da obra. Metáfora é comparação implícita; hipérbole é exagero; antítese é oposição de ideias; eufemismo suaviza uma ideia desagradável."},
+{c:"*",a:"rl",t:"Matemática financeira: sistema monetário, porcentagem, juros simples",s:"Um produto custava R$ 80,00, sofreu um aumento de 25% e, depois, um desconto de 20% sobre o novo preço. O preço final do produto é:",o:["R$ 76,00","R$ 80,00","R$ 84,00","R$ 85,00","R$ 100,00"],r:1,e:"Com o aumento: 80 × 1,25 = R$ 100,00. Com o desconto: 100 × 0,80 = R$ 80,00. Aumentar 25% e depois descontar 20% devolve ao valor inicial, pois 1,25 × 0,8 = 1."},
+{c:"*",a:"rl",t:"Áreas de triângulos, retângulos e círculos; medidas de superfície",s:"Um canteiro circular tem 3 metros de raio. Considerando π = 3,14, a área do canteiro é:",o:["9,42 m²","18,84 m²","28,26 m²","56,52 m²","113,04 m²"],r:2,e:"Área do círculo: A = π × r² = 3,14 × 9 = 28,26 m². A alternativa B (18,84) é o comprimento da circunferência, 2πr, e não a área."},
+{c:"*",a:"rl",t:"Sequências de números, figuras e letras; sequências lógicas",s:"Observe a sequência: 2, 6, 12, 20, 30, ... O próximo termo é:",o:["36","40","42","44","48"],r:2,e:"As diferenças entre os termos crescem de 2 em 2: +4, +6, +8, +10. A próxima diferença é +12, então 30 + 12 = 42. Outra forma de ver: os termos são 1×2, 2×3, 3×4, 4×5, 5×6, e o próximo é 6×7 = 42."},
+{c:"*",a:"inf",t:"Word 2016",s:"No Microsoft Word 2016, versão em português, o atalho de teclado que aplica negrito ao texto selecionado é:",o:["Ctrl + B","Ctrl + N","Ctrl + G","Ctrl + I","Ctrl + S"],r:1,e:"No Word em português, Ctrl + N aplica negrito, Ctrl + I aplica itálico e Ctrl + S aplica sublinhado. Ctrl + B salva o documento. Na versão em inglês, negrito é Ctrl + B, e a banca costuma explorar essa diferença."},
+{c:"*",a:"inf",t:"Excel 2016",s:"No Excel 2016, a função que conta quantas células de um intervalo atendem a um critério, como =___(A1:A20;\">50\"), é:",o:["SOMA","CONT.VALORES","CONT.SE","MÉDIA","PROCV"],r:2,e:"CONT.SE conta as células que atendem a um critério. CONT.VALORES conta as células não vazias, sem critério. SOMA soma valores, MÉDIA calcula a média e PROCV procura um valor em uma tabela."},
+{c:"*",a:"inf",t:"E-mail: Outlook, Gmail e Webmail (Zimbra)",s:"Ao enviar um e-mail, o usuário deseja que um destinatário receba a mensagem sem que os demais destinatários saibam disso. Ele deve colocar o endereço desse destinatário no campo:",o:["Para","Cc","Cco","Assunto","Responder a"],r:2,e:"Cco (cópia carbono oculta) envia a mensagem sem mostrar esse endereço aos demais. No campo Cc (com cópia), todos os destinatários veem quem recebeu a cópia."},
+{c:"*",a:"inf",t:"Windows 10 e 11 e Linux Ubuntu",s:"No terminal do Linux Ubuntu, o comando usado para listar os arquivos e pastas do diretório atual é:",o:["cd","ls","rm","mkdir","pwd"],r:1,e:"ls lista o conteúdo do diretório. cd muda de diretório, rm remove arquivos, mkdir cria diretórios e pwd mostra o caminho do diretório atual."},
+{c:"*",a:"leg",t:"CF/88: direitos e garantias fundamentais (arts. 5º a 17)",s:"De acordo com o art. 5º, XI, da Constituição Federal, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, para prestar socorro ou:",o:["a qualquer hora, por ordem de autoridade policial.","durante o dia, por determinação judicial.","durante a noite, por determinação judicial.","a qualquer hora, por determinação do Ministério Público.","durante o dia, por ordem de qualquer servidor público."],r:1,e:"Sem consentimento, só se entra na casa em flagrante delito, desastre, para prestar socorro (a qualquer hora) ou, durante o dia, por determinação judicial. Ordem de juiz à noite não autoriza a entrada."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Segundo o art. 41 da Constituição Federal, os servidores nomeados para cargo de provimento efetivo em virtude de concurso público são estáveis após:",o:["1 ano de efetivo exercício.","2 anos de efetivo exercício.","3 anos de efetivo exercício.","5 anos de efetivo exercício.","a posse no cargo."],r:2,e:"Desde a Emenda Constitucional 19/1998, a estabilidade é adquirida após 3 anos de efetivo exercício. Como condição para isso, é obrigatória a avaliação especial de desempenho por comissão instituída para essa finalidade."},
+{c:"*",a:"leg",t:"Prioridade de atendimento (Lei 10.048/2000)",s:"A Lei nº 10.048/2000 garante atendimento prioritário a diversos grupos. NÃO está entre eles:",o:["pessoas com deficiência","idosos com idade igual ou superior a 60 anos","gestantes e lactantes","pessoas com crianças de colo","estudantes universitários"],r:4,e:"A lei garante prioridade a pessoas com deficiência, idosos com 60 anos ou mais, gestantes, lactantes, pessoas com crianças de colo, obesos e pessoas com mobilidade reduzida, entre outros. Estudantes não estão na lista."},
+{c:"AA",a:"esp",t:"Orçamento público",s:"O princípio orçamentário segundo o qual a lei orçamentária deve conter todas as receitas e todas as despesas do ente público é o princípio da:",o:["anualidade","exclusividade","universalidade","unidade","publicidade"],r:2,e:"Universalidade: todas as receitas e despesas devem constar do orçamento. Anualidade: o orçamento vale por um exercício. Exclusividade: a lei orçamentária não traz matéria estranha à previsão de receita e fixação de despesa. Unidade: um único orçamento por ente."},
+{c:"AA",a:"esp",t:"Correspondência comercial e redação oficial",s:"Segundo o Manual de Redação da Presidência da República, em uma comunicação oficial dirigida ao Prefeito Municipal, o pronome de tratamento adequado é:",o:["Vossa Senhoria","Vossa Magnificência","Vossa Excelência","Vossa Eminência","Vossa Santidade"],r:2,e:"Prefeitos, assim como governadores, deputados e juízes, recebem o tratamento Vossa Excelência. Vossa Senhoria é usado para as demais autoridades e particulares; Vossa Magnificência, para reitores; Vossa Eminência, para cardeais."},
+{c:"AA",a:"esp",t:"Planejamento, organização, direção e controle",s:"A função administrativa que consiste em acompanhar e medir os resultados alcançados, compará-los com o que foi planejado e corrigir desvios é a função de:",o:["planejamento","organização","direção","controle","coordenação"],r:3,e:"No ciclo PODC, controle é medir o desempenho, comparar com os objetivos e corrigir. Planejamento define objetivos e meios; organização distribui tarefas e recursos; direção conduz e motiva as pessoas."},
+{c:"AA",a:"esp",t:"Bens públicos",s:"A característica dos bens públicos que impede que eles sejam adquiridos por usucapião é a:",o:["alienabilidade","impenhorabilidade","imprescritibilidade","não onerabilidade","inalienabilidade absoluta"],r:2,e:"Imprescritibilidade significa que os bens públicos não podem ser adquiridos por usucapião (CF, arts. 183, § 3º, e 191, parágrafo único). Impenhorabilidade impede que sejam penhorados; não onerabilidade impede que sejam dados em garantia."},
 {c:"FO",a:"esp",t:"Código Civil, art. 1.288: águas entre prédios (direito de vizinhança)",s:"Nos termos do art. 1.288 do Código Civil, quanto às águas que correm naturalmente do prédio superior para o inferior, é CORRETO afirmar que o dono ou possuidor do prédio inferior:",o:["pode construir barreiras para impedir o fluxo.","é obrigado a recebê-las, não podendo realizar obras que embaracem seu fluxo.","pode exigir indenização sempre que receber as águas.","só é obrigado a recebê-las se houver contrato.","pode desviá-las para a via pública."],r:1,e:"Art. 1.288: o dono ou possuidor do prédio inferior é obrigado a receber as águas que correm naturalmente do superior, não podendo realizar obras que embaracem o seu fluxo; e a condição natural e anterior do prédio inferior não pode ser agravada por obras feitas pelo dono do prédio superior."}
 ];
 
 /* ---------- Estado e utilidades ---------- */
 const $=s=>document.querySelector(s);
+const HOSTED=!!(window.claude&&window.claude.use);
+if(!HOSTED)document.documentElement.classList.add("standalone");
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let sample=null, tts=null, db=null, uid=null;
@@ -408,6 +429,7 @@ $("#parea").onchange=()=>fillTopics($("#parea"),$("#ptopico"));
 $("#cargo").onchange=()=>{cargo=$("#cargo").value;LS.set("cargo",cargo);refreshSelectors();showBank()};
 function renderDist(){const b=$("#distBox");b.innerHTML="";AREAS.forEach(([k,n,q])=>{const d=el("div");d.append(el("b",null,q+" questões"),el("span",null,n+" · "+(q*2.5).toLocaleString("pt-BR")+" pts"));b.append(d)})}
 refreshSelectors();
+if(!HOSTED){$("#simFull").textContent="Simulado com todo o banco";$("#gstatus").textContent=""}
 
 /* ---------- Renderização de questão ---------- */
 const LET="ABCDE";
@@ -491,7 +513,7 @@ function showBank(){
   const qs=SEED.filter(q=>(q.c==="*"||q.c===cargo)&&(q.a===area));
   const pool=qs.length?qs:SEED.filter(q=>q.c==="*"||q.c===cargo);
   pool.forEach((q,i)=>list.append(qCard(Object.assign({src:"Banco"},q),{num:i+1})));
-  $("#gstatus").textContent=pool.length+" questões do banco ("+(qs.length?areaName(area):"todas as áreas")+"). Para mais, use “Gerar questões com IA”.";
+  $("#gstatus").textContent=pool.length+" questões do banco ("+(qs.length?areaName(area):"todas as áreas")+")."+(HOSTED?" Para mais, use “Gerar questões com IA”.":"");
 }
 $("#banco").onclick=showBank;
 $("#area").addEventListener("change",showBank);
@@ -500,7 +522,7 @@ showBank();
 /* ---------- Simulado ---------- */
 let simCards=[],simT=null,simStart=0;
 async function runSim(full){
-  if(!sample){$("#sstatus").textContent="O simulado usa a IA para criar questões inéditas e só funciona no claude.ai, conectado à sua conta.";return}
+  if(!sample){bankSim(full);return}
   const plan=full?AREAS.map(([k,,q])=>[k,q]):[["pt",1],["rl",1],["inf",1],["leg",1],["esp",6]];
   $("#simMini").disabled=$("#simFull").disabled=true;$("#simResult").hidden=true;$("#simEnd").hidden=true;
   const list=$("#simList");list.innerHTML="";simCards=[];let num=0;
@@ -518,6 +540,20 @@ async function runSim(full){
     clearInterval(simT);simT=setInterval(()=>{const r=Math.max(0,lim-(Date.now()-simStart));const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);tm.textContent="Tempo restante "+String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")+":"+String(s).padStart(2,"0");if(r===0)endSim()},1000);
   }catch(e){$("#sstatus").textContent=errMsg(e)+(simCards.length?" As questões já criadas continuam abaixo.":"");if(simCards.length)$("#simEnd").hidden=false}
   finally{$("#simMini").disabled=$("#simFull").disabled=false}
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bankSim(full){
+  const pool=SEED.filter(q=>q.c==="*"||q.c===cargo);
+  const want=full?null:{pt:1,rl:1,inf:1,leg:1,esp:6};
+  let pick=[];
+  AREAS.forEach(([k])=>{const of=shuffle(pool.filter(q=>q.a===k));pick=pick.concat(want?of.slice(0,want[k]):of)});
+  if(want&&pick.length<10)pick=pick.concat(shuffle(pool.filter(q=>!pick.includes(q))).slice(0,10-pick.length));
+  $("#simResult").hidden=true;const list=$("#simList");list.innerHTML="";simCards=[];let num=0,last="";
+  pick.forEach(q=>{if(q.a!==last){list.append(el("h3",null,areaName(q.a)));last=q.a}const qq=Object.assign({},q);const c=qCard(qq,{exam:true,num:++num});c._q=qq;simCards.push(c);list.append(c)});
+  $("#sstatus").textContent=simCards.length+" questões do banco"+(HOSTED?"":" (no link do GitHub o simulado usa o banco de questões)")+". Bom simulado!";
+  $("#simEnd").hidden=false;simStart=Date.now();
+  const lim=(full?240:60)*60e3;const tm=$("#simTimer");tm.hidden=false;
+  clearInterval(simT);simT=setInterval(()=>{const r=Math.max(0,lim-(Date.now()-simStart));const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);tm.textContent="Tempo restante "+String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")+":"+String(s).padStart(2,"0");if(r===0)endSim()},1000);
 }
 function endSim(){
   clearInterval(simT);$("#simTimer").hidden=true;$("#simEnd").hidden=true;

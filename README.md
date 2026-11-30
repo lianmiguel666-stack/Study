@@ -6,8 +6,8 @@ Assistente de estudos para o **Concurso Público nº 4/2026 da Prefeitura de Cur
 
 | Caminho | O que é |
 |---|---|
-| `app/index.html` | O app completo em um único arquivo. Abra no navegador. |
-| `app/artifact.html` | A mesma página no formato publicado no claude.ai (sem `<head>`, que o claude.ai acrescenta). |
+| `index.html` | O app completo em um único arquivo. É o que abre em https://lianmiguel666-stack.github.io/Study/ |
+| `src/artifact.html` | A mesma página no formato publicado no claude.ai (sem `<head>`, que o claude.ai acrescenta). |
 | `docs/edital.md` | Resumo do edital: cargos, distribuição das questões, conteúdo e datas. |
 | `automacao/questoes-do-dia.md` | Instruções da tarefa agendada que cria as questões do dia. |
 
@@ -23,4 +23,4 @@ Assistente de estudos para o **Concurso Público nº 4/2026 da Prefeitura de Cur
 
 A versão hospedada no claude.ai (https://claude.ai/artifact/GyRPEemxcrMUk5oeiwAQyK) tem tudo, porque recebe as capacidades `sample` (IA), `tts` (voz), `db` e `user`.
 
-Abrindo `app/index.html` direto no navegador ou pelo GitHub Pages, funcionam o banco de questões, o simulado de correção, os episódios prontos com a voz do aparelho e o desempenho salvo no navegador. Gerar questões ou episódios novos e ver as questões do dia exigem a versão do claude.ai.
+No link do GitHub Pages (ou abrindo `index.html` direto), funcionam o banco de 40 questões, o simulado montado com o banco, os episódios prontos com a voz do aparelho e o desempenho salvo no navegador. Os botões que dependem de IA (gerar questões, criar episódios, questões do dia) ficam escondidos ali e só aparecem na versão do claude.ai.
