@@ -31,6 +31,7 @@
   --amber:#e6a65c; --amber-soft:#3a2a16; --hero:#10291f; --hero-fg:#e8f3ed; --hero-muted:#8fb3a1;
   --ok:#5cc98a; --ok-soft:#163726; --bad:#f07f74; --bad-soft:#3f1c19; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
 .wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -53,7 +54,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .kpi .l{font-size:.82rem;color:var(--hero-muted)}
 .daysbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
 .daysbar i{display:block;height:100%;background:#f2b56b;border-radius:3px}
-@media (max-width:560px){.kpis{grid-template-columns:1fr 1fr}.kpi:first-child{grid-column:1/-1}}
+@media (max-width:640px){.hero .wrap{padding-block:12px 14px;gap:12px}.kpis{grid-template-columns:1.2fr 1fr 1fr;gap:8px}.kpi{padding:9px 10px}.kpi .v{font-size:1.35rem!important}.kpi .l{font-size:.72rem;line-height:1.25}.daysbar{margin-top:6px}}
 /* Tabs */
 .tabsbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -149,6 +150,44 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .eplist button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:700px){.split{grid-template-columns:1fr}}
+
+/* Celular: texto e toques maiores, abas fixas embaixo */
+@media (max-width:640px){
+  body{font-size:17px}
+  .tabsbar{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .tabsbar .wrap{padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+  nav.tabs{justify-content:space-between;gap:0}
+  .tab{flex:1 1 0;flex-direction:column;gap:3px;font-size:.72rem;padding:9px 2px 8px;border-bottom:0;border-top:3px solid transparent;min-width:0}
+  .tab svg{width:24px;height:24px}
+  .tab[aria-selected=true]{border-top-color:var(--accent);background:var(--accent-soft)}
+  main{padding-block:16px calc(110px + env(safe-area-inset-bottom,0px))}
+  .panel,.q{padding:18px 16px;border-radius:16px}
+  select,input[type=text],textarea{font-size:17px;min-height:48px;width:100%}
+  .row{flex-direction:column;align-items:stretch}
+  .row .field{flex:1 1 auto!important}
+  .btn{min-height:50px;justify-content:center;font-size:1.02rem;width:100%}
+  .alt{padding:14px 14px;font-size:1.02rem;min-height:56px}
+  .alt .L{width:32px;height:32px;font-size:.95rem}
+  .q .stem{font-size:1.06rem}
+  .kpi .v{font-size:1.7rem}
+  .brand span{display:none}
+  .cargo-pick{width:100%}
+  .cargo-pick select{flex:1;min-height:44px}
+  .player{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .pinfo{width:100%;align-items:center}
+  .prog{width:100%}
+  .pmeta{justify-content:center}
+  .playbtn{width:88px;height:88px}
+  .playbtn svg{width:38px;height:38px}
+  .ctrls{justify-content:center}
+  .iconbtn{width:52px;height:52px}
+  .iconbtn svg{width:22px;height:22px}
+  .ctrls select{width:auto;min-height:44px}
+  .ctrls label{width:auto}
+  .eplist button{padding:11px 14px;font-size:.95rem}
+  .line{grid-template-columns:3em 1fr;padding:12px 8px;font-size:1rem}
+  h2{font-size:1.4rem}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -169,13 +208,13 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
       </div>
     </div>
     <div class="kpis">
-      <div class="kpi"><div class="v amber"><span id="dias">--</span> dias</div><div class="l">até a prova · domingo, 13/12/2026</div><div class="daysbar"><i id="daysfill"></i></div></div>
-      <div class="kpi"><div class="v" id="kResp">0</div><div class="l">questões respondidas</div></div>
-      <div class="kpi"><div class="v" id="kPct">–</div><div class="l">de acertos · meta 60%</div></div>
+      <div class="kpi"><div class="v amber"><span id="dias">--</span> dias</div><div class="l">até a prova (13/12)</div><div class="daysbar"><i id="daysfill"></i></div></div>
+      <div class="kpi"><div class="v" id="kResp">0</div><div class="l">respondidas</div></div>
+      <div class="kpi"><div class="v" id="kPct">–</div><div class="l">acertos (meta 60%)</div></div>
     </div>
   </div>
 </header>
-<div class="tabsbar"><div class="wrap"><nav class="tabs" role="tablist" aria-label="Seções">
+<div class="tabsbar" id="tabsbar"><div class="wrap"><nav class="tabs" role="tablist" aria-label="Seções">
   <button class="tab" role="tab" id="t-questoes" aria-selected="true" data-v="questoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Questões</button>
   <button class="tab" role="tab" id="t-simulado" aria-selected="false" data-v="simulado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Simulado</button>
   <button class="tab" role="tab" id="t-podcast" aria-selected="false" data-v="podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Podcast</button>
@@ -248,6 +287,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
       <select id="pengsel"><option value="auto" selected>Automática</option><option value="claude">Voz do Claude</option><option value="browser">Voz do aparelho</option></select>
     </div>
     <p class="status" id="pstatus" role="status"></p>
+    <button class="btn ghost" id="ptest" type="button" style="align-self:flex-start;margin-top:8px">Testar o som</button>
     <div class="eplist" id="eplist" aria-label="Episódios"></div>
   </div>
 
@@ -590,7 +630,8 @@ function updUI(){
   $("#pprev").disabled=cur<=0;$("#pnext").disabled=cur>=n-1;
 }
 function finish(){playing=false;cur=0;updUI();$("#pfill").style.width="100%";pstat("Fim do episódio.")}
-function stopAll(){runId++;playing=false;try{tts&&tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}clearInterval(keepAlive);updUI()}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function stopAll(){runId++;playing=false;try{tts&&tts.stop()}catch(e){}try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}clearInterval(keepAlive);updUI()}
 
 /* Voz do aparelho (Web Speech API) */
 let bVoices=[],keepAlive=null;
@@ -601,7 +642,6 @@ function chunks(t){const parts=t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t];const out=[
 function playBrowser(from){
   if(!("speechSynthesis" in window)){playing=false;updUI();pstat("Este aparelho não tem leitura em voz alta. Tente no Chrome do computador ou no app do Claude no computador.",true);return}
   const synth=speechSynthesis;const run=runId;engine="browser";
-  try{synth.cancel()}catch(e){}
   const rate=+$("#pvel").value;let i=from,parts=chunks(ep.lines[i].text),k=0,started=false;
   $("#peng").textContent="Voz do aparelho"+(bVoices[0]?" ("+bVoices[0].name.replace(/\s*\(.*\)/,"")+")":"");
   const say=()=>{
@@ -616,7 +656,7 @@ function playBrowser(from){
     synth.speak(u);
   };
   say();
-  clearInterval(keepAlive);keepAlive=setInterval(()=>{if(run!==runId){clearInterval(keepAlive);return}try{if(synth.speaking&&!synth.paused){synth.pause();synth.resume()}}catch(e){}},10000);
+  clearInterval(keepAlive);if(!IOS)keepAlive=setInterval(()=>{if(run!==runId){clearInterval(keepAlive);return}try{if(synth.speaking&&!synth.paused){synth.pause();synth.resume()}}catch(e){}},10000);
   setTimeout(()=>{if(run===runId&&!started&&playing){pstat(bVoices.length?"O som não começou. Confira se o aparelho não está no silencioso e toque no play de novo.":"Seu aparelho não tem voz em português instalada. Tente no Chrome do computador ou instale a voz pt-BR nas configurações de acessibilidade.",true)}},3500);
 }
 
@@ -642,6 +682,10 @@ function playFrom(i){
   else{if(pick==="claude"&&!tts)pstat("A voz do Claude não está disponível neste aparelho; usando a voz do aparelho.");playBrowser(cur)}
 }
 $("#pplay").onclick=()=>{if(playing){stopAll();pstat("Pausado. Toque no play para continuar desta fala.")}else playFrom(cur)};
+$("#ptest").onclick=()=>{stopAll();if(tts&&$("#pengsel").value!=="browser"){tts.speak({text:"Teste de áudio. Se você está ouvindo, o podcast vai funcionar.",language:"pt-BR"}).then(()=>pstat("Som funcionando com a voz do Claude.")).catch(()=>pstat("A voz do Claude falhou; escolha Voz do aparelho.",true));return}
+  if(!("speechSynthesis" in window)){pstat("Este navegador não tem leitura em voz alta.",true);return}
+  loadVoices();const u=new SpeechSynthesisUtterance("Teste de áudio. Se você está ouvindo, o podcast vai funcionar.");u.lang="pt-BR";if(bVoices[0])u.voice=bVoices[0];let ok=false;u.onstart=()=>{ok=true;pstat("Som funcionando"+(bVoices[0]?" com a voz "+bVoices[0].name:"")+".")};u.onerror=e=>pstat("O aparelho não conseguiu falar ("+e.error+").",true);speechSynthesis.speak(u);
+  setTimeout(()=>{if(!ok)pstat(IOS?"Sem som? No iPhone, aumente o volume com os botões laterais, desligue o modo silencioso e confira em Ajustes › Acessibilidade › Conteúdo Falado › Vozes se há voz em Português (Brasil).":"Sem som? Confira o volume e se há voz em português instalada.",true)},2500)};
 $("#pstop").onclick=()=>{stopAll();cur=0;updUI();pstat("")};
 $("#pprev").onclick=()=>{const was=playing;cur=Math.max(0,cur-1);if(was)playFrom(cur);else updUI()};
 $("#pnext").onclick=()=>{const was=playing;cur=Math.min(ep.lines.length-1,cur+1);if(was)playFrom(cur);else updUI()};
