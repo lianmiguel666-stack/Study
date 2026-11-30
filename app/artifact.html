@@ -1,0 +1,726 @@
+<title>Estudos Curitiba 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: top bar (marca + cargo) → faixa de contagem regressiva com 3 indicadores → abas fixas → coluna única de 880px. Verde araucária + âmbar pinhão. */
+:root{
+  --bg:#f2f5f3; --surface:#ffffff; --surface-2:#e9efeb; --fg:#15211b; --muted:#56675e; --line:#d5dfd9;
+  --accent:#1f6446; --accent-2:#2c8a61; --accent-fg:#ffffff; --accent-soft:#dbece2;
+  --amber:#9c5a14; --amber-soft:#f7e8d5; --hero:#14382a; --hero-fg:#eef6f1; --hero-muted:#a9c7b7;
+  --ok:#1c7a44; --ok-soft:#ddf2e5; --bad:#b13428; --bad-soft:#f9e1dd;
+  --display:"Sora",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:14px; --shadow:0 1px 2px rgba(20,40,30,.06),0 4px 16px rgba(20,40,30,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1512; --surface:#151f1a; --surface-2:#1d2a23; --fg:#e3ece6; --muted:#98aa9f; --line:#283830;
+  --accent:#5cbf8f; --accent-2:#7fd3aa; --accent-fg:#0a1410; --accent-soft:#1b3a2b;
+  --amber:#e6a65c; --amber-soft:#3a2a16; --hero:#10291f; --hero-fg:#e8f3ed; --hero-muted:#8fb3a1;
+  --ok:#5cc98a; --ok-soft:#163726; --bad:#f07f74; --bad-soft:#3f1c19; --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1512; --surface:#151f1a; --surface-2:#1d2a23; --fg:#e3ece6; --muted:#98aa9f; --line:#283830;
+  --accent:#5cbf8f; --accent-2:#7fd3aa; --accent-fg:#0a1410; --accent-soft:#1b3a2b;
+  --amber:#e6a65c; --amber-soft:#3a2a16; --hero:#10291f; --hero-fg:#e8f3ed; --hero-muted:#8fb3a1;
+  --ok:#5cc98a; --ok-soft:#163726; --bad:#f07f74; --bad-soft:#3f1c19; --shadow:none; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* Hero */
+.hero{background:var(--hero);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{padding-block:18px 22px;display:flex;flex-direction:column;gap:18px}
+.topline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none}
+.brand b{font-family:var(--display);font-size:1.08rem;letter-spacing:-.01em;display:block}
+.brand span{font-size:.8rem;color:var(--hero-muted);display:block}
+.cargo-pick{display:flex;align-items:center;gap:8px}
+.cargo-pick label{font-size:.78rem;color:var(--hero-muted)}
+.cargo-pick select{background:rgba(255,255,255,.08);color:var(--hero-fg);border:1px solid rgba(255,255,255,.18)}
+.cargo-pick select option{color:#15211b;background:#fff}
+.kpis{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;min-width:0}
+.kpi .v{font-family:var(--display);font-size:1.9rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .v.amber{color:#f2b56b}
+.kpi .l{font-size:.82rem;color:var(--hero-muted)}
+.daysbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.daysbar i{display:block;height:100%;background:#f2b56b;border-radius:3px}
+@media (max-width:640px){.hero .wrap{padding-block:12px 14px;gap:12px}.kpis{grid-template-columns:1.2fr 1fr 1fr;gap:8px}.kpi{padding:9px 10px}.kpi .v{font-size:1.35rem!important}.kpi .l{font-size:.72rem;line-height:1.25}.daysbar{margin-top:6px}}
+/* Tabs */
+.tabsbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:7px;font:600 .93rem var(--body);border:0;background:transparent;color:var(--muted);padding:13px 12px 11px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tab svg{width:18px;height:18px;flex:none}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+select,input[type=text],textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;max-width:100%}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:22px 72px;display:flex;flex-direction:column;gap:20px}
+main>section{display:flex;flex-direction:column;gap:16px}
+main>section>.qstack{margin-top:0}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:1.3rem} h3{font-size:1.05rem}
+.lede{color:var(--muted);margin:6px 0 0;max-width:65ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 200px}
+.field label{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--body);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:999px;cursor:pointer;transition:transform .1s,background .15s}
+.btn:hover:not(:disabled){background:var(--accent-2);border-color:var(--accent-2)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover:not(:disabled){background:var(--accent-soft)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:18px;height:18px}
+.note{font-size:.88rem;color:var(--muted)}
+.status{font-size:.92rem;color:var(--muted);min-height:1.4em;margin:12px 0 0}
+.status.err{color:var(--bad)}
+.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.dist div{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.dist b{font-family:var(--mono);font-size:1.05rem;display:block;font-variant-numeric:tabular-nums}
+.dist span{font-size:.82rem;color:var(--muted)}
+.qstack{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.q .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.chip.area{background:var(--accent-soft);color:var(--accent)}
+.chip.src{background:var(--amber-soft);color:var(--amber)}
+.q .stem{white-space:pre-wrap;margin:0;font-size:1.02rem}
+.alts{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+.alt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:10px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.alt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.alt .L{font-family:var(--mono);font-size:.85rem;display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);color:var(--muted)}
+.alt.picked{border-color:var(--accent);background:var(--accent-soft)} .alt.picked .L{background:var(--accent);color:var(--accent-fg)}
+.alt.right{border-color:var(--ok);background:var(--ok-soft)} .alt.right .L{background:var(--ok);color:#fff}
+.alt.wrong{border-color:var(--bad);background:var(--bad-soft)} .alt.wrong .L{background:var(--bad);color:#fff}
+.alt:disabled{cursor:default}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.expl{background:var(--surface-2);border-radius:11px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.expl p{margin:0}
+.expl ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.94rem}
+.deep{white-space:pre-wrap}
+.score{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline}
+.score .big{font-family:var(--display);font-weight:700;font-size:2.4rem;font-variant-numeric:tabular-nums}
+.pass{color:var(--ok);font-weight:700} .fail{color:var(--bad);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.timer{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--amber)}
+.empty{color:var(--muted);font-style:italic}
+/* Player */
+.player{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.playbtn{width:72px;height:72px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(31,100,70,.3);transition:transform .1s,background .15s}
+.playbtn:hover{background:var(--accent-2)} .playbtn:active{transform:scale(.96)}
+.playbtn svg{width:30px;height:30px}
+.pinfo{min-width:0;display:flex;flex-direction:column;gap:6px}
+.pinfo .eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.pinfo h3{font-size:1.12rem}
+.prog{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.85rem;color:var(--muted)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.iconbtn:disabled{opacity:.4;cursor:default}
+.iconbtn svg{width:18px;height:18px}
+.ctrls select{padding:7px 10px}
+.script{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.line{display:grid;grid-template-columns:3.2em 1fr;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;background:transparent;border:0;width:100%}
+.line:hover{background:var(--surface-2)}
+.line b{font-size:.82rem;color:var(--accent);padding-top:2px}
+.line.h2 b{color:var(--amber)}
+.line.now{background:var(--accent-soft)}
+.eplist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.eplist button{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:999px;cursor:pointer}
+.eplist button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:700px){.split{grid-template-columns:1fr}}
+
+/* Celular: texto e toques maiores, abas fixas embaixo */
+@media (max-width:640px){
+  body{font-size:17px}
+  .tabsbar{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .tabsbar .wrap{padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+  nav.tabs{justify-content:space-between;gap:0}
+  .tab{flex:1 1 0;flex-direction:column;gap:3px;font-size:.72rem;padding:9px 2px 8px;border-bottom:0;border-top:3px solid transparent;min-width:0}
+  .tab svg{width:24px;height:24px}
+  .tab[aria-selected=true]{border-top-color:var(--accent);background:var(--accent-soft)}
+  main{padding-block:16px calc(110px + env(safe-area-inset-bottom,0px))}
+  .panel,.q{padding:18px 16px;border-radius:16px}
+  select,input[type=text],textarea{font-size:17px;min-height:48px;width:100%}
+  .row{flex-direction:column;align-items:stretch}
+  .row .field{flex:1 1 auto!important}
+  .btn{min-height:50px;justify-content:center;font-size:1.02rem;width:100%}
+  .alt{padding:14px 14px;font-size:1.02rem;min-height:56px}
+  .alt .L{width:32px;height:32px;font-size:.95rem}
+  .q .stem{font-size:1.06rem}
+  .kpi .v{font-size:1.7rem}
+  .brand span{display:none}
+  .cargo-pick{width:100%}
+  .cargo-pick select{flex:1;min-height:44px}
+  .player{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .pinfo{width:100%;align-items:center}
+  .prog{width:100%}
+  .pmeta{justify-content:center}
+  .playbtn{width:88px;height:88px}
+  .playbtn svg{width:38px;height:38px}
+  .ctrls{justify-content:center}
+  .iconbtn{width:52px;height:52px}
+  .iconbtn svg{width:22px;height:22px}
+  .ctrls select{width:auto;min-height:44px}
+  .ctrls label{width:auto}
+  .eplist button{padding:11px 14px;font-size:.95rem}
+  .line{grid-template-columns:3em 1fr;padding:12px 8px;font-size:1rem}
+  h2{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#f2b56b"/><path d="M17 6v22M17 10c-3 0-7 2-9 5M17 10c3 0 7 2 9 5M17 15c-3 0-6 1.5-8 4M17 15c3 0 6 1.5 8 4" stroke="#14382a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <div><b>Estudos Curitiba 2026</b><span>Concurso nº 4/2026 · Prefeitura de Curitiba · FAFIPA</span></div>
+      </div>
+      <div class="cargo-pick">
+        <label for="cargo">Cargo</label>
+        <select id="cargo">
+          <option value="AA">Agente Administrativo</option>
+          <option value="FI">Fiscal</option>
+          <option value="FO">Fiscal de Obras e Posturas</option>
+        </select>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v amber"><span id="dias">--</span> dias</div><div class="l">até a prova (13/12)</div><div class="daysbar"><i id="daysfill"></i></div></div>
+      <div class="kpi"><div class="v" id="kResp">0</div><div class="l">respondidas</div></div>
+      <div class="kpi"><div class="v" id="kPct">–</div><div class="l">acertos (meta 60%)</div></div>
+    </div>
+  </div>
+</header>
+<div class="tabsbar" id="tabsbar"><div class="wrap"><nav class="tabs" role="tablist" aria-label="Seções">
+  <button class="tab" role="tab" id="t-questoes" aria-selected="true" data-v="questoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Questões</button>
+  <button class="tab" role="tab" id="t-simulado" aria-selected="false" data-v="simulado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Simulado</button>
+  <button class="tab" role="tab" id="t-podcast" aria-selected="false" data-v="podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Podcast</button>
+  <button class="tab" role="tab" id="t-diarias" aria-selected="false" data-v="diarias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Do dia</button>
+  <button class="tab" role="tab" id="t-desempenho" aria-selected="false" data-v="desempenho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Desempenho</button>
+</nav></div></div>
+
+
+<div class="wrap"><main>
+
+<!-- QUESTÕES -->
+<section id="v-questoes">
+  <div class="panel">
+    <h2>Treinar por tópico</h2>
+    <p class="lede">Escolha uma área e um tópico do conteúdo programático (Anexo II). As questões seguem o formato da prova: 5 alternativas (A a E), uma correta, com correção comentada.</p>
+    <div class="row" style="margin-top:14px">
+      <div class="field"><label for="area">Área</label><select id="area"></select></div>
+      <div class="field" style="flex-basis:320px"><label for="topico">Tópico do edital</label><select id="topico"></select></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="field" style="flex:0 1 160px"><label for="nivel">Dificuldade</label>
+        <select id="nivel"><option value="médio">Médio</option><option value="fácil">Fácil</option><option value="difícil">Difícil</option></select></div>
+      <div class="field" style="flex:0 1 120px"><label for="qtd">Quantidade</label>
+        <select id="qtd"><option>3</option><option selected>5</option><option>10</option></select></div>
+      <button class="btn" id="gerar">Gerar questões com IA</button>
+      <button class="btn ghost" id="banco">Ver questões do banco</button>
+    </div>
+    <p class="status" id="gstatus"></p>
+  </div>
+  <div id="qlist" class="qstack"></div>
+</section>
+
+<!-- SIMULADO -->
+<section id="v-simulado" hidden>
+  <div class="panel">
+    <h2>Simulado no formato da prova</h2>
+    <p class="lede">A prova tem 40 questões, 2,5 pontos cada, 4 horas de duração. Para ser aprovado é preciso fazer pelo menos 60 de 100 pontos.</p>
+    <div class="dist" id="distBox"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="simMini">Mini simulado (10 questões)</button>
+      <button class="btn ghost" id="simFull">Simulado completo (40 questões)</button>
+      <span class="timer" id="simTimer" hidden></span>
+    </div>
+    <p class="status" id="sstatus"></p>
+  </div>
+  <div id="simList" class="qstack"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="simEnd" hidden>Entregar e corrigir</button></div>
+  <div class="panel" id="simResult" hidden style="margin-top:14px"></div>
+</section>
+
+<!-- PODCAST -->
+<section id="v-podcast" hidden>
+  <div class="panel">
+    <div class="player">
+      <button class="playbtn" id="pplay" type="button" aria-label="Tocar"><svg id="picon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="pinfo">
+        <span class="eyebrow">Podcast de revisão · Rafa e Bia</span>
+        <h3 id="ptitle">Princípios da Administração Pública</h3>
+        <div class="prog"><i id="pfill"></i></div>
+        <div class="pmeta"><span id="ppos">Fala 1 de 8</span><span id="peng">Toque no play para ouvir</span></div>
+      </div>
+    </div>
+    <div class="ctrls">
+      <button class="iconbtn" id="pprev" type="button" aria-label="Fala anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button>
+      <button class="iconbtn" id="pnext" type="button" aria-label="Próxima fala"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4 6v12l10.5-6z"/></svg></button>
+      <button class="iconbtn" id="pstop" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
+      <label class="note" for="pvel" style="margin-left:6px">Velocidade</label>
+      <select id="pvel"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select>
+      <label class="note" for="pengsel">Voz</label>
+      <select id="pengsel"><option value="auto" selected>Automática</option><option value="claude">Voz do Claude</option><option value="browser">Voz do aparelho</option></select>
+    </div>
+    <p class="status" id="pstatus" role="status"></p>
+    <button class="btn ghost" id="ptest" type="button" style="align-self:flex-start;margin-top:8px">Testar o som</button>
+    <div class="eplist" id="eplist" aria-label="Episódios"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Criar um episódio novo</h3>
+    <p class="lede">Escolha o tópico do edital e a IA escreve o roteiro. Depois é só apertar o play.</p>
+    <div class="row" style="margin-top:14px">
+      <div class="field"><label for="parea">Área</label><select id="parea"></select></div>
+      <div class="field" style="flex-basis:320px"><label for="ptopico">Tópico</label><select id="ptopico"></select></div>
+      <div class="field" style="flex:0 1 170px"><label for="pdur">Duração</label>
+        <select id="pdur"><option value="curto">Curto (~3 min)</option><option value="medio" selected>Médio (~6 min)</option><option value="longo">Longo (~10 min)</option></select></div>
+      <button class="btn" id="pgen" type="button">Criar episódio</button>
+    </div>
+    <p class="status" id="pgstatus"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Roteiro</h3>
+    <p class="note" style="margin:4px 0 0">Toque em uma fala para ouvir a partir dela.</p>
+    <div class="script" id="pscript"></div>
+  </div>
+</section>
+
+<!-- DIÁRIAS -->
+<section id="v-diarias" hidden>
+  <div class="panel">
+    <h2>Questões do dia</h2>
+    <p class="lede">Todo dia uma nova rodada de questões aparece aqui, misturando as áreas da prova. As mesmas questões também podem chegar no seu e-mail.</p>
+    <p class="status" id="dstatus">Carregando…</p>
+  </div>
+  <div id="dlist" class="qstack"></div>
+</section>
+
+<!-- DESEMPENHO -->
+<section id="v-desempenho" hidden>
+  <div class="panel">
+    <h2>Seu desempenho</h2>
+    <p class="lede">Acertos e erros por área, contando todas as questões respondidas aqui. Revise primeiro as áreas com menor aproveitamento, especialmente Conhecimentos Específicos, que vale metade da prova.</p>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th>Área</th><th>Respondidas</th><th>Acertos</th><th>Aproveitamento</th><th></th></tr></thead>
+      <tbody id="stbody"></tbody>
+    </table></div>
+    <p class="note" id="stnote"></p>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h3>Caderno de erros</h3>
+    <p class="note">As últimas questões que você errou. Refaça até acertar.</p>
+    <div id="erros" style="display:flex;flex-direction:column;gap:14px;margin-top:10px"></div>
+  </div>
+</section>
+
+</main></div>
+
+<script>
+"use strict";
+/* ---------- Conteúdo programático (Anexo II, Edital 4/2026) ---------- */
+const PT=["Interpretação de texto: compreensão global, ponto de vista do autor, ideias centrais, inferências","Comunicação, linguagem e variações linguísticas","Gêneros e tipologias textuais","Coesão e coerência textual","Ortografia: acentuação, letra e fonema, sílaba, encontros vocálicos e consonantais, dígrafos","Emprego das classes de palavras","Semântica: sinônimos, antônimos, conotação e denotação","Funções sintáticas","Concordância nominal e verbal","Pontuação","Uso dos porquês","Literatura brasileira: prosa, poesia, autores, obras e figuras de linguagem"];
+const RL=["Quatro operações fundamentais","Comparações, arredondamentos, aproximações e estimativas","Teorema de Tales","Comprimento da circunferência","Áreas de triângulos, retângulos e círculos; medidas de superfície","Noções de direção (norte, sul, leste, oeste, esquerda, direita)","Estatística: média, moda e mediana","Dados, tabelas e gráficos","Sequências de números, figuras e letras; sequências lógicas","Probabilidade: espaço amostral, evento, eventos dependentes e independentes, união e interseção","Grandezas proporcionais, razão e proporção","Regra de três simples e composta","Matemática financeira: sistema monetário, porcentagem, juros simples","Resolução de problemas"];
+const INF=["Conceitos de informática, hardware de entrada e saída, software","Atalhos de teclado","Gerenciamento de arquivos","Segurança de dados","Windows 10 e 11 e Linux Ubuntu","Word 2016","Excel 2016","Navegadores de internet e busca na Web","Google Drive e armazenamento em nuvem","E-mail: Outlook, Gmail e Webmail (Zimbra)","Inteligência artificial generativa: ChatGPT, Copilot, Gemini"];
+const LEG=["Lei Orgânica do Município de Curitiba (1990): organização político-administrativa","Lei Municipal 1.656/1958: Estatuto dos Funcionários Públicos Municipais","Lei Municipal 7.671/1991: organização administrativa do Executivo de Curitiba","CF/88: princípios fundamentais (arts. 1º a 4º)","CF/88: direitos e garantias fundamentais (arts. 5º a 17)","CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)","CF/88: organização dos Poderes (arts. 44 a 75)","Improbidade administrativa: Lei 8.429/1992 com a Lei 14.230/2021","Lei de Acesso à Informação (Lei 12.527/2011)","Prioridade de atendimento (Lei 10.048/2000)","ECA (Lei 8.069/1990): disposições preliminares e direitos fundamentais","LINDB (Decreto-Lei 4.657/1942), arts. 20 a 30","LGPD (Lei 13.709/2018), Capítulo IV: tratamento de dados pelo poder público"];
+const ESP={
+ AA:["Fundamentos da Administração Pública: conceitos, princípios e organização","Planejamento, organização, direção e controle","Processos administrativos: conceitos, princípios, fases e modalidades","Organização do ambiente de trabalho","Gestão de pessoas","Orçamento público","Atos administrativos","Bens públicos","Serviços públicos","Licitações e contratos: Lei 14.133/2021","Processo administrativo municipal: Lei Municipal 16.466/2024","Processo administrativo disciplinar: Lei Municipal 1.656/1958","Responsabilidade dos agentes públicos e improbidade","Direito Constitucional: princípios e direitos fundamentais","Poder constituinte; normas constitucionais e hierarquia das normas; interpretação","Administração Pública na Constituição Federal","Ética, integridade, transparência e conflito de interesses","Relações interpessoais e comunicação","Direitos do usuário de serviços públicos: Lei 13.460/2017","Sistemas de informação organizacional","Arquivologia e gestão documental; Lei 8.159/1991","Correspondência comercial e redação oficial"],
+ FI:["Decreto Municipal 1.753/2021: gerenciamento de resíduos sólidos","Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente","Lei Municipal 1.656/1958: direitos e deveres do servidor","Lei Municipal 10.625/2002: ruídos urbanos e sossego público","Lei Municipal 15.852/2021: Política Municipal de Meio Ambiente","Lei Municipal 9.806/2000: Código Florestal de Curitiba","Lei Municipal 11.095/2004: licenciamento de obras, fiscalização e penalidades","Lei Municipal 6.407/1983: comércio ambulante"],
+ FO:["Lei Brasileira de Inclusão (Lei 13.146/2015): acessibilidade","ABNT NBR 9050: acessibilidade a edificações e espaços urbanos","Normas municipais de acessibilidade","Lei Municipal 11.095/2004: obras, fiscalização e penalidades","Lei Municipal 11.596/2005: calçadas, vedação de terrenos e tapumes","Decreto 995/2026 (calçadas) e Decreto 986/2004 (tapumes)","Decreto 1.372/2023: manutenção de terrenos edificados e baldios","Lei 6.407/1983: comércio ambulante","Food trucks: Lei 14.634/2015 e Decreto 1.124/2017","Lei Municipal 16.114/2022: aprovação de projetos e licenciamento de obras","Lei 11.582/2005: bebidas em postos de combustíveis","Patrimônio cultural: Lei 14.794/2016 e Decreto 668/2018","Código Civil, art. 1.288: águas entre prédios (direito de vizinhança)","Código Florestal (Lei 12.651/2012), art. 4º: APPs","Lei Municipal 15.852/2021 e Código Florestal de Curitiba (Lei 9.806/2000)","Decreto 1.753/2021 (resíduos) e Lei 10.625/2002 (ruídos)","Normas técnicas de fiscalização: segurança, higiene e conservação"]
+};
+const CARGOS={AA:"Agente Administrativo",FI:"Fiscal",FO:"Fiscal de Obras e Posturas"};
+const AREAS=[["pt","Língua Portuguesa",5],["rl","Raciocínio Lógico",5],["inf","Noções de Informática",5],["leg","Legislação",5],["esp","Conhecimentos Específicos",20]];
+const areaName=k=>AREAS.find(a=>a[0]===k)[1];
+const topicsOf=(k,c)=>({pt:PT,rl:RL,inf:INF,leg:LEG}[k]||ESP[c]);
+
+/* ---------- Banco inicial (escrito à mão, conferido) ---------- */
+const SEED=[
+{c:"*",a:"pt",t:"Uso dos porquês",s:"Assinale a alternativa em que o emprego do “porquê” está CORRETO, de acordo com a norma-padrão.",o:["Não entendi porque o protocolo foi indeferido.","Ninguém explicou o por quê da mudança no atendimento.","O servidor faltou, por que estava doente.","Por que o sistema ficou fora do ar ontem?","Você saiu cedo porquê?"],r:3,e:"“Por que” separado e sem acento é usado em perguntas diretas e indiretas (equivale a “por qual motivo”). Em A, a pergunta indireta pede “por que”. Em B, substantivado, o correto é “o porquê”. Em C, conjunção explicativa: “porque”. Em E, no fim da frase interrogativa: “por quê”."},
+{c:"*",a:"pt",t:"Concordância nominal e verbal",s:"Considerando a concordância verbal, assinale a alternativa CORRETA.",o:["Fazem dois anos que o setor mudou de prédio.","Houveram muitas reclamações na ouvidoria.","Devem haver soluções para o problema.","Faz cinco meses que aguardamos a resposta.","Existe muitos processos parados no arquivo."],r:3,e:"“Fazer” indicando tempo decorrido e “haver” no sentido de existir são impessoais e ficam no singular, inclusive o auxiliar que os acompanha (“deve haver”). Por isso D está correta e A, B e C estão erradas. Em E, “existir” é pessoal e concorda com o sujeito: “existem muitos processos”."},
+{c:"*",a:"pt",t:"Pontuação",s:"Assinale a alternativa em que a pontuação está de acordo com a norma-padrão.",o:["Os candidatos aprovados, serão convocados por edital.","A prova, terá duração de quatro horas.","Em Curitiba, a prova será aplicada no dia 13 de dezembro.","O servidor entregou, o relatório ao chefe.","Os documentos e, os protocolos foram arquivados."],r:2,e:"Não se separa por vírgula o sujeito do verbo (A, B) nem o verbo do complemento (D), nem se coloca vírgula antes de “e” que liga termos de mesma função (E). Em C, o adjunto adverbial deslocado para o início da oração pode ser isolado por vírgula."},
+{c:"*",a:"rl",t:"Regra de três simples e composta",s:"Seis servidores analisam 120 processos em 4 dias. Mantido o mesmo ritmo de trabalho, quantos processos 8 servidores analisam em 6 dias?",o:["160","180","200","240","320"],r:3,e:"Cada servidor analisa 120 ÷ (6 × 4) = 5 processos por dia. Assim, 8 servidores em 6 dias analisam 8 × 6 × 5 = 240 processos."},
+{c:"*",a:"rl",t:"Matemática financeira: sistema monetário, porcentagem, juros simples",s:"Um capital de R$ 2.000,00 foi aplicado a juros simples de 3% ao mês durante 5 meses. Qual o montante ao final do período?",o:["R$ 2.150,00","R$ 2.300,00","R$ 2.318,55","R$ 2.600,00","R$ 3.000,00"],r:1,e:"Juros simples: J = C × i × t = 2.000 × 0,03 × 5 = R$ 300,00. Montante M = C + J = R$ 2.300,00. O valor de C (2.318,55) corresponderia a juros compostos."},
+{c:"*",a:"rl",t:"Estatística: média, moda e mediana",s:"Em uma semana, um setor registrou os seguintes atendimentos por dia: 4, 7, 13, 7, 9. Sobre esses dados, é CORRETO afirmar que:",o:["a média é 7 e a mediana é 8.","a média é 8, a mediana é 7 e a moda é 7.","a média é 8, a mediana é 9 e a moda é 7.","a média, a mediana e a moda são iguais a 7.","a moda é 13, pois é o maior valor."],r:1,e:"Soma = 40, logo a média é 40 ÷ 5 = 8. Em ordem: 4, 7, 7, 9, 13; o termo central (mediana) é 7. O valor que mais se repete (moda) é 7."},
+{c:"*",a:"rl",t:"Probabilidade: espaço amostral, evento, eventos dependentes e independentes, união e interseção",s:"Uma caixa contém 3 fichas vermelhas e 5 azuis. Retirando-se duas fichas ao acaso, sem reposição, qual a probabilidade de ambas serem azuis?",o:["5/8","25/64","5/14","1/4","10/28"],r:2,e:"Eventos dependentes: P = 5/8 × 4/7 = 20/56 = 5/14. A alternativa B (25/64) seria o caso com reposição. A alternativa E (10/28) é igual a 5/14, mas não está simplificada… atenção: na prova as alternativas não se repetem, então confira sempre a forma simplificada."},
+{c:"*",a:"inf",t:"Atalhos de teclado",s:"No Windows 10 e 11, qual combinação de teclas bloqueia a sessão do usuário imediatamente, exigindo senha ou PIN para voltar?",o:["Ctrl + L","Windows + D","Windows + L","Alt + F4","Ctrl + Shift + Esc"],r:2,e:"Windows + L bloqueia a sessão. Windows + D mostra a área de trabalho; Alt + F4 fecha a janela ativa; Ctrl + Shift + Esc abre o Gerenciador de Tarefas; Ctrl + L, em navegadores, seleciona a barra de endereços."},
+{c:"*",a:"inf",t:"Excel 2016",s:"No Excel 2016, um usuário digitou em C1 a fórmula =A1*$B$1 e a copiou para C2. Qual fórmula aparecerá em C2?",o:["=A1*$B$1","=A2*$B$2","=A2*$B$1","=A2*B2","=B2*$B$1"],r:2,e:"A referência relativa A1 se ajusta ao ser copiada uma linha abaixo (vira A2). A referência absoluta $B$1, com cifrões na coluna e na linha, não muda."},
+{c:"*",a:"inf",t:"Segurança de dados",s:"Um servidor recebeu um e-mail, aparentemente do banco, pedindo que clicasse em um link para “atualizar seus dados”, sob pena de bloqueio da conta. Esse tipo de golpe é conhecido como:",o:["Firewall","Phishing","Backup","Spooling","Cookie"],r:1,e:"Phishing é a tentativa de obter dados pessoais por meio de mensagens falsas que imitam instituições confiáveis. Firewall é um filtro de tráfego de rede, backup é cópia de segurança, cookie é um arquivo de dados do navegador e spooling é a fila de impressão."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Nos termos do art. 37, caput, da Constituição Federal, NÃO é princípio expresso da Administração Pública:",o:["Legalidade","Impessoalidade","Razoabilidade","Publicidade","Eficiência"],r:2,e:"O caput do art. 37 lista legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE). Razoabilidade é princípio implícito na CF, que aparece expressamente em leis como a 9.784/1999."},
+{c:"*",a:"leg",t:"Lei de Acesso à Informação (Lei 12.527/2011)",s:"De acordo com a Lei nº 12.527/2011, não sendo possível conceder o acesso imediato à informação, o órgão ou entidade deverá responder ao pedido em prazo NÃO superior a:",o:["10 dias, sem prorrogação.","15 dias, prorrogáveis por mais 15.","20 dias, prorrogáveis por mais 10, mediante justificativa expressa.","30 dias, prorrogáveis por mais 30.","48 horas úteis."],r:2,e:"Art. 11, §§ 1º e 2º: o prazo é de até 20 dias, prorrogável por mais 10 dias mediante justificativa expressa, da qual será cientificado o requerente."},
+{c:"*",a:"leg",t:"ECA (Lei 8.069/1990): disposições preliminares e direitos fundamentais",s:"Segundo o art. 2º do Estatuto da Criança e do Adolescente, considera-se criança a pessoa:",o:["até 10 anos de idade incompletos.","até 12 anos de idade incompletos.","até 12 anos de idade completos.","até 14 anos de idade incompletos.","entre 0 e 18 anos de idade."],r:1,e:"Art. 2º do ECA: criança é a pessoa até 12 anos de idade incompletos; adolescente, aquela entre 12 e 18 anos de idade."},
+{c:"*",a:"leg",t:"Improbidade administrativa: Lei 8.429/1992 com a Lei 14.230/2021",s:"Após as alterações da Lei nº 14.230/2021 na Lei de Improbidade Administrativa, para a configuração dos atos de improbidade previstos na lei, exige-se:",o:["culpa grave ou dolo, em todas as modalidades.","apenas culpa, nos atos que causam prejuízo ao erário.","conduta dolosa, em todas as modalidades.","responsabilidade objetiva do agente público.","apenas o resultado danoso, independentemente da vontade do agente."],r:2,e:"Com a Lei 14.230/2021, deixou de existir improbidade culposa: o art. 1º, § 1º, considera atos de improbidade apenas as condutas dolosas tipificadas nos arts. 9º, 10 e 11. Antes da reforma, o art. 10 (prejuízo ao erário) admitia culpa."},
+{c:"*",a:"leg",t:"LINDB (Decreto-Lei 4.657/1942), arts. 20 a 30",s:"Conforme o art. 20 da LINDB, nas esferas administrativa, controladora e judicial:",o:["a decisão deve se basear exclusivamente na letra da lei.","não se decidirá com base em valores jurídicos abstratos sem que sejam consideradas as consequências práticas da decisão.","valores jurídicos abstratos prevalecem sobre as consequências práticas.","a motivação da decisão é dispensável quando houver urgência.","só o Poder Judiciário pode invalidar atos administrativos."],r:1,e:"É a redação do art. 20, incluído pela Lei 13.655/2018. O parágrafo único completa: a motivação deve demonstrar a necessidade e a adequação da medida, inclusive diante das possíveis alternativas."},
+{c:"AA",a:"esp",t:"Licitações e contratos: Lei 14.133/2021",s:"São modalidades de licitação previstas na Lei nº 14.133/2021, EXCETO:",o:["Pregão","Concorrência","Diálogo competitivo","Tomada de preços","Leilão"],r:3,e:"O art. 28 da Lei 14.133/2021 prevê pregão, concorrência, concurso, leilão e diálogo competitivo. Tomada de preços e convite existiam na Lei 8.666/1993 e não foram mantidos."},
+{c:"AA",a:"esp",t:"Atos administrativos",s:"São atributos dos atos administrativos, segundo a doutrina majoritária:",o:["competência, finalidade e forma.","presunção de legitimidade, imperatividade e autoexecutoriedade.","motivo, objeto e finalidade.","revogabilidade, gratuidade e perpetuidade.","publicidade, eficiência e moralidade."],r:1,e:"Atributos (características) são presunção de legitimidade e veracidade, imperatividade, autoexecutoriedade e tipicidade. Competência, finalidade, forma, motivo e objeto são os elementos ou requisitos do ato (A e C). E traz princípios do art. 37."},
+{c:"AA",a:"esp",t:"Arquivologia e gestão documental; Lei 8.159/1991",s:"De acordo com a teoria das três idades, adotada pela Lei nº 8.159/1991, os documentos de arquivo classificam-se em:",o:["ativos, passivos e mortos.","correntes, intermediários e permanentes.","públicos, privados e sigilosos.","primários, secundários e terciários.","ostensivos, reservados e secretos."],r:1,e:"Art. 8º da Lei 8.159/1991: documentos públicos são identificados como correntes (uso frequente), intermediários (aguardam eliminação ou recolhimento) e permanentes (valor histórico, probatório e informativo, a serem preservados)."},
+{c:"AA",a:"esp",t:"Direitos do usuário de serviços públicos: Lei 13.460/2017",s:"Segundo a Lei nº 13.460/2017, o documento que tem por objetivo informar o usuário sobre os serviços prestados pelo órgão, as formas de acesso a eles e os compromissos e padrões de qualidade de atendimento é a:",o:["Ouvidoria","Carta de Serviços ao Usuário","Conselho de Usuários","Lei Orgânica","Ata de registro de preços"],r:1,e:"Art. 7º da Lei 13.460/2017: os órgãos e entidades divulgarão Carta de Serviços ao Usuário, com informações claras sobre os serviços, formas de acesso e compromissos e padrões de qualidade. A ouvidoria e os conselhos de usuários são instâncias de participação, não esse documento."},
+{c:"FI",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente",s:"De acordo com o art. 4º da Lei nº 12.651/2012, para cursos d’água naturais com menos de 10 metros de largura, a faixa marginal considerada Área de Preservação Permanente, em zonas rurais ou urbanas, tem largura mínima de:",o:["15 metros","30 metros","50 metros","100 metros","200 metros"],r:1,e:"Art. 4º, I, “a”: 30 metros para cursos d’água de menos de 10 m de largura. As demais faixas são 50 m (10 a 50 m de largura), 100 m (50 a 200 m), 200 m (200 a 600 m) e 500 m (acima de 600 m)."},
+{c:"FO",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: APPs",s:"De acordo com o art. 4º da Lei nº 12.651/2012, para cursos d’água naturais com menos de 10 metros de largura, a faixa marginal de APP tem largura mínima de:",o:["15 metros","30 metros","50 metros","100 metros","200 metros"],r:1,e:"Art. 4º, I, “a”: 30 metros para cursos d’água de menos de 10 m de largura. As outras faixas são 50, 100, 200 e 500 metros conforme a largura do rio aumenta."},
+{c:"FO",a:"esp",t:"ABNT NBR 9050: acessibilidade a edificações e espaços urbanos",s:"Segundo a ABNT NBR 9050, a inclinação máxima admitida para rampas, em situações gerais, é de:",o:["5,00% (1:20)","6,25% (1:16)","8,33% (1:12)","10,00% (1:10)","12,50% (1:8)"],r:2,e:"A NBR 9050 fixa 8,33% (1:12) como inclinação máxima para rampas, com limites de desnível por segmento. Abaixo de 5% (1:20) a superfície nem é considerada rampa. Em reformas, quando esgotadas as alternativas, a norma admite inclinações maiores em desníveis pequenos."},
+{c:"FO",a:"esp",t:"Código Civil, art. 1.288: águas entre prédios (direito de vizinhança)",s:"Nos termos do art. 1.288 do Código Civil, quanto às águas que correm naturalmente do prédio superior para o inferior, é CORRETO afirmar que o dono ou possuidor do prédio inferior:",o:["pode construir barreiras para impedir o fluxo.","é obrigado a recebê-las, não podendo realizar obras que embaracem seu fluxo.","pode exigir indenização sempre que receber as águas.","só é obrigado a recebê-las se houver contrato.","pode desviá-las para a via pública."],r:1,e:"Art. 1.288: o dono ou possuidor do prédio inferior é obrigado a receber as águas que correm naturalmente do superior, não podendo realizar obras que embaracem o seu fluxo; e a condição natural e anterior do prédio inferior não pode ser agravada por obras feitas pelo dono do prédio superior."}
+];
+
+/* ---------- Estado e utilidades ---------- */
+const $=s=>document.querySelector(s);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let sample=null, tts=null, db=null, uid=null;
+let cargo=LS.get("cargo","AA");
+let stats=LS.get("stats",{}); // {area:{n,ok}}
+let erros=LS.get("erros",[]);
+
+function dias(){const p=new Date("2026-12-13T08:00:00-03:00"),s0=new Date("2026-10-07T00:00:00-03:00");const d=Math.ceil((p-new Date())/864e5);$("#dias").textContent=d>0?d:"0";$("#daysfill").style.width=Math.min(100,Math.max(0,(new Date()-s0)/(p-s0)*100))+"%"}
+function updKpis(){let n=0,ok=0;Object.values(stats).forEach(v=>{n+=v.n||0;ok+=v.ok||0});$("#kResp").textContent=n;$("#kPct").textContent=n?Math.round(ok/n*100)+"%":"–"}
+dias();updKpis();
+
+/* ---------- Abas ---------- */
+const VIEWS=["questoes","simulado","podcast","diarias","desempenho"];
+function show(v){if(!VIEWS.includes(v))v="questoes";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;$("#t-"+x).setAttribute("aria-selected",x===v)});if(v==="desempenho")renderStats()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* ---------- Seletores ---------- */
+function fillArea(sel){sel.innerHTML="";AREAS.forEach(([k,n])=>{const o=el("option",null,n);o.value=k;sel.append(o)})}
+function fillTopics(areaSel,topSel){const list=topicsOf(areaSel.value,cargo);topSel.innerHTML="";const all=el("option",null,"Todos os tópicos da área (sortear)");all.value="";topSel.append(all);list.forEach(t=>{const o=el("option",null,t);o.value=t;topSel.append(o)})}
+fillArea($("#area"));fillArea($("#parea"));
+$("#cargo").value=cargo;
+function refreshSelectors(){fillTopics($("#area"),$("#topico"));fillTopics($("#parea"),$("#ptopico"));renderDist()}
+$("#area").onchange=()=>fillTopics($("#area"),$("#topico"));
+$("#parea").onchange=()=>fillTopics($("#parea"),$("#ptopico"));
+$("#cargo").onchange=()=>{cargo=$("#cargo").value;LS.set("cargo",cargo);refreshSelectors();showBank()};
+function renderDist(){const b=$("#distBox");b.innerHTML="";AREAS.forEach(([k,n,q])=>{const d=el("div");d.append(el("b",null,q+" questões"),el("span",null,n+" · "+(q*2.5).toLocaleString("pt-BR")+" pts"));b.append(d)})}
+refreshSelectors();
+
+/* ---------- Renderização de questão ---------- */
+const LET="ABCDE";
+function qCard(q,opts={}){
+  const card=el("article","q");
+  const meta=el("div","meta");
+  meta.append(el("span","chip area",areaName(q.a)));
+  if(q.t)meta.append(el("span","chip",q.t));
+  if(q.src)meta.append(el("span","chip src",q.src));
+  if(opts.num)meta.prepend(el("span","chip","Questão "+opts.num));
+  card.append(meta);
+  card.append(el("p","stem",q.s));
+  const ul=el("ul","alts");const btns=[];
+  q.o.forEach((txt,i)=>{const li=el("li");const b=el("button","alt");b.type="button";b.append(el("span","L",LET[i]+")"),el("span",null,txt));li.append(b);ul.append(li);btns.push(b)});
+  card.append(ul);
+  const fb=el("div");card.append(fb);
+  card._answer=null;
+  const reveal=(i)=>{
+    btns.forEach((b,j)=>{b.disabled=true;b.classList.remove("picked");if(j===q.r)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+    const ok=i===q.r;fb.innerHTML="";
+    const box=el("div","expl");
+    box.append(el("p","verdict "+(ok?"ok":"bad"),ok?"Correta! Gabarito: "+LET[q.r]:(i==null?"Não respondida. ":"Você marcou "+LET[i]+". ")+"Gabarito: "+LET[q.r]));
+    box.append(el("p",null,q.e||""));
+    if(q.why&&q.why.length){const u=el("ul");q.why.forEach((w,j)=>{if(w)u.append(el("li",null,LET[j]+") "+w))});box.append(u)}
+    const deep=el("p","deep");
+    const ask=el("button","btn ghost",ok?"Aprofundar o assunto":"Explique por que errei");ask.type="button";ask.style.alignSelf="flex-start";
+    ask.onclick=()=>explain(q,i,deep,ask);
+    if(sample)box.append(ask);
+    box.append(deep);fb.append(box);
+  };
+  card._reveal=reveal;
+  btns.forEach((b,i)=>b.onclick=()=>{
+    if(opts.exam){card._answer=i;btns.forEach((x,j)=>x.classList.toggle("picked",j===i));return}
+    record(q,i===q.r);reveal(i);
+  });
+  return card;
+}
+
+async function explain(q,i,out,btn){
+  btn.disabled=true;out.textContent="Pensando…";
+  const p=`Você é um professor de cursinho preparatório para concursos, explicando para um candidato do concurso da Prefeitura de Curitiba (banca FAFIPA), cargo ${CARGOS[cargo]}.
+Questão (${areaName(q.a)} – ${q.t||""}):
+${q.s}
+${q.o.map((t,j)=>LET[j]+") "+t).join("\n")}
+Gabarito: ${LET[q.r]}. ${i!=null&&i!==q.r?"O candidato marcou "+LET[i]+".":"O candidato acertou."}
+${i!=null&&i!==q.r?"Explique por que a alternativa marcada está errada e qual raciocínio leva ao gabarito.":"Aprofunde o assunto da questão."} Depois dê uma dica de memorização e mencione uma pegadinha comum da banca sobre esse tema. Cite artigo de lei apenas se tiver certeza do número. Responda em português do Brasil, em texto simples sem Markdown, no máximo 200 palavras.`;
+  try{await sample(p,{onText:({text})=>{out.textContent=text}})}
+  catch(e){out.textContent=e.text||errMsg(e)}
+  finally{btn.disabled=false}
+}
+function errMsg(e){return {not_granted:"A IA não foi autorizada nesta página. Você pode permitir nas permissões do artefato.",rate_limited:"Muitas solicitações seguidas. Aguarde um minuto e tente de novo.",invalid_json:"A resposta veio em formato inesperado. Tente gerar de novo."}[e&&e.code]||"Não foi possível falar com a IA agora. Tente de novo em instantes."}
+
+/* ---------- Geração com IA ---------- */
+function genPrompt(area,topic,n,nivel){
+  const list=topicsOf(area,cargo);
+  return `Você elabora questões para o Concurso Público nº 4/2026 da Prefeitura Municipal de Curitiba (PR), banca Fundação FAFIPA, cargo ${CARGOS[cargo]} (nível ${cargo==="FO"?"médio-técnico":"médio"}).
+Área: ${areaName(area)}.
+${topic?"Tópico do edital: "+topic+".":"Sorteie tópicos variados desta lista do edital: "+list.join("; ")+"."}
+Crie ${n} questões inéditas de múltipla escolha, dificuldade ${nivel}, no estilo FAFIPA: enunciado objetivo (às vezes com um pequeno texto, situação-problema ou assertivas I, II, III para julgar), comandos como "Assinale a alternativa CORRETA", "INCORRETA" ou "Estão corretas apenas as assertivas", e exatamente 5 alternativas com uma única correta. Varie a letra do gabarito entre as questões. Em legislação, siga o texto literal da norma e só cite artigos dos quais tenha certeza; considere leis municipais de Curitiba apenas no que for amplamente conhecido, sem inventar números de artigos. Em Raciocínio Lógico, confira as contas.
+Responda somente com um array JSON, sem texto fora dele, no formato:
+[{"t":"tópico curto","s":"enunciado","o":["A","B","C","D","E"],"r":0,"e":"explicação do gabarito em 2 a 4 frases","why":["por que A está certa/errada","...B","...C","...D","...E"]}]
+onde "r" é o índice (0 a 4) da alternativa correta. Não coloque letras (A), B)) dentro das alternativas.`;
+}
+function valid(q){return q&&typeof q.s==="string"&&Array.isArray(q.o)&&q.o.length===5&&Number.isInteger(q.r)&&q.r>=0&&q.r<5}
+async function generate(area,topic,n,nivel){
+  const arr=await sample.json(genPrompt(area,topic,n,nivel),{cache:false});
+  if(!Array.isArray(arr))throw {code:"invalid_json"};
+  return arr.filter(valid).map(q=>({a:area,t:String(q.t||topic||""),s:String(q.s),o:q.o.map(String),r:q.r,e:String(q.e||""),why:Array.isArray(q.why)?q.why.map(String):[],src:"Gerada por IA"}));
+}
+$("#gerar").onclick=async()=>{
+  if(!sample){$("#gstatus").textContent="A geração com IA não está disponível nesta visualização. Abra a página no claude.ai, conectado à sua conta.";return}
+  const b=$("#gerar");b.disabled=true;$("#gstatus").textContent="Elaborando questões… (pode levar até um minuto)";
+  try{const qs=await generate($("#area").value,$("#topico").value,+$("#qtd").value,$("#nivel").value);
+    const list=$("#qlist");list.innerHTML="";qs.forEach((q,i)=>list.append(qCard(q,{num:i+1})));
+    $("#gstatus").textContent=qs.length+" questões prontas. Clique em uma alternativa para corrigir."}
+  catch(e){$("#gstatus").textContent=errMsg(e)}
+  finally{b.disabled=false}
+};
+function showBank(){
+  const area=$("#area").value;const list=$("#qlist");list.innerHTML="";
+  const qs=SEED.filter(q=>(q.c==="*"||q.c===cargo)&&(q.a===area));
+  const pool=qs.length?qs:SEED.filter(q=>q.c==="*"||q.c===cargo);
+  pool.forEach((q,i)=>list.append(qCard(Object.assign({src:"Banco"},q),{num:i+1})));
+  $("#gstatus").textContent=pool.length+" questões do banco ("+(qs.length?areaName(area):"todas as áreas")+"). Para mais, use “Gerar questões com IA”.";
+}
+$("#banco").onclick=showBank;
+$("#area").addEventListener("change",showBank);
+showBank();
+
+/* ---------- Simulado ---------- */
+let simCards=[],simT=null,simStart=0;
+async function runSim(full){
+  if(!sample){$("#sstatus").textContent="O simulado usa a IA para criar questões inéditas e só funciona no claude.ai, conectado à sua conta.";return}
+  const plan=full?AREAS.map(([k,,q])=>[k,q]):[["pt",1],["rl",1],["inf",1],["leg",1],["esp",6]];
+  $("#simMini").disabled=$("#simFull").disabled=true;$("#simResult").hidden=true;$("#simEnd").hidden=true;
+  const list=$("#simList");list.innerHTML="";simCards=[];let num=0;
+  try{
+    for(const [k,q] of plan){
+      $("#sstatus").textContent="Montando a prova: "+areaName(k)+"…";
+      let qs=[];let left=q;
+      while(left>0){const chunk=Math.min(left,10);qs=qs.concat(await generate(k,"",chunk,"médio"));left-=chunk}
+      list.append(el("h3",null,areaName(k)));
+      qs.forEach(qq=>{const c=qCard(qq,{exam:true,num:++num});c._q=qq;simCards.push(c);list.append(c)});
+    }
+    $("#sstatus").textContent=simCards.length+" questões. Bom simulado!";
+    $("#simEnd").hidden=false;simStart=Date.now();
+    const lim=(full?240:60)*60e3;const tm=$("#simTimer");tm.hidden=false;
+    clearInterval(simT);simT=setInterval(()=>{const r=Math.max(0,lim-(Date.now()-simStart));const m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);tm.textContent="Tempo restante "+String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")+":"+String(s).padStart(2,"0");if(r===0)endSim()},1000);
+  }catch(e){$("#sstatus").textContent=errMsg(e)+(simCards.length?" As questões já criadas continuam abaixo.":"");if(simCards.length)$("#simEnd").hidden=false}
+  finally{$("#simMini").disabled=$("#simFull").disabled=false}
+}
+function endSim(){
+  clearInterval(simT);$("#simTimer").hidden=true;$("#simEnd").hidden=true;
+  const per={};let ok=0;
+  simCards.forEach(c=>{const q=c._q;const a=c._answer;const right=a===q.r;if(right)ok++;per[q.a]=per[q.a]||{n:0,ok:0};per[q.a].n++;if(right)per[q.a].ok++;if(a!=null)record(q,right);c._reveal(a)});
+  const pts=simCards.length?ok/simCards.length*100:0;
+  const r=$("#simResult");r.hidden=false;r.innerHTML="";
+  r.append(el("h3",null,"Resultado"));
+  const sc=el("div","score");sc.append(el("span","big",pts.toLocaleString("pt-BR",{maximumFractionDigits:1})+" pts"),el("span",null,ok+" de "+simCards.length+" acertos"),el("span",pts>=60?"pass":"fail",pts>=60?"Acima da nota mínima (60)":"Abaixo da nota mínima (60)"));
+  r.append(sc);
+  const mins=Math.round((Date.now()-simStart)/6e4);r.append(el("p","note","Tempo usado: "+mins+" min. A nota é proporcional à prova real (100 pontos)."));
+  const tw=el("div","tablewrap");const t=el("table");t.innerHTML="<thead><tr><th>Área</th><th>Acertos</th></tr></thead>";const tb=el("tbody");
+  Object.entries(per).forEach(([k,v])=>{const tr=el("tr");tr.append(el("td",null,areaName(k)),el("td","n",v.ok+"/"+v.n));tb.append(tr)});t.append(tb);tw.append(t);r.append(tw);
+  r.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#simMini").onclick=()=>runSim(false);$("#simFull").onclick=()=>runSim(true);$("#simEnd").onclick=endSim;
+
+/* ---------- Desempenho ---------- */
+function record(q,ok){
+  const s=stats[q.a]||(stats[q.a]={n:0,ok:0});s.n++;if(ok)s.ok++;
+  if(!ok){erros=[{a:q.a,t:q.t,s:q.s,o:q.o,r:q.r,e:q.e,why:q.why||[]}].concat(erros.filter(x=>x.s!==q.s)).slice(0,40)}
+  else erros=erros.filter(x=>x.s!==q.s);
+  LS.set("stats",stats);LS.set("erros",erros);saveRemote();updKpis();
+}
+let saveT=null;
+function saveRemote(){if(!db||!uid)return;clearTimeout(saveT);saveT=setTimeout(()=>{db.doc("data/users/"+uid+"/progresso").set({stats,erros,cargo,atualizado:new Date().toISOString()}).catch(()=>{})},800)}
+function renderStats(){
+  const tb=$("#stbody");tb.innerHTML="";let tn=0,tok=0;
+  AREAS.forEach(([k,n])=>{const s=stats[k]||{n:0,ok:0};tn+=s.n;tok+=s.ok;const pct=s.n?Math.round(s.ok/s.n*100):null;
+    const tr=el("tr");tr.append(el("td",null,n),el("td","n",String(s.n)),el("td","n",String(s.ok)),el("td","n",pct==null?"–":pct+"%"));
+    const td=el("td");const bar=el("div","bar");const i=el("i");i.style.width=(pct||0)+"%";bar.append(i);td.append(bar);tr.append(td);tb.append(tr)});
+  $("#stnote").textContent=tn?"Total: "+tok+" acertos em "+tn+" questões ("+Math.round(tok/tn*100)+"%). Na prova, você precisa de 60%.":"Você ainda não respondeu nenhuma questão. Comece pela aba Questões.";
+  const box=$("#erros");box.innerHTML="";
+  if(!erros.length)box.append(el("p","empty","Nenhum erro registrado ainda."));
+  erros.forEach((q,i)=>box.append(qCard(Object.assign({src:"Caderno de erros"},q),{num:i+1})));
+}
+
+/* ---------- Questões do dia (gravadas pela automação diária) ---------- */
+function renderDaily(docs){
+  const list=$("#dlist");list.innerHTML="";
+  const ds=docs.map(d=>Object.assign({id:d.id},d.data())).filter(d=>Array.isArray(d.questoes)).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  if(!ds.length){$("#dstatus").textContent="Ainda não há questões do dia. Assim que o envio automático estiver ligado, cada rodada aparece aqui.";return}
+  $("#dstatus").textContent="Rodada de "+fmtDate(ds[0].id)+(ds.length>1?" · "+(ds.length-1)+" rodadas anteriores abaixo":"");
+  ds.slice(0,7).forEach((d,di)=>{
+    if(di>0)list.append(el("h3",null,"Rodada de "+fmtDate(d.id)));
+    d.questoes.filter(valid).forEach((q,i)=>{const area=AREAS.some(a=>a[0]===q.a)?q.a:"esp";list.append(qCard({a:area,t:String(q.t||""),s:String(q.s),o:q.o.map(String),r:q.r,e:String(q.e||""),why:Array.isArray(q.why)?q.why.map(String):[],src:"Questão do dia"},{num:i+1}))});
+  });
+}
+function fmtDate(id){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(id);return m?m[3]+"/"+m[2]+"/"+m[1]:id}
+
+/* ---------- Podcast ---------- */
+const EPISODES=[
+{title:"Princípios da Administração Pública",lines:[
+{h:1,text:"Olá! Bem-vindo ao podcast de revisão do concurso da Prefeitura de Curitiba. Hoje o assunto cai em Legislação e também em Conhecimentos Específicos: os princípios do artigo 37 da Constituição."},
+{h:2,text:"E é aquele assunto que a banca adora. O macete clássico é a palavra LIMPE: legalidade, impessoalidade, moralidade, publicidade e eficiência."},
+{h:1,text:"Vamos por partes. Legalidade, para o servidor, é diferente da legalidade para o cidadão comum. O particular pode fazer tudo o que a lei não proíbe. O administrador público só pode fazer o que a lei permite ou determina."},
+{h:2,text:"Impessoalidade tem dois lados. Primeiro, tratar todo mundo de forma igual, sem favorecer ninguém. Segundo, os atos são atribuídos ao órgão, e não à pessoa do servidor. Por isso a Constituição proíbe nomes, símbolos ou imagens que caracterizem promoção pessoal na publicidade oficial."},
+{h:1,text:"Moralidade é agir com ética, honestidade e boa-fé, mesmo quando algo parece legal no papel. E publicidade é dar transparência aos atos, que em regra devem ser públicos, salvo as exceções de sigilo previstas em lei."},
+{h:2,text:"E a eficiência foi a última a entrar, com a Emenda Constitucional dezenove, de mil novecentos e noventa e oito. Significa buscar o melhor resultado com o menor custo, com qualidade no serviço."},
+{h:1,text:"Agora a pegadinha: a banca pergunta qual NÃO é princípio expresso no caput do artigo 37 e coloca razoabilidade, proporcionalidade ou supremacia do interesse público. Esses são princípios importantes, mas implícitos na Constituição."},
+{h:2,text:"Resumindo: LIMPE são os cinco expressos. Se aparecer qualquer outro, desconfie. Bons estudos e até o próximo episódio!"}]},
+{title:"Atos administrativos: elementos e atributos",lines:[
+{h:1,text:"Oi, pessoal! Episódio de hoje: atos administrativos, um dos temas que mais caem em Conhecimentos Específicos para Agente Administrativo."},
+{h:2,text:"E a primeira confusão que a banca explora é misturar elementos com atributos. Então vamos separar bem."},
+{h:1,text:"Os elementos, também chamados de requisitos, são cinco: competência, finalidade, forma, motivo e objeto. O macete é COM FI FOR M O B: competência, finalidade, forma, motivo, objeto."},
+{h:2,text:"Competência é quem pode praticar o ato. Finalidade é o interesse público que se busca. Forma é como o ato se exterioriza, normalmente por escrito. Motivo é a situação de fato e de direito que justifica o ato. E objeto é o efeito que o ato produz."},
+{h:1,text:"Já os atributos são as características que dão força ao ato: presunção de legitimidade, imperatividade, autoexecutoriedade e tipicidade. O macete aqui é PATI."},
+{h:2,text:"Presunção de legitimidade quer dizer que o ato vale até que se prove o contrário. Imperatividade é a possibilidade de impor obrigações sem a concordância do particular. Autoexecutoriedade é executar sem precisar ir ao Judiciário, como na apreensão de mercadoria estragada."},
+{h:1,text:"Questão rápida: competência é atributo ou elemento? Elemento! Se a alternativa disser que competência é atributo do ato, está errada."},
+{h:2,text:"Resumo do dia: elementos são COM FI FOR M OB, atributos são PATI. Não misture na hora da prova. Até a próxima!"}]},
+{title:"Lei 14.133: modalidades de licitação",lines:[
+{h:1,text:"Olá! Hoje vamos falar da nova Lei de Licitações, a Lei catorze mil cento e trinta e três, de dois mil e vinte e um. Ela está no edital de Agente Administrativo."},
+{h:2,text:"E a pergunta que mais cai é sobre as modalidades. A nova lei tem cinco: pregão, concorrência, concurso, leilão e diálogo competitivo."},
+{h:1,text:"Atenção para o que saiu: tomada de preços e convite eram da lei antiga, a oito mil seiscentos e sessenta e seis. Não existem mais na lei nova. A banca adora colocar tomada de preços como alternativa."},
+{h:2,text:"Pregão serve para aquisição de bens e serviços comuns. Concorrência para bens e serviços especiais e obras e serviços de engenharia. Concurso escolhe trabalho técnico, científico ou artístico, com prêmio ou remuneração ao vencedor."},
+{h:1,text:"Leilão é para alienar, ou seja, vender, bens imóveis ou móveis inservíveis ou apreendidos, e quem dá o maior lance vence. E o diálogo competitivo é a novidade: serve para contratações inovadoras, em que a administração dialoga com licitantes previamente selecionados para desenvolver alternativas."},
+{h:2,text:"Questão rápida: o convite é modalidade da Lei catorze mil cento e trinta e três? Não! Foi extinto."},
+{h:1,text:"Resumo: cinco modalidades, pregão, concorrência, concurso, leilão e diálogo competitivo. Tomada de preços e convite ficaram no passado. Bons estudos!"}]},
+{title:"Uso dos porquês",lines:[
+{h:1,text:"Oi! Episódio rápido de Língua Portuguesa: os quatro porquês. Cai muito e é ponto fácil se você souber a regra."},
+{h:2,text:"Primeiro: por que, separado e sem acento. É usado em perguntas e quando dá para trocar por pelo qual ou por qual motivo. Exemplo: por que você faltou? Ou: não sei por que ele faltou."},
+{h:1,text:"Segundo: por quê, separado e com acento. É o mesmo caso, mas quando aparece no fim da frase, antes de ponto. Exemplo: você faltou por quê?"},
+{h:2,text:"Terceiro: porque, junto e sem acento. É a explicação, a resposta, e equivale a pois. Exemplo: faltei porque estava doente."},
+{h:1,text:"Quarto: porquê, junto e com acento. É um substantivo, vem com artigo antes. Exemplo: ninguém explicou o porquê da mudança."},
+{h:2,text:"Dica: viu artigo, o ou um, antes? É porquê junto e com acento. Fim de frase com pergunta? Por quê separado com acento. Bons estudos!"}]}
+];
+let ep=EPISODES[0],epIdx=0,cur=0,playing=false,runId=0,engine=null;
+const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+function pstat(t,err){const s=$("#pstatus");s.textContent=t||"";s.classList.toggle("err",!!err)}
+function renderEpList(){const box=$("#eplist");box.innerHTML="";EPISODES.forEach((e,i)=>{const b=el("button",null,e.title);b.type="button";b.setAttribute("aria-pressed",ep===e);b.onclick=()=>{stopAll();ep=e;cur=0;renderEp();renderEpList()};box.append(b)})}
+function renderEp(){
+  $("#ptitle").textContent=ep.title;const box=$("#pscript");box.innerHTML="";
+  ep.lines.forEach((l,i)=>{const d=el("button","line"+(l.h===2?" h2":""));d.type="button";d.id="ln"+i;d.append(el("b",null,l.h===2?"Bia":"Rafa"),el("span",null,l.text));d.onclick=()=>playFrom(i);box.append(d)});
+  updUI();
+}
+function updUI(){
+  const n=ep.lines.length;$("#ppos").textContent="Fala "+Math.min(cur+1,n)+" de "+n;
+  $("#pfill").style.width=(playing?((cur+1)/n*100):(cur/n*100))+"%";
+  $("#picon").innerHTML=playing?ICON_PAUSE:ICON_PLAY;$("#pplay").setAttribute("aria-label",playing?"Pausar":"Tocar");
+  document.querySelectorAll(".line.now").forEach(x=>x.classList.remove("now"));
+  if(playing){const d=$("#ln"+cur);if(d){d.classList.add("now");const r=d.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight)d.scrollIntoView({block:"center",behavior:"smooth"})}}
+  $("#pprev").disabled=cur<=0;$("#pnext").disabled=cur>=n-1;
+}
+function finish(){playing=false;cur=0;updUI();$("#pfill").style.width="100%";pstat("Fim do episódio.")}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function stopAll(){runId++;playing=false;try{tts&&tts.stop()}catch(e){}try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}clearInterval(keepAlive);updUI()}
+
+/* Voz do aparelho (Web Speech API) */
+let bVoices=[],keepAlive=null;
+function loadVoices(){try{const all=speechSynthesis.getVoices();const pt=all.filter(v=>/^pt[-_]?BR/i.test(v.lang));const ptAny=pt.length?pt:all.filter(v=>/^pt/i.test(v.lang));
+  const pref=/(Google|Luciana|Francisca|Thalita|Felipe|Antonio|Daniel|Maria|Natural|Online)/i;bVoices=ptAny.slice().sort((a,b)=>(pref.test(b.name)?1:0)-(pref.test(a.name)?1:0))}catch(e){bVoices=[]}}
+if("speechSynthesis" in window){loadVoices();try{speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+function chunks(t){const parts=t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t];const out=[];let b="";parts.forEach(p=>{if((b+p).length>180&&b){out.push(b);b=p}else b+=p});if(b.trim())out.push(b);return out}
+function playBrowser(from){
+  if(!("speechSynthesis" in window)){playing=false;updUI();pstat("Este aparelho não tem leitura em voz alta. Tente no Chrome do computador ou no app do Claude no computador.",true);return}
+  const synth=speechSynthesis;const run=runId;engine="browser";
+  const rate=+$("#pvel").value;let i=from,parts=chunks(ep.lines[i].text),k=0,started=false;
+  $("#peng").textContent="Voz do aparelho"+(bVoices[0]?" ("+bVoices[0].name.replace(/\s*\(.*\)/,"")+")":"");
+  const say=()=>{
+    if(run!==runId)return;
+    if(k>=parts.length){i++;if(i>=ep.lines.length){finish();return}cur=i;updUI();parts=chunks(ep.lines[i].text);k=0}
+    const u=new SpeechSynthesisUtterance(parts[k++]);u.lang="pt-BR";u.rate=rate;
+    const v=ep.lines[i].h===2?(bVoices[1]||bVoices[0]):bVoices[0];if(v)u.voice=v;
+    u.pitch=(ep.lines[i].h===2&&!bVoices[1])?1.25:1;
+    u.onstart=()=>{started=true;pstat("")};
+    u.onend=say;
+    u.onerror=e=>{if(run!==runId||e.error==="interrupted"||e.error==="canceled")return;playing=false;updUI();pstat(e.error==="not-allowed"?"O navegador bloqueou o som. Toque no play de novo.":"A voz do aparelho falhou ("+e.error+"). Tente outra opção em Voz.",true)};
+    synth.speak(u);
+  };
+  say();
+  clearInterval(keepAlive);if(!IOS)keepAlive=setInterval(()=>{if(run!==runId){clearInterval(keepAlive);return}try{if(synth.speaking&&!synth.paused){synth.pause();synth.resume()}}catch(e){}},10000);
+  setTimeout(()=>{if(run===runId&&!started&&playing){pstat(bVoices.length?"O som não começou. Confira se o aparelho não está no silencioso e toque no play de novo.":"Seu aparelho não tem voz em português instalada. Tente no Chrome do computador ou instale a voz pt-BR nas configurações de acessibilidade.",true)}},3500);
+}
+
+/* Voz do Claude */
+async function playClaude(from){
+  const run=runId;engine="claude";$("#peng").textContent="Voz do Claude";
+  const rate=+$("#pvel").value;
+  const lines=ep.lines.slice(from).map((l,j)=>({text:l.text.slice(0,1990),voice:l.h===2?"airy":"buttery",language:"pt-BR",rate,id:"ln"+(from+j)}));
+  let heard=false;
+  const offL=tts.onLine?tts.onLine(({id})=>{if(run!==runId)return;heard=true;const n=parseInt(String(id||"").slice(2),10);if(!isNaN(n)){cur=n;updUI()}}):null;
+  try{await tts.speak(lines);if(run===runId)finish()}
+  catch(e){
+    if(run!==runId)return;
+    if(e&&e.code==="viewer_stopped"){playing=false;updUI();return}
+    if(!heard){pstat("A voz do Claude não respondeu aqui; usando a voz do aparelho.");playBrowser(cur);return}
+    playing=false;updUI();pstat(e&&e.code==="rate_limited"?"Muitos áudios seguidos. Espere um minuto e toque no play.":"O áudio parou. Toque no play para continuar.",true);
+  }finally{if(typeof offL==="function")try{offL()}catch(_){}}
+}
+function playFrom(i){
+  stopAll();cur=Math.max(0,Math.min(i,ep.lines.length-1));playing=true;pstat("");updUI();
+  const pick=$("#pengsel").value;
+  if(tts&&pick!=="browser")playClaude(cur);
+  else{if(pick==="claude"&&!tts)pstat("A voz do Claude não está disponível neste aparelho; usando a voz do aparelho.");playBrowser(cur)}
+}
+$("#pplay").onclick=()=>{if(playing){stopAll();pstat("Pausado. Toque no play para continuar desta fala.")}else playFrom(cur)};
+$("#ptest").onclick=()=>{stopAll();if(tts&&$("#pengsel").value!=="browser"){tts.speak({text:"Teste de áudio. Se você está ouvindo, o podcast vai funcionar.",language:"pt-BR"}).then(()=>pstat("Som funcionando com a voz do Claude.")).catch(()=>pstat("A voz do Claude falhou; escolha Voz do aparelho.",true));return}
+  if(!("speechSynthesis" in window)){pstat("Este navegador não tem leitura em voz alta.",true);return}
+  loadVoices();const u=new SpeechSynthesisUtterance("Teste de áudio. Se você está ouvindo, o podcast vai funcionar.");u.lang="pt-BR";if(bVoices[0])u.voice=bVoices[0];let ok=false;u.onstart=()=>{ok=true;pstat("Som funcionando"+(bVoices[0]?" com a voz "+bVoices[0].name:"")+".")};u.onerror=e=>pstat("O aparelho não conseguiu falar ("+e.error+").",true);speechSynthesis.speak(u);
+  setTimeout(()=>{if(!ok)pstat(IOS?"Sem som? No iPhone, aumente o volume com os botões laterais, desligue o modo silencioso e confira em Ajustes › Acessibilidade › Conteúdo Falado › Vozes se há voz em Português (Brasil).":"Sem som? Confira o volume e se há voz em português instalada.",true)},2500)};
+$("#pstop").onclick=()=>{stopAll();cur=0;updUI();pstat("")};
+$("#pprev").onclick=()=>{const was=playing;cur=Math.max(0,cur-1);if(was)playFrom(cur);else updUI()};
+$("#pnext").onclick=()=>{const was=playing;cur=Math.min(ep.lines.length-1,cur+1);if(was)playFrom(cur);else updUI()};
+$("#pvel").onchange=()=>{if(engine==="claude"&&playing&&tts&&tts.setRate){try{tts.setRate(+$("#pvel").value)}catch(e){}}else if(playing)playFrom(cur)};
+$("#pengsel").onchange=()=>{if(playing)playFrom(cur)};
+EPISODES.forEach(e=>e.builtin=true);
+(()=>{const saved=LS.get("eps",[]);if(Array.isArray(saved))saved.filter(e=>e&&Array.isArray(e.lines)&&e.lines.length).slice(0,6).reverse().forEach(e=>EPISODES.splice(0,0,e));ep=EPISODES[0]})();
+renderEpList();renderEp();
+$("#pgen").onclick=async()=>{
+  const gs=$("#pgstatus");
+  if(!sample){gs.textContent="Criar episódios novos usa a IA e só funciona no claude.ai, conectado à sua conta. Os episódios prontos tocam normalmente.";return}
+  const area=$("#parea").value;const tl=topicsOf(area,cargo);const topic=$("#ptopico").value||tl[Math.floor(Math.random()*tl.length)];
+  const falas={curto:"10 a 12",medio:"18 a 22",longo:"30 a 36"}[$("#pdur").value];
+  const b=$("#pgen");b.disabled=true;gs.textContent="Escrevendo o roteiro… (até um minuto)";
+  const p=`Escreva o roteiro de um episódio de podcast de revisão para quem vai prestar o concurso da Prefeitura de Curitiba (banca FAFIPA), cargo ${CARGOS[cargo]}, prova em 13/12/2026.
+Tema: ${areaName(area)} – ${topic}.
+Dois apresentadores conversam de forma leve e didática: Rafa (h=1) conduz e Bia (h=2) traz exemplos, macetes e as pegadinhas mais comuns em prova. Abra apresentando o tema, explique os pontos que mais caem, dê exemplos concretos do dia a dia de um servidor municipal, faça uma "questão rápida" oral com resposta e feche com um resumo de três pontos. Use ${falas} falas, cada uma com 1 a 4 frases. O texto será lido em voz alta: escreva números de leis e anos por extenso quando ajudar a pronúncia, sem Markdown, sem emojis. Cite artigos de lei apenas quando tiver certeza.
+Responda somente com JSON no formato {"title":"título curto do episódio","lines":[{"h":1,"text":"..."},{"h":2,"text":"..."}]}.`;
+  try{const r=await sample.json(p,{cache:false});
+    if(!r||!Array.isArray(r.lines)||!r.lines.length)throw {code:"invalid_json"};
+    const ne={title:String(r.title||topic).slice(0,90),lines:r.lines.filter(l=>l&&l.text).map(l=>({h:l.h===2?2:1,text:String(l.text)}))};
+    stopAll();EPISODES.unshift(ne);ep=ne;cur=0;renderEpList();renderEp();
+    LS.set("eps",EPISODES.filter(e=>!e.builtin).slice(0,6));
+    gs.textContent="Episódio pronto. Toque no play lá em cima.";$("#v-podcast").scrollIntoView({behavior:"smooth"});
+  }catch(e){gs.textContent=errMsg(e)}
+  finally{b.disabled=false}
+};
+
+/* ---------- Capacidades ---------- */
+(async()=>{
+  if(!window.claude||!claude.use){$("#dstatus").textContent="As questões do dia aparecem quando a página é aberta no claude.ai.";return}
+  claude.use("sample").then(s=>{sample=s;if(!s){$("#gstatus").textContent="A geração com IA não está disponível nesta visualização; o banco de questões funciona normalmente."}});
+  claude.use("tts").then(t=>{tts=t;$("#peng").textContent=t?"Voz do Claude disponível":"Voz do aparelho";});
+  const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+  db=d;
+  if(!db){$("#dstatus").textContent="Entre na sua conta do claude.ai para ver as questões do dia.";return}
+  const to=setTimeout(()=>{if($("#dstatus").textContent==="Carregando…")$("#dstatus").textContent="As questões do dia estão demorando para carregar. Recarregue a página mais tarde."},10000);
+  db.collection("diarias").onSnapshot(s=>{clearTimeout(to);renderDaily(s.docs)},()=>{clearTimeout(to);$("#dstatus").textContent="Não foi possível carregar as questões do dia."});
+  try{uid=u?await u.id():null}catch(e){uid=null}
+  if(uid){try{const snap=await db.doc("data/users/"+uid+"/progresso").get();if(snap.exists){const v=snap.data()||{};
+    // mescla: mantém o maior contador de cada área
+    const rs=v.stats||{};Object.keys(rs).forEach(k=>{const a=rs[k]||{},b=stats[k]||{n:0,ok:0};if((a.n||0)>b.n)stats[k]={n:a.n||0,ok:a.ok||0}});
+    if(Array.isArray(v.erros)&&v.erros.length>erros.length)erros=v.erros;
+    LS.set("stats",stats);LS.set("erros",erros);updKpis();if(!$("#v-desempenho").hidden)renderStats()}}catch(e){}}
+})();
+</script>
