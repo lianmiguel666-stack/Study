@@ -8,10 +8,12 @@ Funciona no celular e no computador, sem login e sem instalar nada. Tudo fica em
 
 ## O que tem
 
-- **Questões**: 75 questões no formato da prova (5 alternativas), separadas por área e por cargo, com correção comentada de cada alternativa.
+- **Questões**: 183 questões no formato da prova (5 alternativas), separadas por área e por cargo, com correção comentada. Modo “uma questão por vez” com atalhos de teclado, opção de esconder as que já acertou, alternativas embaralhadas e botão para ouvir a questão.
 - **Simulado**: mini simulado de 10 questões, na proporção da prova, ou simulado com todo o banco, com cronômetro e nota de 0 a 100 (aprovação a partir de 60).
-- **Podcast**: 8 episódios de revisão com dois apresentadores, lidos pela voz do próprio celular ou computador.
+- **Podcast**: 14 episódios de revisão com dois apresentadores. Dá para escolher a voz de cada apresentador (as vozes mais naturais do aparelho aparecem primeiro) e a velocidade.
+- **Resumos**: 23 fichas de revisão rápida com os pontos que mais caem em cada área, com busca e leitura em voz alta.
 - **Desempenho**: acertos por área e caderno de erros, salvos no navegador.
+- **Tema claro e escuro**: botão no topo da página.
 
 ## Cargos
 
