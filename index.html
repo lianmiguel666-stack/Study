@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#163c2e">
+<meta name="theme-color" content="#2b1530">
 <style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -11,25 +11,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: topo (marca + cargo) → dedicatória → contagem e indicadores → abas → coluna única de 880px. Verde floresta + rosa, tom sóbrio. */
+/* Layout: topo (marca + cargo) → dedicatória → contagem e indicadores → abas → coluna única de 880px. Roxo ameixa + rosa, tom sóbrio. */
 :root{
-  --bg:#f5f8f6; --surface:#ffffff; --surface-2:#ebf2ee; --fg:#15231c; --muted:#58695f; --line:#d8e3dc;
-  --accent:#1d6a4d; --accent-2:#25875f; --accent-fg:#ffffff; --accent-soft:#dcefe5;
-  --amber:#c03c6e; --amber-soft:#fce4ed; --hero:#163c2e; --hero-fg:#f1f8f4; --hero-muted:#b2cdbf;
-  --ok:#1c7a44; --ok-soft:#ddf2e5; --bad:#b13428; --bad-soft:#f9e1dd;
+  --bg:#f7f4f7; --surface:#ffffff; --surface-2:#f0e9ef; --fg:#24161f; --muted:#6a5866; --line:#e3d7e1;
+  --accent:#6d2f73; --accent-2:#853a8c; --accent-fg:#ffffff; --accent-soft:#f1e3f2;
+  --amber:#b23a6b; --amber-soft:#fbe5ee; --hero:#2b1530; --hero-fg:#f8eef6; --hero-muted:#cdb0cc;
+  --ok:#6d2f73; --ok-soft:#f1e3f2; --bad:#a3172f; --bad-soft:#fbe3e6; --red:#9e1b32; --pink:#e88aae;
   --display:"Source Serif 4",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
-  --r:10px; --shadow:0 1px 2px rgba(20,50,35,.06),0 4px 14px rgba(20,50,35,.05);
+  --r:10px; --shadow:0 1px 2px rgba(45,20,45,.06),0 4px 14px rgba(45,20,45,.05);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1512; --surface:#151f1a; --surface-2:#1d2a23; --fg:#e4ede8; --muted:#9bb0a4; --line:#2a3a32;
-  --accent:#6fcf9f; --accent-2:#8fdcb6; --accent-fg:#0a1611; --accent-soft:#1b3a2c;
-  --amber:#f49cbe; --amber-soft:#40192b; --hero:#10291f; --hero-fg:#eaf5ef; --hero-muted:#93b5a3;
-  --ok:#5cc98a; --ok-soft:#163726; --bad:#f07f74; --bad-soft:#3f1c19; --shadow:none; color-scheme:dark}}
+  --bg:#140e14; --surface:#1d151d; --surface-2:#291e29; --fg:#f1e6ef; --muted:#b39fb0; --line:#3a2b38;
+  --accent:#d39ad8; --accent-2:#e2b5e6; --accent-fg:#1c0e1d; --accent-soft:#3a2140;
+  --amber:#f29bbd; --amber-soft:#40192b; --hero:#1f0f22; --hero-fg:#f5e9f3; --hero-muted:#bf9dbc;
+  --ok:#d39ad8; --ok-soft:#3a2140; --bad:#ff7d8c; --bad-soft:#45141d; --red:#e0485f; --pink:#f29bbd; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0e1512; --surface:#151f1a; --surface-2:#1d2a23; --fg:#e4ede8; --muted:#9bb0a4; --line:#2a3a32;
-  --accent:#6fcf9f; --accent-2:#8fdcb6; --accent-fg:#0a1611; --accent-soft:#1b3a2c;
-  --amber:#f49cbe; --amber-soft:#40192b; --hero:#10291f; --hero-fg:#eaf5ef; --hero-muted:#93b5a3;
-  --ok:#5cc98a; --ok-soft:#163726; --bad:#f07f74; --bad-soft:#3f1c19; --shadow:none; color-scheme:dark}
+  --bg:#140e14; --surface:#1d151d; --surface-2:#291e29; --fg:#f1e6ef; --muted:#b39fb0; --line:#3a2b38;
+  --accent:#d39ad8; --accent-2:#e2b5e6; --accent-fg:#1c0e1d; --accent-soft:#3a2140;
+  --amber:#f29bbd; --amber-soft:#40192b; --hero:#1f0f22; --hero-fg:#f5e9f3; --hero-muted:#bf9dbc;
+  --ok:#d39ad8; --ok-soft:#3a2140; --bad:#ff7d8c; --bad-soft:#45141d; --red:#e0485f; --pink:#f29bbd; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
 .standalone .ai-only{display:none!important}
 .hosted-only{}
@@ -130,7 +130,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .empty{color:var(--muted);font-style:italic}
 /* Player */
 .player{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
-.playbtn{width:72px;height:72px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(29,106,77,.3);transition:transform .1s,background .15s}
+.playbtn{width:72px;height:72px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(109,47,115,.28);transition:transform .1s,background .15s}
 .playbtn:hover{background:var(--accent-2)} .playbtn:active{transform:scale(.96)}
 .playbtn svg{width:30px;height:30px}
 .pinfo{min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -214,12 +214,99 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--hero);color:var(--hero-fg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.95rem;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:opacity .25s,transform .25s;z-index:20;pointer-events:none;display:flex;gap:8px;align-items:center;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast i{width:10px;height:10px;border-radius:50%;background:#f4a7c6;display:inline-block}
-.toast.ok i{background:#6fcf9f}
+.toast.ok i{background:#e2b5e6}
+.toast:not(.ok) i{background:var(--red)}
 .simbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 48px);z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
 .simbar .row2{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted)}
 .simbar .prog i{transition:width .3s}
 .streak{color:#f4a7c6}
 @media (max-width:640px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.simbar{top:calc(env(safe-area-inset-top,0px) + 8px)}}
+
+/* Redesenho sóbrio: roxo, rosa e vermelho; cantos retos, réguas finas */
+.hero{border-top:4px solid var(--red)}
+.hero .wrap{gap:16px}
+.brand b{font-size:1.15rem;letter-spacing:.01em}
+.dedic{border-left-color:var(--red);background:rgba(255,255,255,.04);padding:10px 12px;border-radius:0 6px 6px 0}
+.dedic svg path{fill:var(--pink)}
+.kpi{border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,.14)}
+.kpi .v{font-family:var(--display);font-weight:700}
+.kpi .v.amber{color:var(--pink)}
+.daysbar{height:4px;border-radius:0}
+.daysbar i{background:linear-gradient(90deg,var(--pink),var(--red));border-radius:0}
+.tabsbar{border-bottom:1px solid var(--line)}
+.tab[aria-selected=true]{color:var(--fg);border-bottom-color:var(--red)}
+.tab[aria-selected=true] svg{color:var(--red)}
+.panel,.q{border-radius:6px;box-shadow:none}
+.panel>h2,.panel>h3,#v-questoes .panel h2,#v-simulado .panel h2,#v-desempenho .panel h2{padding-bottom:10px;border-bottom:1px solid var(--line);position:relative}
+.panel>h2::after,#v-questoes .panel h2::after,#v-simulado .panel h2::after,#v-desempenho .panel h2::after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:2px;background:var(--red)}
+.btn{border-radius:6px;letter-spacing:.01em}
+.btn.ghost{border-color:var(--line);color:var(--fg)}
+.btn.ghost:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.chip{border-radius:4px;font-weight:600;letter-spacing:.02em}
+.chip.src{background:var(--bad-soft);color:var(--red)}
+.alt{border-radius:6px;border-width:1px}
+.alt .L{border-radius:4px}
+.alt.right{border-color:var(--ok);background:var(--ok-soft)}
+.alt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.expl{border-radius:6px;border-left:3px solid var(--accent)}
+.q.done-bad .expl{border-left-color:var(--red)}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.dist div{border-radius:6px;border-left:3px solid var(--pink)}
+.dist div:last-child{border-left-color:var(--red)}
+.score .big{color:var(--accent)}
+.pass{color:var(--ok)} .fail{color:var(--bad)}
+.bar i{background:linear-gradient(90deg,var(--accent),var(--pink))}
+.prog i{background:linear-gradient(90deg,var(--accent),var(--red))}
+.playbtn{box-shadow:none;border:3px solid var(--pink)}
+.iconbtn{border-radius:6px}
+.eplist button{border-radius:4px}
+.eplist button[aria-pressed=true]{border-color:var(--red);background:var(--bad-soft);color:var(--red)}
+.line{border-radius:4px}
+.line.now{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--red)}
+.line.h2 b{color:var(--red)}
+.pinfo .eyebrow{color:var(--red)}
+.timer{color:var(--red)}
+.simbar{border-radius:6px;border-top:2px solid var(--red)}
+.toast{border-radius:6px;border-left:3px solid var(--pink)}
+.toast:not(.ok){border-left-color:var(--red)}
+@media (max-width:640px){.tab[aria-selected=true]{border-top-color:var(--red);background:var(--accent-soft)} .panel,.q{border-radius:6px}}
+
+/* v3: resumos, modo foco, vozes, tema */
+.hero-tools{display:flex;gap:8px;align-items:center}
+.themebtn{width:40px;height:40px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--hero-fg);display:grid;place-items:center;cursor:pointer}
+.themebtn svg{width:18px;height:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--fg);cursor:pointer;user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;flex:none;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(16px)}
+.q .meta .spacer{flex:1}
+.speak{display:inline-flex;align-items:center;gap:6px;font:600 .8rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:4px 10px;border-radius:4px;cursor:pointer}
+.speak:hover{border-color:var(--accent);color:var(--accent)}
+.speak.on{border-color:var(--red);color:var(--red);background:var(--bad-soft)}
+.speak svg{width:14px;height:14px}
+.focusnav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.focusnav .prog{flex:1 1 160px;min-width:120px}
+.focusnav .cnt{font-family:var(--mono);font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.kbd{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:4px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;animation:rise .35s ease both}
+.rcard.esp{border-left-color:var(--red)} .rcard.leg{border-left-color:var(--pink)}
+.rcard header{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.rcard h3{font-size:1.02rem}
+.rcard ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.rcard li::marker{color:var(--red)}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.voices .field label{font-size:.72rem}
+.voices select{width:100%}
+.vtip{font-size:.85rem;color:var(--muted);margin:8px 0 0;max-width:70ch}
+.vtip b{color:var(--fg)}
+.searchbox{width:100%}
+@media (max-width:640px){.focusnav .note{display:none}.focusnav .btn{width:auto;flex:1 1 40%;min-height:50px}.focusnav .prog{order:-1;flex-basis:100%}.focusnav .cnt{order:-1}.voices{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}.themebtn{width:44px;height:44px}.cargo-pick{flex:1}.hero-tools{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -230,14 +317,14 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
         <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="none" stroke="#f4a7c6" stroke-width="1.6"/><path d="M10 11h9a4 4 0 0 1 0 8h-6v5M10 11v13" stroke="#f8eef6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="23" r="2" fill="#f4a7c6"/></svg>
         <div><b>Estudos Curitiba 2026</b><span>Concurso nº 4/2026 · Prefeitura de Curitiba · FAFIPA</span></div>
       </div>
-      <div class="cargo-pick">
+      <div class="hero-tools"><div class="cargo-pick">
         <label for="cargo">Cargo</label>
         <select id="cargo">
           <option value="AA">Agente Administrativo</option>
           <option value="FI">Fiscal</option>
           <option value="FO">Fiscal de Obras e Posturas</option>
         </select>
-      </div>
+      </div><button class="themebtn" id="themeBtn" type="button" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
     </div>
     <div class="dedic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z" fill="#f4a7c6"/></svg><p><b>Boa sorte nos estudos, Isadora Machado dos Santos.</b> Lian Miguel Oliveira Evangelista te ama muito.</p></div>
     <div class="kpis">
@@ -251,6 +338,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
   <button class="tab" role="tab" id="t-questoes" aria-selected="true" data-v="questoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Questões</button>
   <button class="tab" role="tab" id="t-simulado" aria-selected="false" data-v="simulado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Simulado</button>
   <button class="tab" role="tab" id="t-podcast" aria-selected="false" data-v="podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Podcast</button>
+  <button class="tab" role="tab" id="t-resumos" aria-selected="false" data-v="resumos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>Resumos</button>
   <button class="tab" role="tab" id="t-desempenho" aria-selected="false" data-v="desempenho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Desempenho</button>
 </nav></div></div>
 
@@ -268,9 +356,21 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
     <div class="row" style="margin-top:10px">
       <button class="btn" id="banco">Embaralhar questões</button>
     </div>
+    <div class="opts">
+      <label class="switch"><input type="checkbox" id="optFocus"> Uma questão por vez</label>
+      <label class="switch"><input type="checkbox" id="optHide"> Esconder as que já acertei</label>
+      <label class="switch"><input type="checkbox" id="optAuto"> Ler a questão em voz alta</label>
+    </div>
     <p class="status" id="gstatus"></p>
   </div>
   <div id="qlist" class="qstack"></div>
+  <div class="panel focusnav" id="focusNav" hidden>
+    <button class="btn ghost" id="fPrev" type="button">Anterior</button>
+    <span class="cnt" id="fCnt">1 de 1</span>
+    <div class="prog"><i id="fFill"></i></div>
+    <button class="btn" id="fNext" type="button">Próxima</button>
+    <p class="note" style="flex-basis:100%;margin:0">Atalhos no teclado: <span class="kbd">A</span>–<span class="kbd">E</span> marcam a alternativa, <span class="kbd">→</span> ou <span class="kbd">Enter</span> vai para a próxima, <span class="kbd">L</span> lê em voz alta.</p>
+  </div>
 </section>
 
 <!-- SIMULADO -->
@@ -309,8 +409,13 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
       <button class="iconbtn" id="pnext" type="button" aria-label="Próxima fala"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4 6v12l10.5-6z"/></svg></button>
       <button class="iconbtn" id="pstop" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
       <label class="note" for="pvel" style="margin-left:6px">Velocidade</label>
-      <select id="pvel"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select>
+      <select id="pvel"><option value="0.8">0,8×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option><option value="1.5">1,5×</option></select>
     </div>
+    <div class="voices" id="voicesBox">
+      <div class="field"><label for="vA">Voz do Rafa (apresentador)</label><select id="vA"></select></div>
+      <div class="field"><label for="vB">Voz da Bia (apresentadora)</label><select id="vB"></select></div>
+    </div>
+    <p class="vtip" id="vtip"></p>
     <p class="status" id="pstatus" role="status"></p>
     <button class="btn ghost" id="ptest" type="button" style="align-self:flex-start;margin-top:8px">Testar o som</button>
     <div class="eplist" id="eplist" aria-label="Episódios"></div>
@@ -321,6 +426,17 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
     <p class="note" style="margin:4px 0 0">Toque em uma fala para ouvir a partir dela.</p>
     <div class="script" id="pscript"></div>
   </div>
+</section>
+
+<!-- RESUMOS -->
+<section id="v-resumos" hidden>
+  <div class="panel">
+    <h2>Resumos para revisar</h2>
+    <p class="lede">Os pontos que mais caem em cada área, em poucas linhas. Toque em “Ouvir” para escutar o resumo enquanto faz outra coisa.</p>
+    <div class="chips" id="rchips" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:12px"><div class="field"><label for="rbusca">Buscar nos resumos</label><input type="text" id="rbusca" class="searchbox" placeholder="Ex.: crase, PROCV, LIMPE, empenho"></div></div>
+  </div>
+  <div class="rgrid" id="rgrid"></div>
 </section>
 
 <!-- DESEMPENHO -->
@@ -437,7 +553,142 @@ const SEED=[
 {c:"FI",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente",s:"De acordo com o art. 4º da Lei nº 12.651/2012, em zonas urbanas, a faixa de APP no entorno de lagos e lagoas naturais tem largura mínima de:",o:["15 metros","30 metros","50 metros","100 metros","200 metros"],r:1,e:"Art. 4º, II: entorno de lagos e lagoas naturais, 100 metros em zonas rurais (50 metros se o corpo d’água tiver até 20 hectares) e 30 metros em zonas urbanas."},
 {c:"FO",a:"esp",t:"ABNT NBR 9050: acessibilidade a edificações e espaços urbanos",s:"Segundo a ABNT NBR 9050, a faixa livre das calçadas, destinada exclusivamente à circulação de pedestres, deve ter largura mínima recomendável de:",o:["0,80 m","0,90 m","1,00 m","1,20 m","2,00 m"],r:3,e:"A NBR 9050 divide a calçada em faixa de serviço, faixa livre e faixa de acesso. A faixa livre deve ter no mínimo 1,20 m de largura, ser contínua, sem obstáculos, e ter altura livre mínima de 2,10 m."},
 {c:"FO",a:"esp",t:"Lei Brasileira de Inclusão (Lei 13.146/2015): acessibilidade",s:"A Lei Brasileira de Inclusão (Lei nº 13.146/2015) classifica as barreiras à acessibilidade em diversas categorias. NÃO é uma delas a barreira:",o:["urbanística","arquitetônica","atitudinal","tecnológica","genética"],r:4,e:"O art. 3º, IV, da LBI classifica as barreiras em urbanísticas, arquitetônicas, nos transportes, nas comunicações e na informação, atitudinais e tecnológicas. Não existe a categoria barreira genética."},
-{c:"FO",a:"esp",t:"Código Civil, art. 1.288: águas entre prédios (direito de vizinhança)",s:"Nos termos do art. 1.288 do Código Civil, quanto às águas que correm naturalmente do prédio superior para o inferior, é CORRETO afirmar que o dono ou possuidor do prédio inferior:",o:["pode construir barreiras para impedir o fluxo.","é obrigado a recebê-las, não podendo realizar obras que embaracem seu fluxo.","pode exigir indenização sempre que receber as águas.","só é obrigado a recebê-las se houver contrato.","pode desviá-las para a via pública."],r:1,e:"Art. 1.288: o dono ou possuidor do prédio inferior é obrigado a receber as águas que correm naturalmente do superior, não podendo realizar obras que embaracem o seu fluxo; e a condição natural e anterior do prédio inferior não pode ser agravada por obras feitas pelo dono do prédio superior."}
+{c:"FO",a:"esp",t:"Código Civil, art. 1.288: águas entre prédios (direito de vizinhança)",s:"Nos termos do art. 1.288 do Código Civil, quanto às águas que correm naturalmente do prédio superior para o inferior, é CORRETO afirmar que o dono ou possuidor do prédio inferior:",o:["pode construir barreiras para impedir o fluxo.","é obrigado a recebê-las, não podendo realizar obras que embaracem seu fluxo.","pode exigir indenização sempre que receber as águas.","só é obrigado a recebê-las se houver contrato.","pode desviá-las para a via pública."],r:1,e:"Art. 1.288: o dono ou possuidor do prédio inferior é obrigado a receber as águas que correm naturalmente do superior, não podendo realizar obras que embaracem o seu fluxo; e a condição natural e anterior do prédio inferior não pode ser agravada por obras feitas pelo dono do prédio superior."},
+{c:"*",a:"pt",t:"Ortografia: acentuação, letra e fonema, sílaba, encontros vocálicos e consonantais, dígrafos",s:"De acordo com o Novo Acordo Ortográfico, assinale a alternativa em que TODAS as palavras estão acentuadas corretamente.",o:["A assembléia aprovou a idéia do diretor.","O herói pôs o chapéu em cima do baú.","Eles vêem que o vôo atrasou.","A jibóia escapou durante o enjôo da viagem.","Ele comprou uma pêra e um pára-choque."],r:1,e:"Em B, “herói” e “chapéu” mantêm o acento dos ditongos abertos em oxítonas, “pôs” tem acento diferencial (verbo) e “baú” tem hiato tônico com “u”. O Acordo eliminou o acento de ditongos abertos “ei/oi” em paroxítonas (assembleia, ideia, jiboia), de “eem/oo” (veem, voo, enjoo) e dos diferenciais “pêra” e “pára”."},
+{c:"*",a:"pt",t:"Literatura brasileira: prosa, poesia, autores, obras e figuras de linguagem",s:"Na frase “Já te expliquei isso um milhão de vezes!”, a figura de linguagem predominante é a:",o:["ironia","prosopopeia","hipérbole","catacrese","antítese"],r:2,e:"Hipérbole é o exagero intencional para dar ênfase (“um milhão de vezes”). Ironia diz o contrário do que se pensa; prosopopeia atribui características humanas a seres inanimados; catacrese é o uso de palavra fora do sentido original por falta de termo próprio (“pé da mesa”); antítese aproxima ideias opostas."},
+{c:"*",a:"pt",t:"Literatura brasileira: prosa, poesia, autores, obras e figuras de linguagem",s:"Em “O vento sussurrava segredos para as árvores da praça”, ocorre a figura de linguagem denominada:",o:["prosopopeia (personificação)","metonímia","eufemismo","pleonasmo","hipérbole"],r:0,e:"Prosopopeia ou personificação atribui ações e sentimentos humanos a seres inanimados: o vento “sussurrava segredos”. Eufemismo suaviza uma ideia desagradável; pleonasmo é a repetição de ideia (“subir para cima”)."},
+{c:"*",a:"pt",t:"Semântica: sinônimos, antônimos, conotação e denotação",s:"Assinale a alternativa em que a palavra destacada foi empregada corretamente, considerando os parônimos e homônimos.",o:["O prefeito cumpriu o mandado de quatro anos.","Os documentos foram entregues na seção de protocolo.","O perigo de desabamento era eminente.","O réu foi absorvido pelo júri.","O motorista infligiu a lei de trânsito."],r:1,e:"“Seção” é divisão, departamento. Os demais trocam parônimos: mandato (período de exercício) × mandado (ordem judicial); iminente (prestes a ocorrer) × eminente (ilustre); absolvido (inocentado) × absorvido; infringir (desrespeitar a lei) × infligir (aplicar pena)."},
+{c:"*",a:"pt",t:"Emprego das classes de palavras",s:"Na frase “A servidora chegou bastante cansada ao setor”, a palavra “bastante” classifica-se como:",o:["adjetivo","pronome indefinido","substantivo","advérbio de intensidade","preposição"],r:3,e:"“Bastante” modifica o adjetivo “cansada”, indicando intensidade; por isso é advérbio e fica invariável. Seria adjetivo/pronome, e variaria, se acompanhasse substantivo: “bastantes processos”."},
+{c:"*",a:"pt",t:"Funções sintáticas",s:"Assinale a alternativa que apresenta oração sem sujeito.",o:["Os fiscais saíram cedo.","Choveu muito em Curitiba ontem.","Chegaram os novos computadores.","Precisa-se de auxiliares.","Estudamos para a prova."],r:1,e:"Verbos que indicam fenômenos da natureza (chover, ventar, nevar) formam orações sem sujeito. Em A e C o sujeito é simples (em C, posposto: “os novos computadores”); em D o sujeito é indeterminado (verbo com preposição + se); em E o sujeito é oculto/desinencial (nós)."},
+{c:"*",a:"pt",t:"Coesão e coerência textual",s:"Em “Embora estivesse cansado, o servidor terminou o relatório”, a conjunção “embora” introduz uma ideia de:",o:["condição","consequência","finalidade","concessão","causa"],r:3,e:"“Embora” é conjunção concessiva: apresenta um fato que poderia impedir o da oração principal, mas não impede. Equivale a “ainda que”, “mesmo que”, “apesar de que”."},
+{c:"*",a:"pt",t:"Gêneros e tipologias textuais",s:"O documento que registra, de forma resumida, clara e fiel, as ocorrências e deliberações de uma reunião é a:",o:["ata","declaração","procuração","circular","certidão"],r:0,e:"A ata é o registro do que se passou em uma reunião ou assembleia. Declaração afirma a existência de um fato; procuração transfere poderes; circular é comunicação a vários destinatários; certidão reproduz dados de assentamentos oficiais."},
+{c:"*",a:"pt",t:"Gêneros e tipologias textuais",s:"Um cidadão quer pedir formalmente à Prefeitura a segunda via de um documento. O gênero textual adequado é o:",o:["editorial","requerimento","relatório","memorando","atestado"],r:1,e:"Requerimento é o documento pelo qual se solicita algo a uma autoridade pública, com base em direito ou interesse. Editorial é texto de opinião de jornal; relatório expõe atividades; atestado é emitido por quem certifica um fato."},
+{c:"*",a:"pt",t:"Concordância nominal e verbal",s:"Quanto à concordância nominal, assinale a alternativa CORRETA.",o:["É proibida entrada de pessoas estranhas.","Seguem anexo os documentos solicitados.","Ela mesmo resolveu o problema.","Água é bom para a saúde.","Os servidores ficaram meios confusos."],r:3,e:"Com sujeito sem determinante, expressões como “é bom”, “é proibido”, “é necessário” ficam invariáveis: “Água é bom”. Em A, sem artigo, o correto é “É proibido entrada”; em B, “anexos” concorda com documentos; em C, “mesma”; em E, “meio” é advérbio e não varia."},
+{c:"*",a:"pt",t:"Ortografia: acentuação, letra e fonema, sílaba, encontros vocálicos e consonantais, dígrafos",s:"Assinale a alternativa em que todas as palavras estão grafadas corretamente.",o:["excessão, analizar, pesquisa","exceção, analisar, pesquisa","exceção, analizar, pesquiza","esceção, analisar, pesquisa","exceção, analisar, pesquiza"],r:1,e:"Grafias corretas: exceção (com “xc” e “ç”), analisar (com “s”, de análise) e pesquisa (com “s”). Palavras derivadas de termos com “s” mantêm o “s”: análise → analisar."},
+{c:"*",a:"pt",t:"Ortografia: acentuação, letra e fonema, sílaba, encontros vocálicos e consonantais, dígrafos",s:"Assinale a alternativa em que TODAS as palavras apresentam dígrafo.",o:["planta, trem, flor","pai, céu, mãe","táxi, fixo, exame","chuva, carro, queijo","prato, blusa, livro"],r:3,e:"Dígrafo são duas letras que representam um único som: “ch” (chuva), “rr” (carro) e “qu” antes de “e” (queijo). Em A e E há encontros consonantais (pl, tr, fl, pr, bl, vr); em B há ditongos; em C o “x” de táxi e fixo representa dois sons (ks)."},
+{c:"*",a:"pt",t:"Interpretação de texto: compreensão global, ponto de vista do autor, ideias centrais, inferências",s:"Leia: “Curitiba é conhecida por seus parques. Apesar disso, muitos moradores ainda não conhecem todos eles, seja por falta de tempo, seja por desconhecimento.” De acordo com o texto, é CORRETO afirmar que:",o:["todos os moradores conhecem os parques da cidade.","a falta de tempo é o único motivo apontado.","há moradores que não conhecem todos os parques da cidade.","Curitiba tem poucos parques.","os parques são desconhecidos fora de Curitiba."],r:2,e:"O texto afirma que “muitos moradores ainda não conhecem todos eles”. A está em contradição; B ignora o segundo motivo (desconhecimento); D contraria o texto; E extrapola, pois o texto nada diz sobre quem é de fora."},
+{c:"*",a:"pt",t:"Uso dos porquês",s:"Complete corretamente: “Não sei ___ ele faltou. Ele faltou ___ estava doente. Faltou de novo e ninguém sabe ___.”",o:["porque – por que – porquê","por quê – porque – por que","porquê – porque – por que","por que – por que – porque","por que – porque – por quê"],r:4,e:"“Por que” em pergunta indireta (= por qual motivo); “porque” como conjunção explicativa/causal (= pois); “por quê” no fim de frase, antes de pausa forte. “Porquê” acentuado e junto só como substantivo (“o porquê”)."},
+{c:"*",a:"pt",t:"Pontuação",s:"Assinale a alternativa em que o uso da vírgula está CORRETO.",o:["Curitiba, capital do Paraná, sediará a prova.","O fiscal, notificou o comerciante.","Os candidatos que faltarem, serão eliminados.","A prefeitura publicou, o edital ontem.","Ele comprou canetas, e cadernos."],r:0,e:"Em A, as vírgulas isolam o aposto explicativo “capital do Paraná”. Não se separa o sujeito do verbo (B e C), nem o verbo de seu complemento (D), nem se usa vírgula antes de “e” aditivo que liga termos da mesma função (E)."},
+{c:"*",a:"pt",t:"Semântica: sinônimos, antônimos, conotação e denotação",s:"Assinale a alternativa em que a palavra destacada está empregada em sentido CONOTATIVO (figurado).",o:["A pedra rolou da encosta.","O servidor guardou os papéis na gaveta.","Aquele chefe tem um coração de pedra.","A ponte de pedra foi restaurada.","Ele quebrou a pedra com um martelo."],r:2,e:"Sentido conotativo é o figurado, que depende do contexto: “coração de pedra” significa pessoa insensível. Nas demais, “pedra” (ou papéis/gaveta) aparece no sentido literal, denotativo, de dicionário."},
+{c:"*",a:"rl",t:"Matemática financeira: sistema monetário, porcentagem, juros simples",s:"Um produto de R$ 250,00 foi vendido com desconto de 12%. O valor pago foi de:",o:["R$ 212,00","R$ 220,00","R$ 225,00","R$ 230,00","R$ 238,00"],r:1,e:"12% de 250 = 0,12 × 250 = 30. Valor pago = 250 − 30 = R$ 220,00. Atalho: pagar 88% do preço → 0,88 × 250 = 220."},
+{c:"*",a:"rl",t:"Grandezas proporcionais, razão e proporção",s:"Uma gratificação de R$ 1.800,00 será dividida entre dois servidores em partes diretamente proporcionais a 2 e 4. A maior parte será de:",o:["R$ 900,00","R$ 1.000,00","R$ 1.080,00","R$ 1.200,00","R$ 1.350,00"],r:3,e:"Soma das partes: 2 + 4 = 6. Cada parte vale 1.800 ÷ 6 = 300. A maior recebe 4 × 300 = R$ 1.200,00 e a menor, 2 × 300 = R$ 600,00."},
+{c:"*",a:"rl",t:"Probabilidade: espaço amostral, evento, eventos dependentes e independentes, união e interseção",s:"Uma urna tem 5 bolas azuis, 3 vermelhas e 2 brancas. Retirando-se uma bola ao acaso, a probabilidade de ela ser vermelha é:",o:["20%","25%","30%","33%","50%"],r:2,e:"Casos favoráveis: 3 vermelhas. Total: 5 + 3 + 2 = 10 bolas. P = 3/10 = 0,3 = 30%."},
+{c:"*",a:"rl",t:"Probabilidade: espaço amostral, evento, eventos dependentes e independentes, união e interseção",s:"Lançando-se dois dados comuns, a probabilidade de a soma dos resultados ser 7 é:",o:["1/6","1/12","1/9","7/36","1/3"],r:0,e:"Espaço amostral: 6 × 6 = 36 resultados. Somam 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 casos. P = 6/36 = 1/6."},
+{c:"*",a:"rl",t:"Probabilidade: espaço amostral, evento, eventos dependentes e independentes, união e interseção",s:"Uma moeda honesta é lançada três vezes. A probabilidade de sair cara nos três lançamentos é:",o:["1/2","1/3","1/4","1/6","1/8"],r:4,e:"Os lançamentos são eventos independentes: multiplicam-se as probabilidades. P = 1/2 × 1/2 × 1/2 = 1/8."},
+{c:"*",a:"rl",t:"Comprimento da circunferência",s:"Uma praça circular tem 5 metros de raio. Considerando π = 3,14, o comprimento da circunferência (contorno) da praça é:",o:["15,7 m","31,4 m","78,5 m","62,8 m","25,0 m"],r:1,e:"Comprimento C = 2 × π × r = 2 × 3,14 × 5 = 31,4 m. Cuidado: 78,5 m² seria a área (π × r²), e 15,7 m seria só π × r."},
+{c:"*",a:"rl",t:"Áreas de triângulos, retângulos e círculos; medidas de superfície",s:"Um terreno triangular tem base de 10 m e altura de 6 m. Sua área é de:",o:["16 m²","30 m²","32 m²","60 m²","120 m²"],r:1,e:"Área do triângulo = (base × altura) ÷ 2 = (10 × 6) ÷ 2 = 30 m². O valor 60 m² esquece a divisão por 2 (seria a área do retângulo)."},
+{c:"*",a:"rl",t:"Teorema de Tales",s:"Três retas paralelas são cortadas por duas transversais. Na primeira transversal, os segmentos determinados medem 3 cm e 6 cm; na segunda, os segmentos correspondentes medem 4 cm e x. O valor de x é:",o:["5 cm","6 cm","7 cm","8 cm","9 cm"],r:3,e:"Pelo Teorema de Tales, os segmentos são proporcionais: 3/6 = 4/x → 3x = 24 → x = 8 cm."},
+{c:"*",a:"rl",t:"Noções de direção (norte, sul, leste, oeste, esquerda, direita)",s:"Uma pessoa está voltada para o norte. Ela gira 90° à direita, depois gira 180° e, por fim, gira 90° à esquerda. Para onde ela está voltada?",o:["norte","sul","leste","oeste","nordeste"],r:1,e:"Norte → 90° à direita = leste → 180° = oeste → 90° à esquerda de oeste = sul."},
+{c:"*",a:"rl",t:"Sequências de números, figuras e letras; sequências lógicas",s:"Considerando o alfabeto de 26 letras, qual letra continua a sequência A, C, F, J, O, ...?",o:["S","T","U","V","X"],r:2,e:"As posições são 1, 3, 6, 10, 15: os saltos aumentam de 1 em 1 (+2, +3, +4, +5). O próximo salto é +6: 15 + 6 = 21, que corresponde à letra U."},
+{c:"*",a:"rl",t:"Sequências de números, figuras e letras; sequências lógicas",s:"Na sequência 3, 6, 12, 24, 48, ..., o sétimo termo é:",o:["96","144","168","192","384"],r:3,e:"Cada termo é o dobro do anterior: 3, 6, 12, 24, 48, 96 (6º), 192 (7º)."},
+{c:"*",a:"rl",t:"Dados, tabelas e gráficos",s:"Uma tabela mostra os atendimentos de um setor: janeiro 120, fevereiro 150, março 90, abril 140. O aumento percentual de janeiro para fevereiro foi de:",o:["20%","25%","30%","15%","150%"],r:1,e:"Aumento = 150 − 120 = 30. Em relação ao valor inicial: 30 ÷ 120 = 0,25 = 25%. Cuidado: 30 ÷ 150 = 20% usa a base errada."},
+{c:"*",a:"rl",t:"Comparações, arredondamentos, aproximações e estimativas",s:"Arredondando 3,456 para a casa dos décimos, obtém-se:",o:["3,4","3,45","3,5","3,46","4"],r:2,e:"Na casa dos décimos fica o 4; o algarismo seguinte é 5, então arredonda-se para cima: 3,5. (3,46 seria o arredondamento para centésimos.)"},
+{c:"*",a:"rl",t:"Regra de três simples e composta",s:"Cinco pedreiros, trabalhando 8 horas por dia, constroem um muro em 6 dias. Quatro pedreiros, trabalhando 10 horas por dia, construiriam o mesmo muro em:",o:["5 dias","6 dias","7 dias","7,5 dias","8 dias"],r:1,e:"Total de trabalho: 5 × 8 × 6 = 240 horas-homem. Com 4 pedreiros a 10 h/dia: 40 horas-homem por dia. 240 ÷ 40 = 6 dias."},
+{c:"*",a:"rl",t:"Resolução de problemas",s:"Ana tem o dobro da idade de Bia, e a soma das duas idades é 36 anos. A idade de Ana é:",o:["12 anos","18 anos","20 anos","24 anos","27 anos"],r:3,e:"Bia = x, Ana = 2x. x + 2x = 36 → 3x = 36 → x = 12. Ana tem 2 × 12 = 24 anos."},
+{c:"*",a:"rl",t:"Quatro operações fundamentais",s:"Um setor recebeu 7 caixas com 48 processos cada. Os processos serão divididos igualmente entre 12 servidores. Cada servidor ficará com:",o:["24 processos","26 processos","28 processos","32 processos","36 processos"],r:2,e:"Total: 7 × 48 = 336 processos. 336 ÷ 12 = 28 processos por servidor."},
+{c:"*",a:"rl",t:"Estatística: média, moda e mediana",s:"As idades de seis servidores são: 25, 30, 30, 34, 40 e 45. A mediana dessas idades é:",o:["30","32","34","34,5","37"],r:1,e:"Com quantidade par de dados, a mediana é a média dos dois termos centrais (já em ordem): (30 + 34) ÷ 2 = 32. A moda seria 30 e a média, 204 ÷ 6 = 34."},
+{c:"*",a:"inf",t:"Atalhos de teclado",s:"No Windows 10 e 11, o atalho Ctrl+Z serve para:",o:["refazer a última ação","colar o conteúdo copiado","recortar o item selecionado","desfazer a última ação","selecionar tudo"],r:3,e:"Ctrl+Z desfaz; Ctrl+Y refaz; Ctrl+V cola; Ctrl+X recorta; Ctrl+A seleciona tudo (no Windows e na maioria dos programas; no Word em português, selecionar tudo é Ctrl+T)."},
+{c:"*",a:"inf",t:"Atalhos de teclado",s:"No Windows 10 e 11, o atalho Ctrl+Shift+Esc abre diretamente o:",o:["Explorador de Arquivos","Painel de Controle","Gerenciador de Tarefas","menu Iniciar","Prompt de Comando"],r:2,e:"Ctrl+Shift+Esc abre o Gerenciador de Tarefas. Windows+E abre o Explorador de Arquivos; a tecla Windows abre o menu Iniciar; Windows+I abre as Configurações."},
+{c:"*",a:"inf",t:"Excel 2016",s:"No Excel 2016, as células A1 a A4 contêm 2, 4, 6 e 8. O resultado da fórmula =MÉDIA(A1:A4) é:",o:["4","5","6","20","8"],r:1,e:"MÉDIA soma os valores e divide pela quantidade: (2 + 4 + 6 + 8) ÷ 4 = 20 ÷ 4 = 5. =SOMA(A1:A4) daria 20 e =MÁXIMO(A1:A4), 8."},
+{c:"*",a:"inf",t:"Excel 2016",s:"No Excel 2016, a célula B2 contém 60. A fórmula =SE(B2>=60;\"Aprovado\";\"Reprovado\") retorna:",o:["Aprovado","Reprovado","VERDADEIRO","#VALOR!","60"],r:0,e:"A função SE testa a condição; como 60 >= 60 é verdadeiro, retorna o segundo argumento, “Aprovado”. Se o teste fosse falso, retornaria “Reprovado”."},
+{c:"*",a:"inf",t:"Excel 2016",s:"No Excel 2016, a função usada para procurar um valor na primeira coluna de uma tabela e retornar um valor da mesma linha em outra coluna é:",o:["SOMASE","PROCV","CONT.VALORES","MÁXIMO","CONCATENAR"],r:1,e:"PROCV (procura vertical) busca o valor na primeira coluna do intervalo e devolve o dado da coluna indicada. SOMASE soma com critério; CONT.VALORES conta células não vazias; CONCATENAR junta textos."},
+{c:"*",a:"inf",t:"Word 2016",s:"No Word 2016, versão em português, os atalhos para SALVAR o documento e SELECIONAR TUDO são, respectivamente:",o:["Ctrl+S e Ctrl+A","Ctrl+B e Ctrl+T","Ctrl+G e Ctrl+A","Ctrl+B e Ctrl+A","Ctrl+S e Ctrl+T"],r:1,e:"No Word em português: Ctrl+B salva, Ctrl+T seleciona tudo, Ctrl+A abre, Ctrl+O cria novo documento, Ctrl+N negrito, Ctrl+I itálico, Ctrl+S sublinhado. A banca adora cobrar essa diferença em relação ao Windows (Ctrl+A = selecionar tudo)."},
+{c:"*",a:"inf",t:"Word 2016",s:"No Word 2016 em português, o atalho Ctrl+E aplica ao parágrafo o alinhamento:",o:["à esquerda","à direita","justificado","centralizado","recuo deslocado"],r:3,e:"Atalhos de alinhamento no Word em português: Ctrl+E centraliza, Ctrl+J justifica, Ctrl+G alinha à direita e Ctrl+Q alinha à esquerda."},
+{c:"*",a:"inf",t:"Segurança de dados",s:"O tipo de código malicioso que torna os dados do computador inacessíveis, geralmente por criptografia, e exige pagamento de resgate para liberá-los é o:",o:["spyware","worm","ransomware","adware","keylogger"],r:2,e:"Ransomware “sequestra” os dados e cobra resgate. Spyware espiona; worm se propaga sozinho pela rede; adware exibe propagandas; keylogger captura o que é digitado. A melhor defesa é ter backup atualizado."},
+{c:"*",a:"inf",t:"Segurança de dados",s:"Sobre tipos de backup, o backup INCREMENTAL copia:",o:["todos os arquivos, sempre.","apenas os arquivos criados ou alterados desde o último backup, de qualquer tipo.","apenas os arquivos alterados desde o último backup completo, acumulando as mudanças.","somente os arquivos do sistema operacional.","apenas arquivos que nunca foram alterados."],r:1,e:"Incremental: copia o que mudou desde o último backup (completo ou incremental). Diferencial: copia o que mudou desde o último backup COMPLETO, por isso cresce a cada dia (alternativa C). Completo (full): copia tudo."},
+{c:"*",a:"inf",t:"Conceitos de informática, hardware de entrada e saída, software",s:"São, respectivamente, exemplos de dispositivo de ENTRADA e de SAÍDA:",o:["impressora e mouse","teclado e monitor","caixa de som e scanner","monitor e teclado","projetor e microfone"],r:1,e:"Teclado (entrada) envia dados ao computador; monitor (saída) exibe dados. Mouse, scanner e microfone também são de entrada; impressora, caixa de som e projetor são de saída. Telas sensíveis ao toque e pen drives são de entrada e saída."},
+{c:"*",a:"inf",t:"Windows 10 e 11 e Linux Ubuntu",s:"No terminal do Linux Ubuntu, o comando usado para criar um novo diretório (pasta) é:",o:["cd","rm","mkdir","pwd","cp"],r:2,e:"mkdir (make directory) cria diretórios. cd muda de diretório; rm remove arquivos; pwd mostra o diretório atual; cp copia arquivos; ls lista o conteúdo."},
+{c:"*",a:"inf",t:"Navegadores de internet e busca na Web",s:"No Google, para pesquisar páginas que contenham exatamente a frase concurso prefeitura de curitiba, na mesma ordem, deve-se digitar a frase:",o:["entre aspas","entre parênteses","precedida do sinal de menos (-)","precedida de site:","entre asteriscos"],r:0,e:"Aspas buscam a frase exata. O sinal de menos exclui um termo (ex.: concurso -federal); site: restringe a busca a um site (ex.: site:curitiba.pr.gov.br); o asterisco funciona como coringa."},
+{c:"*",a:"inf",t:"E-mail: Outlook, Gmail e Webmail (Zimbra)",s:"Em um e-mail, o campo “Cc” serve para:",o:["enviar uma cópia visível a outros destinatários.","ocultar o destinatário dos demais.","anexar arquivos.","agendar o envio da mensagem.","marcar a mensagem como confidencial."],r:0,e:"Cc (com cópia) envia cópia e todos os destinatários veem quem recebeu. Cco (com cópia oculta) esconde o destinatário dos demais. Anexos usam o ícone de clipe."},
+{c:"*",a:"inf",t:"Inteligência artificial generativa: ChatGPT, Copilot, Gemini",s:"As ferramentas de inteligência artificial generativa Gemini e Copilot foram desenvolvidas, respectivamente, por:",o:["Microsoft e Google","Google e Microsoft","OpenAI e Meta","Google e OpenAI","Meta e Microsoft"],r:1,e:"Gemini é do Google; Copilot é da Microsoft (integrado ao Windows, ao Edge e ao Microsoft 365); ChatGPT é da OpenAI."},
+{c:"*",a:"inf",t:"Inteligência artificial generativa: ChatGPT, Copilot, Gemini",s:"Ao usar uma IA generativa no trabalho da Prefeitura, a conduta mais adequada é:",o:["inserir dados pessoais de cidadãos para agilizar a resposta.","copiar a resposta sem revisar, pois a IA não erra.","revisar as respostas e não inserir informações sigilosas ou dados pessoais.","usar a IA para assinar documentos oficiais.","desligar o antivírus para a ferramenta funcionar melhor."],r:2,e:"IAs generativas podem “alucinar” (inventar informações) e os dados digitados podem ser armazenados pelo fornecedor. Por isso, revise sempre e não insira dados pessoais ou sigilosos, em linha com a LGPD."},
+{c:"*",a:"inf",t:"Gerenciamento de arquivos",s:"A extensão padrão dos arquivos de pasta de trabalho do Excel 2016 é:",o:[".docx",".xlsx",".pptx",".txt",".exe"],r:1,e:".xlsx é do Excel (pasta de trabalho); .docx do Word; .pptx do PowerPoint; .txt é texto simples; .exe é executável (cuidado com anexos .exe, que podem ser vírus)."},
+{c:"*",a:"inf",t:"Google Drive e armazenamento em nuvem",s:"No Google Drive, ao compartilhar um arquivo, NÃO é um nível de permissão disponível:",o:["Leitor","Comentarista","Editor","Auditor","Proprietário (transferência de propriedade)"],r:3,e:"O Google Drive oferece os papéis Leitor (só visualiza), Comentarista (visualiza e comenta) e Editor (altera e compartilha), além do Proprietário. Não existe o papel “Auditor”."},
+{c:"*",a:"leg",t:"CF/88: princípios fundamentais (arts. 1º a 4º)",s:"Segundo o art. 3º da Constituição Federal, constitui objetivo fundamental da República Federativa do Brasil:",o:["a soberania.","o pluralismo político.","erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais.","a independência nacional.","os valores sociais do trabalho e da livre iniciativa."],r:2,e:"Art. 3º (objetivos — começam com verbos): construir uma sociedade livre, justa e solidária; garantir o desenvolvimento nacional; erradicar a pobreza e a marginalização e reduzir as desigualdades; promover o bem de todos. Soberania, pluralismo político e valores sociais do trabalho são FUNDAMENTOS (art. 1º); independência nacional é princípio das relações internacionais (art. 4º)."},
+{c:"*",a:"leg",t:"CF/88: princípios fundamentais (arts. 1º a 4º)",s:"NÃO é princípio que rege a República Federativa do Brasil nas suas relações internacionais, segundo o art. 4º da Constituição Federal:",o:["prevalência dos direitos humanos","não intervenção","concessão de asilo político","pluralismo político","repúdio ao terrorismo e ao racismo"],r:3,e:"O pluralismo político é fundamento da República (art. 1º, V). O art. 4º lista: independência nacional, prevalência dos direitos humanos, autodeterminação dos povos, não intervenção, igualdade entre os Estados, defesa da paz, solução pacífica dos conflitos, repúdio ao terrorismo e ao racismo, cooperação entre os povos e concessão de asilo político."},
+{c:"*",a:"leg",t:"CF/88: princípios fundamentais (arts. 1º a 4º)",s:"De acordo com o art. 2º da Constituição Federal, são Poderes da União, independentes e harmônicos entre si:",o:["o Executivo, o Legislativo e o Ministério Público.","o Legislativo, o Executivo e o Judiciário.","o Judiciário, o Executivo e o Tribunal de Contas.","o Legislativo, o Judiciário e a Defensoria Pública.","o Executivo, o Moderador e o Judiciário."],r:1,e:"Art. 2º: “São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.” Ministério Público, Tribunal de Contas e Defensoria não são Poderes; o Poder Moderador existiu apenas na Constituição do Império (1824)."},
+{c:"*",a:"leg",t:"CF/88: direitos e garantias fundamentais (arts. 5º a 17)",s:"O remédio constitucional cabível sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais é o:",o:["habeas corpus","habeas data","mandado de segurança","mandado de injunção","ação popular"],r:3,e:"Art. 5º, LXXI: mandado de injunção. Habeas corpus protege a liberdade de locomoção; habeas data garante acesso ou retificação de informações pessoais; mandado de segurança protege direito líquido e certo não amparado por HC ou HD; ação popular anula ato lesivo ao patrimônio público, à moralidade, ao meio ambiente e ao patrimônio histórico."},
+{c:"*",a:"leg",t:"CF/88: direitos e garantias fundamentais (arts. 5º a 17)",s:"Para assegurar o conhecimento de informações relativas à sua pessoa, constantes de registros ou bancos de dados de entidades governamentais, o cidadão deve utilizar:",o:["habeas data","habeas corpus","mandado de injunção","ação civil pública","mandado de segurança coletivo"],r:0,e:"Art. 5º, LXXII: concede-se habeas data para assegurar o conhecimento de informações relativas à pessoa do impetrante, constantes de registros ou bancos de dados de entidades governamentais ou de caráter público, e para a retificação de dados."},
+{c:"*",a:"leg",t:"CF/88: direitos e garantias fundamentais (arts. 5º a 17)",s:"Segundo o art. 12, § 3º, da Constituição Federal, NÃO é cargo privativo de brasileiro nato:",o:["Presidente da República","Ministro do Supremo Tribunal Federal","Presidente da Câmara dos Deputados","Senador da República","oficial das Forças Armadas"],r:3,e:"São privativos de brasileiro nato: Presidente e Vice-Presidente da República, Presidente da Câmara, Presidente do Senado, Ministro do STF, carreira diplomática, oficial das Forças Armadas e Ministro de Estado da Defesa. Um naturalizado pode ser Senador, mas não Presidente do Senado."},
+{c:"*",a:"leg",t:"CF/88: direitos e garantias fundamentais (arts. 5º a 17)",s:"Conforme o art. 14 da Constituição Federal, o alistamento eleitoral e o voto são FACULTATIVOS para:",o:["os maiores de 18 anos e menores de 60 anos.","os analfabetos, os maiores de 70 anos e os maiores de 16 e menores de 18 anos.","apenas os maiores de 65 anos.","os servidores públicos em geral.","os estrangeiros residentes há mais de 15 anos."],r:1,e:"Art. 14, § 1º: voto obrigatório para maiores de 18 anos; facultativo para analfabetos, maiores de 70 anos e maiores de 16 e menores de 18 anos. Estrangeiros não podem se alistar como eleitores (§ 2º)."},
+{c:"*",a:"leg",t:"CF/88: direitos e garantias fundamentais (arts. 5º a 17)",s:"Segundo o art. 14, § 3º, da Constituição Federal, a idade mínima para concorrer ao cargo de Prefeito é de:",o:["18 anos","21 anos","25 anos","30 anos","35 anos"],r:1,e:"Idades mínimas: 35 anos (Presidente, Vice e Senador); 30 (Governador e Vice); 21 (Deputado, Prefeito, Vice-Prefeito e juiz de paz); 18 (Vereador). Macete: 35-30-21-18."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Segundo o art. 18 da Constituição Federal, a organização político-administrativa da República Federativa do Brasil compreende:",o:["a União, os Estados e os Municípios, sendo apenas a União autônoma.","a União, os Estados, o Distrito Federal e os Municípios, todos autônomos.","a União e os Estados, sendo os Municípios órgãos estaduais.","a União, os Estados, os Territórios e os Municípios, todos soberanos.","apenas a União e o Distrito Federal."],r:1,e:"Art. 18: União, Estados, Distrito Federal e Municípios, todos autônomos. Soberania é da República Federativa do Brasil, não dos entes. Territórios Federais integram a União e não são entes federativos."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Compete aos Municípios, segundo o art. 30 da Constituição Federal:",o:["legislar sobre direito penal.","emitir moeda.","organizar e prestar os serviços públicos de interesse local, incluído o de transporte coletivo, que tem caráter essencial.","manter relações com Estados estrangeiros.","legislar sobre trânsito e transporte em âmbito nacional."],r:2,e:"Art. 30: compete aos Municípios legislar sobre assuntos de interesse local, instituir seus tributos e organizar e prestar os serviços públicos de interesse local, incluído o transporte coletivo (inciso V). Direito penal, moeda, relações exteriores e trânsito são competências da União."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Pelo art. 37, XVI, da Constituição Federal, havendo compatibilidade de horários, NÃO é permitida a acumulação remunerada de:",o:["dois cargos de professor.","um cargo de professor com outro técnico ou científico.","dois cargos privativos de profissionais de saúde, com profissões regulamentadas.","dois cargos de Agente Administrativo.","dois cargos de médico."],r:3,e:"A regra é a proibição de acumular. Exceções, com compatibilidade de horários: dois cargos de professor; um de professor com outro técnico ou científico; dois privativos de profissionais de saúde com profissões regulamentadas. Dois cargos administrativos comuns não se enquadram."},
+{c:"*",a:"leg",t:"CF/88: organização do Estado (arts. 18, 19, 29, 30, 37 a 41)",s:"Segundo o art. 37, § 6º, da Constituição Federal, as pessoas jurídicas de direito público responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros:",o:["somente se comprovada a culpa do agente.","de forma objetiva, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.","apenas quando o dano for causado por servidor efetivo.","de forma subjetiva, sem direito de regresso.","somente após condenação criminal do agente."],r:1,e:"É a responsabilidade civil objetiva do Estado (teoria do risco administrativo): basta provar o dano e o nexo causal. Depois, o Estado pode cobrar do agente em ação de regresso, desde que prove dolo ou culpa dele."},
+{c:"*",a:"leg",t:"CF/88: organização dos Poderes (arts. 44 a 75)",s:"Sobre o Poder Legislativo federal, é CORRETO afirmar que:",o:["o Senado é composto por representantes do povo, eleitos pelo sistema proporcional.","cada Estado e o Distrito Federal elegem três Senadores, com mandato de oito anos.","a Câmara dos Deputados representa os Estados.","o mandato dos Deputados Federais é de oito anos.","o Congresso Nacional é composto apenas pelo Senado Federal."],r:1,e:"Art. 46: cada Estado e o DF elegem três Senadores, pelo princípio majoritário, com mandato de 8 anos (renovação alternada de 1/3 e 2/3 a cada 4 anos). A Câmara compõe-se de representantes do povo, pelo sistema proporcional, com mandato de 4 anos. O Congresso = Câmara + Senado (art. 44)."},
+{c:"*",a:"leg",t:"Improbidade administrativa: Lei 8.429/1992 com a Lei 14.230/2021",s:"A Lei nº 8.429/1992 divide os atos de improbidade administrativa em três espécies. São elas:",o:["crimes de responsabilidade, contravenções e infrações disciplinares.","atos que importam enriquecimento ilícito, que causam prejuízo ao erário e que atentam contra os princípios da Administração Pública.","atos culposos, dolosos e preterdolosos.","atos leves, médios e graves.","atos de gestão, de império e de expediente."],r:1,e:"Arts. 9º (enriquecimento ilícito), 10 (prejuízo ao erário) e 11 (atentado aos princípios da Administração). Após a Lei 14.230/2021, todas as espécies exigem conduta dolosa."},
+{c:"*",a:"leg",t:"Improbidade administrativa: Lei 8.429/1992 com a Lei 14.230/2021",s:"Com a redação dada pela Lei nº 14.230/2021, a ação para aplicação das sanções por improbidade administrativa prescreve em:",o:["2 anos","5 anos","8 anos, contados da ocorrência do fato","10 anos","é imprescritível em todos os casos"],r:2,e:"Art. 23: a ação prescreve em 8 anos, contados a partir da ocorrência do fato ou, no caso de infrações permanentes, do dia em que cessou a permanência. Antes da reforma, o prazo era de 5 anos contados do fim do mandato ou cargo."},
+{c:"*",a:"leg",t:"Lei de Acesso à Informação (Lei 12.527/2011)",s:"De acordo com a Lei de Acesso à Informação, ao fazer um pedido de informação de interesse público, o cidadão:",o:["deve justificar detalhadamente o motivo do pedido.","não precisa informar os motivos da solicitação.","deve comprovar ser servidor público.","deve pagar taxa pela busca da informação, em qualquer caso.","só pode pedir informações pessoalmente."],r:1,e:"Art. 10, § 3º: são vedadas quaisquer exigências relativas aos motivos determinantes da solicitação. O serviço de busca e fornecimento é gratuito, cobrando-se apenas o custo de reprodução, quando houver (art. 12)."},
+{c:"*",a:"leg",t:"Lei de Acesso à Informação (Lei 12.527/2011)",s:"Constitui diretriz da Lei de Acesso à Informação (art. 3º):",o:["o sigilo como preceito geral e a publicidade como exceção.","a observância da publicidade como preceito geral e do sigilo como exceção.","a divulgação de informações apenas mediante solicitação.","a restrição do controle social da Administração.","o acesso somente a informações produzidas após 2011."],r:1,e:"Art. 3º: publicidade como preceito geral e sigilo como exceção; divulgação de informações de interesse público independentemente de solicitações (transparência ativa); uso de tecnologia; cultura de transparência; desenvolvimento do controle social."},
+{c:"*",a:"leg",t:"ECA (Lei 8.069/1990): disposições preliminares e direitos fundamentais",s:"Segundo o art. 4º do ECA, é dever de quem assegurar, com absoluta prioridade, a efetivação dos direitos da criança e do adolescente?",o:["somente da família.","somente do poder público.","da família, da comunidade, da sociedade em geral e do poder público.","apenas do Conselho Tutelar.","apenas da escola e dos pais."],r:2,e:"Art. 4º: é dever da família, da comunidade, da sociedade em geral e do poder público assegurar, com absoluta prioridade, os direitos à vida, saúde, alimentação, educação, esporte, lazer, profissionalização, cultura, dignidade, respeito, liberdade e convivência familiar e comunitária."},
+{c:"*",a:"leg",t:"ECA (Lei 8.069/1990): disposições preliminares e direitos fundamentais",s:"De acordo com o art. 2º do ECA, nos casos expressos em lei, o Estatuto aplica-se excepcionalmente às pessoas com idade entre:",o:["16 e 18 anos","18 e 21 anos","18 e 24 anos","21 e 25 anos","12 e 14 anos"],r:1,e:"Criança: até 12 anos incompletos; adolescente: entre 12 e 18 anos. O parágrafo único do art. 2º permite aplicar o ECA, excepcionalmente, às pessoas entre 18 e 21 anos, nos casos expressos em lei."},
+{c:"*",a:"leg",t:"LINDB (Decreto-Lei 4.657/1942), arts. 20 a 30",s:"Segundo o art. 28 da LINDB, o agente público responderá pessoalmente por suas decisões ou opiniões técnicas em caso de:",o:["qualquer erro, ainda que leve.","dolo ou erro grosseiro.","culpa levíssima.","apenas quando houver condenação criminal.","nunca, pois a responsabilidade é sempre do órgão."],r:1,e:"Art. 28: o agente público responderá pessoalmente por suas decisões ou opiniões técnicas em caso de dolo ou erro grosseiro. A ideia é proteger o gestor de boa-fé que decide em cenário de incerteza."},
+{c:"*",a:"leg",t:"LINDB (Decreto-Lei 4.657/1942), arts. 20 a 30",s:"Conforme o art. 22 da LINDB, na interpretação de normas sobre gestão pública, serão considerados:",o:["apenas o texto literal da norma.","os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas a seu cargo.","exclusivamente os precedentes do Supremo Tribunal Federal.","os interesses particulares do administrador.","somente a opinião do órgão de controle."],r:1,e:"Art. 22: na interpretação de normas sobre gestão pública, serão considerados os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas a seu cargo, sem prejuízo dos direitos dos administrados (o chamado “primado da realidade”)."},
+{c:"*",a:"leg",t:"LGPD (Lei 13.709/2018), Capítulo IV: tratamento de dados pelo poder público",s:"Segundo a LGPD, é considerado dado pessoal SENSÍVEL:",o:["o nome completo.","o endereço residencial.","o dado referente à saúde ou à convicção religiosa.","o número de telefone.","o e-mail profissional."],r:2,e:"Art. 5º, II: dado sensível é o dado pessoal sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou organização religiosa, filosófica ou política, dado referente à saúde ou à vida sexual, dado genético ou biométrico. Nome, endereço, telefone e e-mail são dados pessoais comuns."},
+{c:"*",a:"leg",t:"LGPD (Lei 13.709/2018), Capítulo IV: tratamento de dados pelo poder público",s:"De acordo com a LGPD, a pessoa indicada pelo controlador para atuar como canal de comunicação entre o controlador, os titulares dos dados e a Autoridade Nacional de Proteção de Dados (ANPD) é o:",o:["operador","encarregado","titular","ouvidor-geral","auditor fiscal"],r:1,e:"Art. 5º, VIII: encarregado (conhecido como DPO). O controlador decide sobre o tratamento; o operador realiza o tratamento em nome do controlador; o titular é a pessoa a quem os dados se referem. O poder público deve indicar encarregado (art. 23, III)."},
+{c:"AA",a:"esp",t:"Fundamentos da Administração Pública: conceitos, princípios e organização",s:"Quando o Município cria, por lei específica, uma entidade com personalidade jurídica própria de direito público para executar atividade típica da Administração, essa entidade é uma:",o:["empresa pública","sociedade de economia mista","autarquia","secretaria municipal","organização social"],r:2,e:"Autarquia: criada por lei específica (art. 37, XIX, da CF), com personalidade jurídica de direito público, para atividades típicas de Estado. Empresas públicas e sociedades de economia mista têm personalidade de direito privado e sua criação é apenas autorizada por lei. Secretaria é órgão, sem personalidade jurídica."},
+{c:"AA",a:"esp",t:"Fundamentos da Administração Pública: conceitos, princípios e organização",s:"A distribuição interna de competências dentro de uma mesma pessoa jurídica, com a criação de órgãos ligados por hierarquia, denomina-se:",o:["descentralização por outorga","desconcentração","descentralização por delegação","privatização","terceirização"],r:1,e:"Desconcentração ocorre dentro da mesma pessoa jurídica (ex.: a Prefeitura cria secretarias e departamentos), com hierarquia. Descentralização transfere a atividade para OUTRA pessoa (por outorga, a entidades da Administração Indireta criadas por lei; por delegação, a particulares, via contrato ou ato)."},
+{c:"AA",a:"esp",t:"Fundamentos da Administração Pública: conceitos, princípios e organização",s:"O poder administrativo que permite à Administração restringir e condicionar o uso de bens, o exercício de atividades e direitos individuais em benefício do interesse coletivo, como na interdição de um estabelecimento irregular, é o poder:",o:["hierárquico","disciplinar","regulamentar","de polícia","vinculado"],r:3,e:"Poder de polícia (art. 78 do CTN). Hierárquico organiza e escalona as funções internas; disciplinar apura infrações e pune servidores e quem tem vínculo especial com a Administração; regulamentar edita decretos para a fiel execução das leis."},
+{c:"AA",a:"esp",t:"Fundamentos da Administração Pública: conceitos, princípios e organização",s:"O poder conferido ao Chefe do Executivo para expedir decretos e regulamentos para a fiel execução das leis é o poder:",o:["regulamentar","de polícia","disciplinar","hierárquico","discricionário"],r:0,e:"Poder regulamentar (art. 84, IV, da CF, aplicado por simetria ao Prefeito). O decreto regulamentar não pode inovar no ordenamento nem contrariar a lei; serve para detalhar como ela será cumprida."},
+{c:"AA",a:"esp",t:"Atos administrativos",s:"O mérito administrativo, ou seja, a margem de liberdade de conveniência e oportunidade do administrador, recai sobre quais elementos do ato discricionário?",o:["competência e forma","finalidade e competência","motivo e objeto","forma e finalidade","apenas a competência"],r:2,e:"Nos atos discricionários, motivo e objeto podem ser valorados pelo administrador (mérito). Competência, finalidade e forma são sempre vinculados. O Judiciário controla a legalidade, mas não pode substituir o mérito do administrador."},
+{c:"AA",a:"esp",t:"Licitações e contratos: Lei 14.133/2021",s:"Segundo a Lei nº 14.133/2021, a contratação de profissional do setor artístico consagrado pela crítica especializada ou pela opinião pública, diretamente ou por empresário exclusivo, é hipótese de:",o:["dispensa de licitação","inexigibilidade de licitação","licitação na modalidade concurso","licitação na modalidade leilão","pregão eletrônico"],r:1,e:"Art. 74, II: é inexigível a licitação quando inviável a competição, como no caso do artista consagrado. Dispensa (art. 75) ocorre quando a competição é possível, mas a lei permite não licitar (ex.: baixo valor, emergência)."},
+{c:"AA",a:"esp",t:"Licitações e contratos: Lei 14.133/2021",s:"Na Lei nº 14.133/2021, a modalidade de licitação obrigatória para aquisição de bens e serviços comuns, cujo critério de julgamento pode ser o de menor preço ou o de maior desconto, é o(a):",o:["concorrência","concurso","leilão","pregão","diálogo competitivo"],r:3,e:"Pregão (art. 6º, XLI). Concorrência serve a bens e serviços especiais e obras; concurso escolhe trabalho técnico, científico ou artístico com prêmio; leilão aliena bens a quem der o maior lance; diálogo competitivo serve a contratações inovadoras e complexas."},
+{c:"AA",a:"esp",t:"Licitações e contratos: Lei 14.133/2021",s:"Na Lei nº 14.133/2021, a modalidade utilizada para alienação de bens imóveis ou de bens móveis inservíveis ou legalmente apreendidos, a quem oferecer o maior lance, é o(a):",o:["leilão","pregão","concurso","tomada de preços","convite"],r:0,e:"Leilão (art. 6º, XL). Tomada de preços e convite eram modalidades da antiga Lei 8.666/1993 e não existem na Lei 14.133/2021."},
+{c:"AA",a:"esp",t:"Orçamento público",s:"Segundo o art. 165 da Constituição Federal, a lei que compreende as metas e prioridades da Administração e orienta a elaboração da lei orçamentária anual é a:",o:["Lei do Plano Plurianual (PPA)","Lei de Diretrizes Orçamentárias (LDO)","Lei Orçamentária Anual (LOA)","Lei de Responsabilidade Fiscal","Lei Orgânica do Município"],r:1,e:"PPA: diretrizes, objetivos e metas para 4 anos. LDO: metas e prioridades, orienta a elaboração da LOA. LOA: estima as receitas e fixa as despesas do exercício (1 ano). Ordem: PPA → LDO → LOA."},
+{c:"AA",a:"esp",t:"Orçamento público",s:"Segundo a Lei nº 4.320/1964, os estágios da despesa pública ocorrem na seguinte ordem:",o:["pagamento, liquidação e empenho","liquidação, empenho e pagamento","empenho, liquidação e pagamento","empenho, pagamento e liquidação","licitação, pagamento e empenho"],r:2,e:"Empenho (reserva o recurso e cria a obrigação de pagamento), liquidação (verifica se o fornecedor entregou o bem ou serviço) e pagamento. É vedada a realização de despesa sem prévio empenho (art. 60)."},
+{c:"AA",a:"esp",t:"Orçamento público",s:"O princípio orçamentário segundo o qual a lei orçamentária anual não conterá dispositivo estranho à previsão da receita e à fixação da despesa é o princípio da:",o:["anualidade","universalidade","exclusividade","unidade","publicidade"],r:2,e:"Exclusividade (art. 165, § 8º, da CF), ressalvadas a autorização para créditos suplementares e para operações de crédito. Anualidade: vigência de um ano; universalidade: todas as receitas e despesas; unidade: um só orçamento por ente."},
+{c:"AA",a:"esp",t:"Bens públicos",s:"As ruas, praças, rios e estradas são classificados, quanto à destinação, como bens públicos:",o:["dominicais","de uso especial","de uso comum do povo","privados de uso público","desafetados"],r:2,e:"Código Civil, art. 99: uso comum do povo (rios, mares, estradas, ruas e praças); uso especial (edifícios destinados a serviço público, como a sede da Prefeitura ou uma escola); dominicais (patrimônio disponível, sem destinação pública específica)."},
+{c:"AA",a:"esp",t:"Serviços públicos",s:"De acordo com a Lei nº 8.987/1995, a delegação de serviço público, a título precário, mediante licitação, feita pelo poder concedente à pessoa física ou jurídica, denomina-se:",o:["concessão","permissão","autorização","outorga","privatização"],r:1,e:"Permissão (art. 2º, IV) pode ser feita a pessoa física ou jurídica, a título precário. Concessão (art. 2º, II) é feita apenas a pessoa jurídica ou consórcio de empresas, por prazo determinado."},
+{c:"AA",a:"esp",t:"Serviços públicos",s:"Segundo a Lei nº 8.987/1995, NÃO é condição de serviço público adequado:",o:["regularidade","continuidade","modicidade das tarifas","cortesia na prestação","gratuidade obrigatória para todos os usuários"],r:4,e:"Art. 6º, § 1º: serviço adequado é o que satisfaz regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia na prestação e modicidade das tarifas. Tarifa módica (razoável) não significa gratuidade."},
+{c:"AA",a:"esp",t:"Planejamento, organização, direção e controle",s:"A função administrativa que consiste em definir objetivos e estabelecer os meios e as ações para alcançá-los é o(a):",o:["controle","direção","planejamento","organização","execução"],r:2,e:"Processo administrativo (PODC): planejamento (define objetivos e caminhos), organização (divide tarefas e recursos), direção (lidera, motiva, comunica) e controle (mede resultados e corrige desvios)."},
+{c:"AA",a:"esp",t:"Gestão de pessoas",s:"Na teoria dos dois fatores de Herzberg, o salário e as condições físicas de trabalho são classificados como fatores:",o:["motivacionais","higiênicos","de autorrealização","intrínsecos","de estima"],r:1,e:"Fatores higiênicos (extrínsecos: salário, condições de trabalho, chefia, políticas da empresa) evitam a insatisfação, mas não motivam por si só. Fatores motivacionais (intrínsecos: reconhecimento, responsabilidade, crescimento, o próprio trabalho) geram satisfação."},
+{c:"AA",a:"esp",t:"Organização do ambiente de trabalho",s:"No programa 5S, o senso que consiste em separar o que é necessário do que é desnecessário, descartando o que não tem utilidade, é o:",o:["Seiton (ordenação)","Seiso (limpeza)","Seiri (utilização)","Seiketsu (padronização/saúde)","Shitsuke (autodisciplina)"],r:2,e:"Ordem do 5S: Seiri (utilização/descarte), Seiton (ordenação: um lugar para cada coisa), Seiso (limpeza), Seiketsu (padronização e saúde) e Shitsuke (autodisciplina)."},
+{c:"AA",a:"esp",t:"Relações interpessoais e comunicação",s:"A comunicação que circula fora dos canais oficiais da organização, como conversas de corredor e boatos, conhecida popularmente como “rádio peão”, é a comunicação:",o:["formal descendente","formal ascendente","informal","horizontal formal","institucional"],r:2,e:"Comunicação informal surge espontaneamente nas relações pessoais e é rápida, mas pode distorcer informações. A formal segue os canais oficiais: descendente (chefia → equipe), ascendente (equipe → chefia) e horizontal/lateral (entre setores do mesmo nível)."},
+{c:"AA",a:"esp",t:"Poder constituinte; normas constitucionais e hierarquia das normas; interpretação",s:"São características do poder constituinte ORIGINÁRIO:",o:["derivado, limitado e condicionado.","inicial, ilimitado (autônomo) e incondicionado.","secundário, subordinado e condicionado.","limitado pelas cláusulas pétreas.","exercido apenas por emenda constitucional."],r:1,e:"O poder originário cria uma nova Constituição: é inicial, ilimitado juridicamente e incondicionado. O poder derivado reformador (emendas) é secundário, limitado (ex.: cláusulas pétreas do art. 60, § 4º) e condicionado (segue procedimento)."},
+{c:"AA",a:"esp",t:"Poder constituinte; normas constitucionais e hierarquia das normas; interpretação",s:"Na classificação de José Afonso da Silva, as normas constitucionais que dependem de lei posterior para produzir seus efeitos essenciais são as de eficácia:",o:["plena","contida","limitada","absoluta","exaurida"],r:2,e:"Eficácia limitada: precisa de regulamentação para produzir efeitos plenos (ex.: direito de greve do servidor). Eficácia plena: aplicabilidade imediata e integral. Eficácia contida: aplicabilidade imediata, mas a lei pode restringi-la (ex.: liberdade profissional, art. 5º, XIII)."},
+{c:"AA",a:"esp",t:"Administração Pública na Constituição Federal",s:"Segundo o art. 31 da Constituição Federal, a fiscalização do Município será exercida, mediante controle externo, pelo(a):",o:["Poder Judiciário estadual","Ministério Público","Poder Legislativo Municipal (Câmara), com auxílio do Tribunal de Contas","Governador do Estado","próprio Prefeito, por meio de decreto"],r:2,e:"Art. 31: a fiscalização do Município é exercida pelo Poder Legislativo Municipal, mediante controle externo, e pelos sistemas de controle interno do Executivo. O controle externo da Câmara conta com o auxílio do Tribunal de Contas (no Paraná, o TCE-PR)."},
+{c:"AA",a:"esp",t:"Correspondência comercial e redação oficial",s:"Segundo o Manual de Redação da Presidência da República, o fecho adequado para comunicações dirigidas a autoridades de hierarquia SUPERIOR à do remetente é:",o:["Atenciosamente","Respeitosamente","Cordialmente","Abraços","Sem mais para o momento"],r:1,e:"O Manual prevê dois fechos: “Respeitosamente”, para autoridades de hierarquia superior, e “Atenciosamente”, para autoridades de mesma hierarquia ou de hierarquia inferior."},
+{c:"AA",a:"esp",t:"Ética, integridade, transparência e conflito de interesses",s:"Um servidor responsável por analisar licitações descobre que a empresa de seu irmão participa de um certame sob sua responsabilidade. A conduta ética adequada é:",o:["analisar normalmente, pois não recebe nada da empresa.","comunicar a situação à chefia e declarar-se impedido de atuar no processo.","favorecer a empresa, desde que o preço seja o menor.","pedir ao irmão que retire a proposta sem comunicar ninguém.","repassar informações sigilosas para garantir igualdade."],r:1,e:"Há conflito de interesses: o interesse privado (parentesco) pode comprometer a imparcialidade. O servidor deve comunicar e se afastar do caso, em respeito aos princípios da impessoalidade e da moralidade."},
+{c:"AA",a:"esp",t:"Sistemas de informação organizacional",s:"O sistema de informação que integra, em uma única base de dados, os processos de diversos setores de uma organização, como finanças, compras, estoque e recursos humanos, é o:",o:["ERP (sistema integrado de gestão)","navegador de internet","antivírus","sistema operacional","editor de texto"],r:0,e:"ERP (Enterprise Resource Planning) integra os processos da organização em um sistema único, evitando retrabalho e dados duplicados. Sistema operacional (Windows, Linux) gerencia o computador; navegador acessa a web."},
+{c:"AA",a:"esp",t:"Arquivologia e gestão documental; Lei 8.159/1991",s:"Segundo a Lei nº 8.159/1991, os conjuntos de documentos de valor histórico, probatório e informativo que devem ser definitivamente preservados são os documentos:",o:["correntes","intermediários","permanentes","eliminados","temporários"],r:2,e:"Art. 8º, § 3º: permanentes. Correntes estão em uso ou são frequentemente consultados; intermediários aguardam eliminação ou recolhimento ao permanente, por razões administrativas. Documentos permanentes são inalienáveis e imprescritíveis (art. 10)."},
+{c:"FI",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente",s:"Segundo o art. 4º da Lei nº 12.651/2012, para cursos d’água naturais que tenham de 10 a 50 metros de largura, a faixa marginal de APP terá largura mínima de:",o:["30 metros","50 metros","100 metros","200 metros","500 metros"],r:1,e:"Faixas marginais (art. 4º, I): menos de 10 m de largura → 30 m; de 10 a 50 m → 50 m; de 50 a 200 m → 100 m; de 200 a 600 m → 200 m; mais de 600 m → 500 m."},
+{c:"FI",a:"esp",t:"Código Florestal (Lei 12.651/2012), art. 4º: Áreas de Preservação Permanente",s:"De acordo com o art. 4º da Lei nº 12.651/2012, são Áreas de Preservação Permanente as encostas ou partes destas com declividade superior a:",o:["15°","25°","30°","45°","60°"],r:3,e:"Art. 4º, V: encostas com declividade superior a 45°, equivalente a 100% na linha de maior declive."},
+{c:"FI",a:"esp",t:"Decreto Municipal 1.753/2021: gerenciamento de resíduos sólidos",s:"Na gestão de resíduos sólidos (Política Nacional, Lei nº 12.305/2010, base das normas municipais), a ordem de prioridade a ser observada é:",o:["reciclagem, redução, não geração, disposição final","disposição final, tratamento, reciclagem, reutilização","não geração, redução, reutilização, reciclagem, tratamento e disposição final ambientalmente adequada dos rejeitos","tratamento, reciclagem, redução, não geração","reutilização, disposição final, não geração, reciclagem"],r:2,e:"Art. 9º da Lei 12.305/2010: não geração, redução, reutilização, reciclagem, tratamento dos resíduos e disposição final ambientalmente adequada dos rejeitos. O aterro é a última opção."},
+{c:"FI",a:"esp",t:"Lei Municipal 11.095/2004: licenciamento de obras, fiscalização e penalidades",s:"São atributos do poder de polícia exercido pela fiscalização municipal:",o:["discricionariedade, autoexecutoriedade e coercibilidade","gratuidade, facultatividade e informalidade","pessoalidade, sigilo e perpetuidade","onerosidade, contratualidade e consensualidade","vinculação ao Judiciário em todos os casos"],r:0,e:"Discricionariedade (margem de escolha nos limites da lei), autoexecutoriedade (executa sem ordem judicial, como apreender mercadoria ou interditar obra) e coercibilidade (imposição, inclusive com uso moderado da força)."},
+{c:"FI",a:"esp",t:"Lei Municipal 15.852/2021: Política Municipal de Meio Ambiente",s:"O princípio ambiental segundo o qual quem causa degradação ambiental deve arcar com os custos de sua prevenção e reparação é o princípio do:",o:["protetor-recebedor","poluidor-pagador","usuário-anônimo","desenvolvimento ilimitado","in dubio pro reo"],r:1,e:"Poluidor-pagador: quem polui responde pelos custos de prevenção e reparação do dano. O protetor-recebedor, ao contrário, recompensa quem protege o meio ambiente. Ambos estão na Política Nacional de Resíduos Sólidos (art. 6º, II)."},
+{c:"FO",a:"esp",t:"ABNT NBR 9050: acessibilidade a edificações e espaços urbanos",s:"Na sinalização tátil de piso, o piso tátil de ALERTA tem a função de:",o:["indicar o caminho a ser seguido em áreas amplas.","sinalizar situações de risco, como desníveis, obstáculos e mudanças de direção.","decorar a calçada.","indicar vagas de estacionamento.","substituir o corrimão em escadas."],r:1,e:"O piso tátil de alerta (relevos tronco-cônicos) avisa sobre perigo: desníveis, obstáculos suspensos, início e fim de escadas e rampas, travessias. O piso direcional (relevos lineares) orienta o trajeto em áreas amplas."},
+{c:"FO",a:"esp",t:"Lei Brasileira de Inclusão (Lei 13.146/2015): acessibilidade",s:"Segundo a Lei Brasileira de Inclusão, a concepção de produtos, ambientes, programas e serviços a serem usados por todas as pessoas, sem necessidade de adaptação ou de projeto específico, denomina-se:",o:["tecnologia assistiva","adaptação razoável","desenho universal","barreira atitudinal","acessibilidade parcial"],r:2,e:"Art. 3º, II: desenho universal. Tecnologia assistiva são produtos e recursos que promovem a funcionalidade da pessoa com deficiência; adaptação razoável são ajustes necessários em cada caso concreto."},
+{c:"FO",a:"esp",t:"Código Civil, art. 1.288: águas entre prédios (direito de vizinhança)",s:"Segundo o Código Civil (art. 1.301), é proibido abrir janelas, ou fazer eirado, terraço ou varanda, a menos de qual distância do terreno vizinho, em zona urbana?",o:["50 centímetros","1 metro","metro e meio","2 metros","3 metros"],r:2,e:"Art. 1.301: é defeso abrir janelas, ou fazer eirado, terraço ou varanda, a menos de metro e meio do terreno vizinho. Na zona rural, a distância para edificações é de três metros (art. 1.303)."},
+{c:"FO",a:"esp",t:"Patrimônio cultural: Lei 14.794/2016 e Decreto 668/2018",s:"O instrumento jurídico de proteção do patrimônio cultural que submete um bem de valor histórico, artístico ou arquitetônico a regime especial, restringindo sua demolição ou descaracterização, é o:",o:["tombamento","desapropriação por interesse social","usucapião","alvará de construção","habite-se"],r:0,e:"O tombamento (Decreto-Lei 25/1937, além das normas municipais) preserva o bem sem retirar a propriedade do dono, que deve conservá-lo e não pode alterá-lo sem autorização do órgão de patrimônio."},
+{c:"FO",a:"esp",t:"Lei Municipal 11.596/2005: calçadas, vedação de terrenos e tapumes",s:"Ao fiscalizar uma calçada, o Fiscal de Obras observa um degrau que impede a passagem de cadeira de rodas. Considerando a legislação de acessibilidade, a situação caracteriza uma barreira:",o:["atitudinal","urbanística","tecnológica","nas comunicações","comportamental"],r:1,e:"LBI, art. 3º, IV, a: barreiras urbanísticas são as existentes nas vias e nos espaços públicos e privados abertos ao público. Arquitetônicas são as existentes nos edifícios; atitudinais, comportamentos que impedem a participação social."}
+];
+
+/* ---------- Resumos (revisão rápida) ---------- */
+const RESUMOS=[
+{a:"pt",t:"Os quatro porquês",p:["Por que (separado, sem acento): perguntas diretas e indiretas, equivale a “por qual motivo”. Ex.: Não sei por que ele faltou.","Por quê (separado, com acento): no fim da frase ou antes de pausa forte. Ex.: Faltou por quê?","Porque (junto, sem acento): conjunção explicativa ou causal, equivale a “pois”. Ex.: Faltou porque estava doente.","Porquê (junto, com acento): substantivo, vem com artigo. Ex.: Ninguém sabe o porquê da mudança."]},
+{a:"pt",t:"Concordância: haver, fazer e existir",p:["Haver no sentido de existir ou acontecer é impessoal: fica no singular. Ex.: Houve muitas reclamações.","Fazer indicando tempo decorrido também é impessoal: Faz dois anos que...","O auxiliar acompanha: Deve haver soluções (nunca “devem haver”).","Existir é pessoal e concorda com o sujeito: Existem muitos processos."]},
+{a:"pt",t:"Vírgula: o que não pode",p:["Não separe sujeito e verbo: “Os candidatos, serão convocados” está errado.","Não separe verbo e complemento: “Entregou, o relatório” está errado.","Use vírgula para isolar aposto, vocativo, adjunto adverbial deslocado e expressões explicativas (isto é, ou seja, por exemplo).","Antes de “e” aditivo ligando termos de mesma função, não use vírgula."]},
+{a:"pt",t:"Acentuação depois do Acordo",p:["Perderam o acento: ditongos abertos “ei” e “oi” em paroxítonas (ideia, assembleia, jiboia), “eem” e “oo” (veem, leem, voo, enjoo) e os diferenciais pára, pêra, pêlo.","Continuam: oxítonas com ditongo aberto (herói, chapéu, papéis) e os diferenciais pôr (verbo) e pôde (passado).","Proparoxítonas são todas acentuadas: público, lâmpada, médico.","Paroxítonas terminadas em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns e ditongo: fácil, hífen, caráter, tórax, órfão, júri, vírus, álbum, história."]},
+{a:"pt",t:"Conectivos e o sentido que expressam",p:["Oposição (adversativas): mas, porém, contudo, todavia, entretanto, no entanto.","Concessão: embora, ainda que, mesmo que, apesar de que.","Conclusão: portanto, logo, por isso, assim, por conseguinte.","Causa/explicação: porque, pois, já que, visto que, uma vez que. Condição: se, caso, desde que."]},
+{a:"pt",t:"Figuras de linguagem que mais caem",p:["Metáfora: comparação implícita (Ele é uma rocha). Comparação: com “como” (forte como uma rocha).","Metonímia: troca de um termo por outro relacionado (Li Machado de Assis = a obra).","Hipérbole: exagero (Já falei um milhão de vezes). Eufemismo: suavização (Ele partiu = morreu).","Prosopopeia: ação humana a seres inanimados (O vento sussurrava). Antítese: ideias opostas (amor e ódio). Ironia: dizer o contrário."]},
+{a:"rl",t:"Porcentagem e juros simples",p:["Desconto de x%: multiplique por (1 − x/100). Ex.: 12% de desconto → × 0,88.","Aumento de x%: multiplique por (1 + x/100). Aumentos e descontos seguidos se multiplicam: +20% e −20% → 1,2 × 0,8 = 0,96 (4% a menos).","Juros simples: J = C × i × t, com taxa e tempo na mesma unidade. Montante M = C + J.","Variação percentual = (novo − antigo) ÷ antigo."]},
+{a:"rl",t:"Regra de três sem errar",p:["Direta: as grandezas crescem juntas (mais servidores, mais processos). Multiplique cruzado.","Inversa: uma cresce e a outra diminui (mais máquinas, menos dias). Inverta uma das razões.","Composta: o jeito mais rápido é calcular a “unidade de trabalho”. Ex.: 5 pedreiros × 8 h × 6 dias = 240 horas-homem.","Divisão proporcional: some as partes, divida o total pela soma e multiplique por cada parte."]},
+{a:"rl",t:"Probabilidade",p:["P = casos favoráveis ÷ casos possíveis.","E (eventos independentes): multiplique. Ex.: três caras = 1/2 × 1/2 × 1/2 = 1/8.","OU (eventos que não ocorrem juntos): some. Se puderem ocorrer juntos, subtraia a interseção.","Dois dados: 36 resultados possíveis. Soma 7 tem 6 casos (a mais provável)."]},
+{a:"rl",t:"Geometria e estatística",p:["Circunferência: C = 2πr. Círculo: A = πr². Triângulo: A = base × altura ÷ 2. Retângulo: base × altura.","Teorema de Tales: retas paralelas cortadas por transversais formam segmentos proporcionais.","Média: soma ÷ quantidade. Moda: o valor que mais se repete.","Mediana: o termo central dos dados em ordem; com quantidade par, a média dos dois centrais."]},
+{a:"inf",t:"Atalhos do Word em português",p:["Ctrl+N negrito, Ctrl+I itálico, Ctrl+S sublinhado.","Ctrl+B salvar, Ctrl+A abrir, Ctrl+O novo documento, Ctrl+T selecionar tudo, Ctrl+P imprimir.","Ctrl+E centralizar, Ctrl+J justificar, Ctrl+G alinhar à direita, Ctrl+Q alinhar à esquerda.","Ctrl+L localizar, Ctrl+U substituir, Ctrl+Z desfazer, Ctrl+R ou Ctrl+Y refazer."]},
+{a:"inf",t:"Atalhos do Windows e do navegador",p:["Windows+L bloqueia; Windows+E abre o Explorador; Windows+D mostra a área de trabalho; Windows+I abre as Configurações.","Ctrl+Shift+Esc abre o Gerenciador de Tarefas; Alt+Tab alterna janelas; Alt+F4 fecha a janela.","Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo (no Windows).","Navegador: Ctrl+T nova guia, Ctrl+Shift+N janela anônima (Chrome/Edge), Ctrl+H histórico, Ctrl+J downloads, Ctrl+D favoritar."]},
+{a:"inf",t:"Excel: funções essenciais",p:["Toda fórmula começa com =. Ex.: =SOMA(A1:A4), =MÉDIA(A1:A4), =MÁXIMO(), =MÍNIMO().","=CONT.SE(intervalo;critério) conta com critério; =SOMASE soma com critério; =CONT.VALORES conta células não vazias.","=SE(teste;se_verdadeiro;se_falso) e =PROCV(valor;tabela;coluna;0) para buscar.","$ trava a referência: $A$1 não muda ao copiar; A$1 trava só a linha; $A1 trava só a coluna."]},
+{a:"inf",t:"Segurança e backup",p:["Phishing: mensagem falsa que imita banco ou órgão para roubar dados. Nunca clique em links suspeitos.","Ransomware: sequestra os arquivos e pede resgate. Worm: se espalha sozinho pela rede. Spyware: espiona. Keylogger: captura o que se digita.","Autenticação em dois fatores e senhas fortes são as melhores defesas de conta.","Backup completo copia tudo; incremental copia o que mudou desde o último backup; diferencial, o que mudou desde o último completo."]},
+{a:"leg",t:"CF/88: arts. 1º a 4º",p:["Fundamentos (art. 1º, macete SO-CI-DI-VA-PLU): soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa, pluralismo político.","Poderes (art. 2º): Legislativo, Executivo e Judiciário, independentes e harmônicos.","Objetivos (art. 3º, começam com verbos): construir sociedade livre, justa e solidária; garantir o desenvolvimento nacional; erradicar a pobreza; promover o bem de todos.","Relações internacionais (art. 4º): independência nacional, direitos humanos, autodeterminação, não intervenção, defesa da paz, repúdio ao terrorismo e ao racismo, asilo político."]},
+{a:"leg",t:"Remédios constitucionais",p:["Habeas corpus: liberdade de locomoção.","Habeas data: conhecer ou corrigir dados pessoais em registros públicos.","Mandado de injunção: falta de norma regulamentadora impede um direito.","Mandado de segurança: direito líquido e certo não amparado por HC ou HD. Ação popular: qualquer cidadão, para anular ato lesivo ao patrimônio público e à moralidade."]},
+{a:"leg",t:"Administração Pública na CF (arts. 37 a 41)",p:["Princípios expressos (LIMPE): legalidade, impessoalidade, moralidade, publicidade e eficiência.","Concurso: validade de até 2 anos, prorrogável uma vez por igual período.","Estabilidade: após 3 anos de efetivo exercício, com avaliação especial de desempenho.","Responsabilidade do Estado é objetiva (art. 37, § 6º), com regresso contra o agente em caso de dolo ou culpa."]},
+{a:"leg",t:"Leis que caem: LAI, improbidade, LGPD",p:["LAI: publicidade é regra, sigilo é exceção; não é preciso justificar o pedido; resposta em até 20 dias, prorrogáveis por 10. Sigilo: ultrassecreta 25, secreta 15, reservada 5 anos.","Improbidade (com a Lei 14.230/2021): exige dolo; três espécies (enriquecimento ilícito, prejuízo ao erário, ofensa a princípios); prescrição em 8 anos.","LGPD: dado sensível inclui saúde, religião, opinião política, biometria. O poder público trata dados para cumprir sua finalidade pública e deve indicar encarregado.","LINDB: decisões devem considerar consequências práticas (art. 20); agente responde pessoalmente só por dolo ou erro grosseiro (art. 28)."]},
+{a:"esp",t:"Atos administrativos",p:["Elementos (COM-FI-FOR-M-OB): competência, finalidade, forma, motivo e objeto. Competência, finalidade e forma são sempre vinculados.","Atributos (PATI): presunção de legitimidade, autoexecutoriedade, tipicidade e imperatividade.","Anulação: por ilegalidade, efeito retroativo (ex tunc), pela Administração ou pelo Judiciário.","Revogação: por conveniência e oportunidade, efeitos para o futuro (ex nunc), só pela própria Administração."]},
+{a:"esp",t:"Poderes e organização administrativa",p:["Poder de polícia: limita direitos em favor do interesse coletivo (fiscalizar, interditar, multar).","Hierárquico: organiza e escalona. Disciplinar: pune infrações de servidores. Regulamentar: decretos para fiel execução das leis.","Desconcentração: dentro da mesma pessoa (cria órgãos). Descentralização: para outra pessoa jurídica.","Administração indireta: autarquias e fundações públicas (direito público, criadas por lei), empresas públicas e sociedades de economia mista (direito privado)."]},
+{a:"esp",t:"Licitações (Lei 14.133/2021)",p:["Modalidades: pregão, concorrência, concurso, leilão e diálogo competitivo. Tomada de preços e convite não existem mais.","Pregão: bens e serviços comuns, menor preço ou maior desconto. Leilão: venda de bens, maior lance.","Inexigibilidade: competição inviável (fornecedor exclusivo, artista consagrado, notória especialização).","Dispensa: competição possível, mas a lei permite não licitar (pequeno valor, emergência)."]},
+{a:"esp",t:"Orçamento, bens e serviços públicos",p:["PPA (4 anos) → LDO (metas e prioridades, orienta a LOA) → LOA (receitas e despesas do ano).","Despesa: empenho, liquidação, pagamento.","Bens: uso comum do povo (ruas, praças, rios), uso especial (prédios de repartições) e dominicais. São impenhoráveis e imprescritíveis (sem usucapião).","Serviço adequado: regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia e modicidade das tarifas."]},
+{a:"esp",t:"Gestão, arquivo e redação oficial",p:["PODC: planejamento, organização, direção e controle.","Maslow (da base ao topo): fisiológicas, segurança, sociais, estima, autorrealização. Herzberg: salário é fator higiênico; reconhecimento é motivacional.","Arquivo: corrente (uso frequente), intermediário (aguarda destinação), permanente (valor histórico, guarda definitiva). Princípio da proveniência: não misturar fundos.","Redação oficial: impessoalidade, clareza, concisão, formalidade, padronização. Fecho “Respeitosamente” para superior e “Atenciosamente” para mesma hierarquia ou inferior."]}
 ];
 
 /* ---------- Estado e utilidades ---------- */
@@ -450,6 +701,8 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let cargo=LS.get("cargo","AA");
 let stats=LS.get("stats",{}); // {area:{n,ok}}
 let erros=LS.get("erros",[]);
+let acertadas=new Set(LS.get("acertadas",[]));
+const qkey=q=>String(q.s).slice(0,90);
 
 function dias(){const p=new Date("2026-12-13T08:00:00-03:00"),s0=new Date("2026-10-07T00:00:00-03:00");const d=Math.ceil((p-new Date())/864e5);$("#dias").textContent=d>0?d:"0";$("#daysfill").style.width=Math.min(100,Math.max(0,(new Date()-s0)/(p-s0)*100))+"%"}
 let streak=0,toastT=null;
@@ -461,25 +714,31 @@ function updKpis(){let n=0,ok=0;Object.values(stats).forEach(v=>{n+=v.n||0;ok+=v
 dias();updKpis();
 
 /* ---------- Abas ---------- */
-const VIEWS=["questoes","simulado","podcast","desempenho"];
-function show(v){if(!VIEWS.includes(v))v="questoes";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;$("#t-"+x).setAttribute("aria-selected",x===v)});if(v==="desempenho")renderStats()}
+const VIEWS=["questoes","simulado","podcast","resumos","desempenho"];
+function show(v){if(!VIEWS.includes(v))v="questoes";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;$("#t-"+x).setAttribute("aria-selected",x===v)});if(v==="desempenho")renderStats();if(v==="resumos")renderResumos();try{if(v!=="podcast"&&playing)stopAll()}catch(e){}stopSpeak();scrollTo({top:0})}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
 
 /* ---------- Seletores ---------- */
-function fillArea(sel){sel.innerHTML="";AREAS.forEach(([k,n])=>{const o=el("option",null,n);o.value=k;sel.append(o)})}
+function fillArea(sel){const v=sel.value;sel.innerHTML="";AREAS.forEach(([k,n])=>{const c=SEED.filter(q=>q.a===k&&(q.c==="*"||q.c===cargo)).length;const o=el("option",null,n+" ("+c+" questões)");o.value=k;sel.append(o)});if(v)sel.value=v}
 function fillTopics(areaSel,topSel){const list=topicsOf(areaSel.value,cargo);topSel.innerHTML="";const all=el("option",null,"Todos os tópicos da área (sortear)");all.value="";topSel.append(all);list.forEach(t=>{const o=el("option",null,t);o.value=t;topSel.append(o)})}
 fillArea($("#area"));
 $("#cargo").value=cargo;
 function refreshSelectors(){renderDist()}
-$("#cargo").onchange=()=>{cargo=$("#cargo").value;LS.set("cargo",cargo);refreshSelectors();showBank()};
+$("#cargo").onchange=()=>{cargo=$("#cargo").value;LS.set("cargo",cargo);fillArea($("#area"));refreshSelectors();showBank()};
 function renderDist(){const b=$("#distBox");b.innerHTML="";AREAS.forEach(([k,n,q])=>{const d=el("div");d.append(el("b",null,q+" questões"),el("span",null,n+" · "+(q*2.5).toLocaleString("pt-BR")+" pts"));b.append(d)})}
 refreshSelectors();
 $("#simFull").textContent="Simulado com todo o banco";
 
 /* ---------- Renderização de questão ---------- */
+
+const LOCK=/\b(Em|em|alternativa|letra|Alternativas?) [A-E]\b|\b[A-E] (e|ou) [A-E]\b|\b[A-E],? (está|estão)\b|\(alternativa [A-E]\)/;
+function mixAlts(q){q=Object.assign({},q);if(LOCK.test(q.e||"")||q.o.some(o=>/anteriores|alternativas/i.test(o)))return q;const idx=shuffle([0,1,2,3,4]);const why=q.why||[];q.o=idx.map(i=>q.o[i]);if(why.length)q.why=idx.map(i=>why[i]);q.r=idx.indexOf(q.r);return q}
 const LET="ABCDE";
+var speakRun=0,speakingBtn=null;
+var ICON_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+
 function qCard(q,opts={}){
   const card=el("article","q");
   const meta=el("div","meta");
@@ -487,6 +746,8 @@ function qCard(q,opts={}){
   if(q.t)meta.append(el("span","chip",q.t));
   if(q.src)meta.append(el("span","chip src",q.src));
   if(opts.num)meta.prepend(el("span","chip","Questão "+opts.num));
+  meta.append(el("span","spacer"));
+  const sp=speakBtn(()=>q.s+". "+q.o.map((t,i)=>"Alternativa "+LET[i]+": "+t).join(". "));meta.append(sp);card._speak=sp;
   card.append(meta);
   card.append(el("p","stem",q.s));
   const ul=el("ul","alts");const btns=[];
@@ -501,12 +762,14 @@ function qCard(q,opts={}){
     box.append(el("p","verdict "+(ok?"ok":"bad"),ok?"Correta! Gabarito: "+LET[q.r]:(i==null?"Não respondida. ":"Você marcou "+LET[i]+". ")+"Gabarito: "+LET[q.r]));
     box.append(el("p",null,q.e||""));
     if(q.why&&q.why.length){const u=el("ul");q.why.forEach((w,j)=>{if(w)u.append(el("li",null,LET[j]+") "+w))});box.append(u)}
-fb.append(box);
+
+    const sp2=speakBtn(()=>(ok?"Correta! ":"Gabarito: letra "+LET[q.r]+". ")+(q.e||""),"Ouvir explicação");sp2.style.alignSelf="flex-start";box.append(sp2);
+    fb.append(box);
   };
   card._reveal=reveal;
   btns.forEach((b,i)=>b.onclick=()=>{
     if(opts.exam){card._answer=i;btns.forEach((x,j)=>x.classList.toggle("picked",j===i));buzz(15);simProgress();return}
-    const ok=i===q.r;record(q,ok);reveal(i);card.classList.add(ok?"done-ok":"done-bad");
+    const ok=i===q.r;record(q,ok);reveal(i);card.classList.add(ok?"done-ok":"done-bad");card._done=true;
     if(ok){streak++;toast(OKMSG[Math.floor(Math.random()*OKMSG.length)]+(streak>1?" "+streak+" seguidas":""),true)}else{streak=0;buzz(120);toast("Quase! Veja a explicação abaixo")}
     bump("#kpiResp");bump("#kpiPct");
   });
@@ -518,12 +781,39 @@ fb.append(box);
 /* ---------- Geração ---------- */
 function valid(q){return q&&typeof q.s==="string"&&Array.isArray(q.o)&&q.o.length===5&&Number.isInteger(q.r)&&q.r>=0&&q.r<5}
 function showBank(){
+  stopSpeak();
   const area=$("#area").value;const list=$("#qlist");list.innerHTML="";
-  const qs=SEED.filter(q=>(q.c==="*"||q.c===cargo)&&(q.a===area));
-  const pool=shuffle(qs.length?qs:SEED.filter(q=>q.c==="*"||q.c===cargo));
-  pool.forEach((q,i)=>list.append(qCard(Object.assign({src:"Banco"},q),{num:i+1})));
-  $("#gstatus").textContent=pool.length+" questões do banco ("+(qs.length?areaName(area):"todas as áreas")+").";
+  let qs=SEED.filter(q=>(q.c==="*"||q.c===cargo)&&(q.a===area));
+  const total=qs.length;
+  if($("#optHide").checked)qs=qs.filter(q=>!acertadas.has(qkey(q)));
+  const pool=shuffle(qs.length?qs:(total?[]:SEED.filter(q=>q.c==="*"||q.c===cargo)));
+  const done=total-qs.length;
+  if(!pool.length){$("#focusNav").hidden=true;list.append(el("p","empty","Você já acertou todas as "+total+" questões desta área. Desligue “Esconder as que já acertei” para refazer, ou escolha outra área."));$("#gstatus").textContent="";return}
+  if($("#optFocus").checked){fPool=pool.map(q=>mixAlts(Object.assign({src:"Banco"},q)));fIdx=0;$("#focusNav").hidden=false;renderFocus()}
+  else{$("#focusNav").hidden=true;pool.forEach((q,i)=>list.append(qCard(mixAlts(Object.assign({src:"Banco"},q)),{num:i+1})))}
+  $("#gstatus").textContent=pool.length+" questões do banco ("+(total?areaName(area):"todas as áreas")+")"+(done?" · "+done+" já acertadas escondidas":"")+".";
 }
+var fPool,fIdx;
+function renderFocus(){
+  const list=$("#qlist");list.innerHTML="";const n=fPool.length;
+  const c=qCard(fPool[fIdx],{num:fIdx+1});list.append(c);
+  $("#fCnt").textContent=(fIdx+1)+" de "+n;$("#fFill").style.width=((fIdx+1)/n*100)+"%";
+  $("#fPrev").disabled=fIdx<=0;$("#fNext").textContent=fIdx>=n-1?"Recomeçar":"Próxima";
+  if($("#optAuto").checked)setTimeout(()=>c._speak&&c._speak.click(),150);
+}
+$("#fPrev").onclick=()=>{if(fIdx>0){fIdx--;stopSpeak();renderFocus()}};
+$("#fNext").onclick=()=>{stopSpeak();fIdx=fIdx>=fPool.length-1?0:fIdx+1;if(fIdx===0)fPool=shuffle(fPool);renderFocus();$("#qlist").scrollIntoView({block:"start",behavior:"smooth"})};
+["#optFocus","#optHide","#optAuto"].forEach(id=>{const k="opt"+id;const b=$(id);b.checked=!!LS.get(k,false);b.onchange=()=>{LS.set(k,b.checked);if(id!=="#optAuto")showBank()}});
+document.addEventListener("keydown",e=>{
+  if($("#v-questoes").hidden||$("#focusNav").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target;if(t&&((t.tagName==="INPUT"&&t.type!=="checkbox")||t.tagName==="SELECT"||t.tagName==="TEXTAREA"))return;
+  const card=$("#qlist .q");if(!card)return;const k=e.key.toUpperCase();
+  const idx="ABCDE".indexOf(k)>=0?"ABCDE".indexOf(k):"12345".indexOf(k);
+  if(idx>=0&&k.length===1){const b=card.querySelectorAll(".alt")[idx];if(b&&!b.disabled){b.click();e.preventDefault()}}
+  else if((e.key==="ArrowRight"||e.key==="Enter")&&card._done){$("#fNext").click();e.preventDefault()}
+  else if(e.key==="ArrowLeft"){$("#fPrev").click();e.preventDefault()}
+  else if(k==="L"){card._speak&&card._speak.click();e.preventDefault()}
+});
 $("#banco").onclick=showBank;
 $("#area").addEventListener("change",showBank);
 showBank();
@@ -559,7 +849,7 @@ function bankSim(full){
   AREAS.forEach(([k])=>{const of=shuffle(pool.filter(q=>q.a===k));pick=pick.concat(want?of.slice(0,want[k]):of)});
   if(want&&pick.length<10)pick=pick.concat(shuffle(pool.filter(q=>!pick.includes(q))).slice(0,10-pick.length));
   $("#simResult").hidden=true;const list=$("#simList");list.innerHTML="";simCards=[];let num=0,last="";
-  pick.forEach(q=>{if(q.a!==last){list.append(el("h3",null,areaName(q.a)));last=q.a}const qq=Object.assign({},q);const c=qCard(qq,{exam:true,num:++num});c._q=qq;simCards.push(c);list.append(c)});
+  pick.forEach(q=>{if(q.a!==last){list.append(el("h3",null,areaName(q.a)));last=q.a}const qq=mixAlts(q);const c=qCard(qq,{exam:true,num:++num});c._q=qq;simCards.push(c);list.append(c)});
   $("#sstatus").textContent=simCards.length+" questões do banco"+". Bom simulado!";
   $("#simEnd").hidden=false;simStart=Date.now();simProgress();
   const lim=(full?240:60)*60e3;const tm=$("#simTimer");tm.hidden=false;
@@ -587,6 +877,7 @@ function record(q,ok){
   const s=stats[q.a]||(stats[q.a]={n:0,ok:0});s.n++;if(ok)s.ok++;
   if(!ok){erros=[{a:q.a,t:q.t,s:q.s,o:q.o,r:q.r,e:q.e,why:q.why||[]}].concat(erros.filter(x=>x.s!==q.s)).slice(0,40)}
   else erros=erros.filter(x=>x.s!==q.s);
+  if(ok)acertadas.add(qkey(q));LS.set("acertadas",[...acertadas].slice(-800));
   LS.set("stats",stats);LS.set("erros",erros);saveRemote();updKpis();
 }
 function saveRemote(){}
@@ -599,6 +890,38 @@ function renderStats(){
   const box=$("#erros");box.innerHTML="";
   if(!erros.length)box.append(el("p","empty","Nenhum erro registrado ainda."));
   erros.forEach((q,i)=>box.append(qCard(Object.assign({src:"Caderno de erros"},q),{num:i+1})));
+}
+
+/* ---------- Resumos ---------- */
+var rArea="";
+function renderResumos(){
+  const ch=$("#rchips");if(!ch.childElementCount){[["","Todas"]].concat(AREAS.map(a=>[a[0],a[1]])).forEach(([k,n])=>{const b=el("button",null,n);b.type="button";b.dataset.k=k;b.onclick=()=>{rArea=k;renderResumos()};ch.append(b)});$("#rbusca").oninput=()=>renderResumos()}
+  ch.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===rArea));
+  const term=$("#rbusca").value.trim().toLowerCase();
+  const g=$("#rgrid");g.innerHTML="";
+  const list=RESUMOS.filter(r=>(!rArea||r.a===rArea)&&(!term||(r.t+" "+r.p.join(" ")).toLowerCase().includes(term)));
+  if(!list.length){g.append(el("p","empty","Nada encontrado. Tente outra palavra."));return}
+  list.forEach(r=>{const c=el("article","rcard "+r.a);const h=el("header");const d=el("div");d.append(el("span","chip area",areaName(r.a)));const t=el("h3",null,r.t);t.style.marginTop="6px";d.append(t);h.append(d,speakBtn(()=>r.t+". "+r.p.join(" "),"Ouvir"));c.append(h);const u=el("ul");r.p.forEach(x=>u.append(el("li",null,x)));c.append(u);g.append(c)});
+}
+
+/* ---------- Tema ---------- */
+(()=>{const t=LS.get("theme",null);if(t)document.documentElement.dataset.theme=t;
+  $("#themeBtn").onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;const n=dark?"light":"dark";document.documentElement.dataset.theme=n;LS.set("theme",n)}})();
+
+/* ---------- Leitura em voz alta (questões e resumos) ---------- */
+function speakBtn(getText,label){const b=el("button","speak");b.type="button";const lab=label||"Ouvir";b.innerHTML=ICON_SPK+"<span></span>";b.lastChild.textContent=lab;b.setAttribute("aria-label",lab);
+  b.onclick=()=>{if(speakingBtn===b){stopSpeak();return}stopSpeak();if(typeof playing!=="undefined"&&playing)stopAll();speakingBtn=b;b.classList.add("on");b.lastChild.textContent="Parar";speakText(getText(),()=>{if(speakingBtn===b){b.classList.remove("on");b.lastChild.textContent=lab;speakingBtn=null}})};return b}
+function stopSpeak(){speakRun++;if(speakingBtn){speakingBtn.classList.remove("on");const l=speakingBtn.getAttribute("aria-label");speakingBtn.lastChild.textContent=l;speakingBtn=null}try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}}
+function speakText(text,done){
+  const run=++speakRun;const rate=+(LS.get("rate",1));
+  if(HOSTED&&tts&&"browser"!=="browser"){tts.speak({text:String(text).slice(0,1990),voice:"buttery",language:"pt-BR",rate}).then(()=>{if(run===speakRun)done()}).catch(()=>{if(run===speakRun)speakBrowser(text,run,done,rate)});return}
+  speakBrowser(text,run,done,rate);
+}
+function speakBrowser(text,run,done,rate){
+  if(!("speechSynthesis" in window)){toast("Este aparelho não tem leitura em voz alta");done();return}
+  loadVoices();const parts=chunks(String(text));let k=0;const v=voiceFor(1);
+  const next=()=>{if(run!==speakRun)return;if(k>=parts.length){done();return}const u=new SpeechSynthesisUtterance(parts[k++]);u.lang="pt-BR";u.rate=rate;if(v)u.voice=v;u.onend=next;u.onerror=e=>{if(run===speakRun&&e.error!=="interrupted"&&e.error!=="canceled")done()};speechSynthesis.speak(u)};
+  next();
 }
 
 /* ---------- Podcast ---------- */
@@ -668,7 +991,66 @@ const EPISODES=[
 {h:1,text:"Terceira idade: arquivo permanente. São documentos de valor histórico, probatório e informativo, que devem ser preservados para sempre."},
 {h:2,text:"E quem define quanto tempo cada documento fica em cada fase é a tabela de temporalidade. Outro conceito que cai é o princípio da proveniência: não misturar documentos de origens diferentes."},
 {h:1,text:"Questão rápida: um processo encerrado que aguarda o prazo de eliminação está em qual arquivo? No intermediário!"},
-{h:2,text:"Resumo: corrente, intermediário e permanente, tabela de temporalidade e proveniência. Até o próximo episódio!"}]}
+{h:2,text:"Resumo: corrente, intermediário e permanente, tabela de temporalidade e proveniência. Até o próximo episódio!"}]},
+{title:"Licitações: dispensa, inexigibilidade e pregão",lines:[
+{h:1,text:"Olá! Hoje vamos fechar Licitações com a Lei catorze mil cento e trinta e três, de dois mil e vinte e um, que cai muito para Agente Administrativo."},
+{h:2,text:"E a confusão número um da banca é dispensa contra inexigibilidade. Parece igual, mas não é."},
+{h:1,text:"Na inexigibilidade, a competição é impossível. Não tem como comparar. Exemplos: fornecedor exclusivo, artista consagrado pela crítica ou pelo público, e serviço técnico especializado com profissional de notória especialização."},
+{h:2,text:"Já na dispensa, a competição seria possível, mas a lei deixa a Administração não licitar. Exemplos: compras de pequeno valor e situações de emergência ou calamidade."},
+{h:1,text:"Macete: inexigível é quando é impossível competir. Dispensável é quando dá para competir, mas a lei libera."},
+{h:2,text:"Agora as modalidades: pregão, concorrência, concurso, leilão e diálogo competitivo. Tomada de preços e convite morreram com a lei antiga."},
+{h:1,text:"Pregão é para bens e serviços comuns, julgado por menor preço ou maior desconto. Leilão é para vender bens, e ganha quem dá o maior lance. Concurso escolhe trabalho técnico, científico ou artístico, com prêmio."},
+{h:2,text:"Questão rápida: a Prefeitura quer contratar um cantor famoso para o aniversário da cidade. Dispensa ou inexigibilidade? Inexigibilidade, porque não dá para comparar artistas consagrados."},
+{h:1,text:"Resumo: inexigível é impossível competir, dispensa é a lei liberando, e as cinco modalidades são pregão, concorrência, concurso, leilão e diálogo competitivo. Até a próxima!"}]},
+{title:"Orçamento público: PPA, LDO e LOA",lines:[
+{h:1,text:"Oi, pessoal! Episódio de orçamento público, um tema que assusta, mas é bem lógico."},
+{h:2,text:"São três leis, e todas são de iniciativa do Poder Executivo: o Plano Plurianual, a Lei de Diretrizes Orçamentárias e a Lei Orçamentária Anual."},
+{h:1,text:"O PPA é o planejamento de médio prazo: quatro anos. Ele traz as diretrizes, os objetivos e as metas da Administração."},
+{h:2,text:"A LDO faz a ponte. Ela traz as metas e prioridades do ano e orienta como a LOA vai ser elaborada."},
+{h:1,text:"E a LOA é o orçamento propriamente dito: estima as receitas e fixa as despesas de um ano."},
+{h:2,text:"Dois princípios que caem muito: universalidade, que manda colocar todas as receitas e despesas no orçamento, e exclusividade, que proíbe colocar na LOA assunto estranho a receita e despesa."},
+{h:1,text:"E os estágios da despesa, pela Lei quatro mil trezentos e vinte: empenho, liquidação e pagamento, nessa ordem. Nenhuma despesa pode ser feita sem empenho prévio."},
+{h:2,text:"Questão rápida: qual lei orienta a elaboração da LOA? A LDO!"},
+{h:1,text:"Resumo: PPA quatro anos, LDO metas e prioridades, LOA receitas e despesas do ano, e despesa é empenho, liquidação e pagamento. Até logo!"}]},
+{title:"Remédios constitucionais",lines:[
+{h:1,text:"Olá! Hoje é dia de Constituição: os remédios constitucionais do artigo quinto."},
+{h:2,text:"São as ações que protegem os direitos fundamentais. A banca descreve uma situação e pergunta qual remédio usar."},
+{h:1,text:"Habeas corpus protege a liberdade de locomoção, o direito de ir e vir. Pode ser impetrado por qualquer pessoa, sem advogado."},
+{h:2,text:"Habeas data serve para conhecer ou corrigir informações sobre a própria pessoa em bancos de dados do governo ou de caráter público."},
+{h:1,text:"Mandado de injunção é para quando falta uma norma regulamentadora e, por isso, o cidadão não consegue exercer um direito previsto na Constituição."},
+{h:2,text:"Mandado de segurança protege direito líquido e certo que não seja amparado por habeas corpus ou habeas data. É o remédio residual."},
+{h:1,text:"E a ação popular pode ser proposta por qualquer cidadão para anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural."},
+{h:2,text:"Questão rápida: o cidadão quer corrigir um dado errado sobre ele no cadastro de um órgão público. Qual remédio? Habeas data!"},
+{h:1,text:"Resumo: corpo é habeas corpus, dados é habeas data, falta de norma é injunção, direito líquido e certo é segurança e patrimônio público é ação popular. Até a próxima!"}]},
+{title:"Atalhos do Word e do Excel",lines:[
+{h:1,text:"Oi! Episódio de Informática, focado no que a banca mais cobra: atalhos do Word em português e fórmulas do Excel."},
+{h:2,text:"A pegadinha clássica é que o Word em português tem atalhos diferentes do Windows. Então presta atenção."},
+{h:1,text:"No Word em português: Control N é negrito, Control I é itálico e Control S é sublinhado. Pensa em N de negrito, I de itálico e S de sublinhado."},
+{h:2,text:"E aí vem a confusão: para salvar é Control B, para abrir é Control A, para novo documento é Control O e para selecionar tudo é Control T."},
+{h:1,text:"Alinhamento: Control E centraliza, Control J justifica, Control G alinha à direita e Control Q alinha à esquerda."},
+{h:2,text:"No Excel, toda fórmula começa com sinal de igual. SOMA soma, MÉDIA tira a média, MÁXIMO e MÍNIMO acham o maior e o menor valor."},
+{h:1,text:"CONT ponto SE conta as células que atendem a um critério, SOMASE soma com critério, PROCV procura um valor na primeira coluna e devolve outro da mesma linha, e SE faz um teste lógico."},
+{h:2,text:"E o cifrão trava a referência. Se a fórmula tem dólar A dólar um e você copia para baixo, essa parte não muda."},
+{h:1,text:"Questão rápida: no Word em português, qual atalho salva o documento? Control B!"},
+{h:2,text:"Resumo: N I S para negrito, itálico e sublinhado, B salva, T seleciona tudo, e no Excel o cifrão trava a referência. Bons estudos!"}]},
+{title:"LGPD no serviço público",lines:[
+{h:1,text:"Olá! Hoje o tema é a Lei Geral de Proteção de Dados, a LGPD, Lei treze mil setecentos e nove, de dois mil e dezoito."},
+{h:2,text:"Primeiro os personagens: titular é a pessoa a quem os dados se referem. Controlador decide sobre o tratamento. Operador trata os dados em nome do controlador. E encarregado é o canal de comunicação com os titulares e com a ANPD."},
+{h:1,text:"Dado pessoal é qualquer informação que identifica ou pode identificar uma pessoa, como nome, CPF e endereço."},
+{h:2,text:"E dado sensível é uma categoria especial: origem racial ou étnica, religião, opinião política, filiação sindical, saúde, vida sexual, dado genético ou biométrico."},
+{h:1,text:"No poder público, o tratamento de dados deve atender à finalidade pública, na persecução do interesse público, para executar as competências legais do órgão."},
+{h:2,text:"E o órgão público precisa indicar um encarregado e informar com clareza quando e para que trata dados pessoais, de preferência no próprio site."},
+{h:1,text:"Questão rápida: o número de telefone é dado sensível? Não! É dado pessoal comum. Sensível é, por exemplo, um dado de saúde."},
+{h:2,text:"Resumo: titular, controlador, operador e encarregado; dado sensível tem lista fechada; e o poder público trata dados para cumprir sua finalidade pública. Até a próxima!"}]},
+{title:"Probabilidade e porcentagem sem medo",lines:[
+{h:1,text:"Oi, pessoal! Raciocínio Lógico hoje, com dois temas que quase sempre aparecem: probabilidade e porcentagem."},
+{h:2,text:"Probabilidade é simples: casos favoráveis divididos pelos casos possíveis. Se tenho dez bolas e três são vermelhas, a chance de tirar vermelha é três em dez, ou trinta por cento."},
+{h:1,text:"Quando os eventos são independentes e você quer que aconteça um E o outro, multiplica. Três caras seguidas numa moeda: meio vezes meio vezes meio, um oitavo."},
+{h:2,text:"Quando é um OU o outro, e eles não podem acontecer juntos, soma. Tirar dois ou cinco num dado: um sexto mais um sexto, dois sextos, ou um terço."},
+{h:1,text:"Agora porcentagem. Desconto de doze por cento é pagar oitenta e oito por cento. Então multiplica o preço por zero vírgula oitenta e oito."},
+{h:2,text:"E a pegadinha mais famosa: aumento de vinte por cento seguido de desconto de vinte por cento não volta ao preço original. Um vírgula dois vezes zero vírgula oito dá zero vírgula noventa e seis. Ou seja, quatro por cento a menos."},
+{h:1,text:"Questão rápida: algo custava cem reais, subiu dez por cento e depois caiu dez por cento. Quanto custa agora? Noventa e nove reais!"},
+{h:2,text:"Resumo: favoráveis sobre possíveis, E multiplica, OU soma, e aumentos e descontos seguidos se multiplicam. Até a próxima!"}]}
 ];
 let ep=EPISODES[0],epIdx=0,cur=0,playing=false,runId=0,engine=null;
 const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
@@ -693,21 +1075,34 @@ function stopAll(){runId++;playing=false;try{if(window.speechSynthesis&&(speechS
 
 /* Voz do aparelho (Web Speech API) */
 let bVoices=[],keepAlive=null;
+function vScore(v){const n=v.name;let s=0;if(/^pt[-_]?BR/i.test(v.lang))s+=10;if(/Natural|Neural|Online|Premium|Enhanced|Aprimorad/i.test(n))s+=8;if(/Google/i.test(n))s+=5;if(/Microsoft/i.test(n))s+=2;if(/Francisca|Thalita|Antonio|Luciana|Felipe|Fernanda|Camila|Vitoria|Donato|Brenda|Leila|Elza|Manuela|Giovanna/i.test(n))s+=2;if(v.localService===false)s+=1;return s}
+const FEM=/Francisca|Thalita|Luciana|Fernanda|Camila|Vit[oó]ria|Brenda|Leila|Elza|Manuela|Giovanna|Maria|Yara|Raquel|Joana|Helo[ií]sa|Leticia|female|feminina/i;
 function loadVoices(){try{const all=speechSynthesis.getVoices();const pt=all.filter(v=>/^pt[-_]?BR/i.test(v.lang));const ptAny=pt.length?pt:all.filter(v=>/^pt/i.test(v.lang));
-  const pref=/(Google|Luciana|Francisca|Thalita|Felipe|Antonio|Daniel|Maria|Natural|Online)/i;bVoices=ptAny.slice().sort((a,b)=>(pref.test(b.name)?1:0)-(pref.test(a.name)?1:0))}catch(e){bVoices=[]}}
+  bVoices=ptAny.slice().sort((a,b)=>vScore(b)-vScore(a))}catch(e){bVoices=[]}fillVoiceSel()}
+function vLabel(v){return v.name.replace(/^Microsoft\s+/,"").replace(/\s*-\s*Portuguese \(Brazil\)/i,"").replace(/\s*\(.*?\)\s*/g," ").trim()+(vScore(v)>=18?" ★":"")}
+function fillVoiceSel(){const A=$("#vA"),B=$("#vB");if(!A)return;const key=bVoices.map(v=>v.voiceURI).join("|");if(A._key===key)return;A._key=key;
+  [A,B].forEach(s=>{s.innerHTML="";const o=el("option",null,"Automática (melhor disponível)");o.value="";s.append(o);bVoices.forEach(v=>{const x=el("option",null,vLabel(v));x.value=v.voiceURI;s.append(x)})});
+  A.value=LS.get("vA","");B.value=LS.get("vB","");if(A.selectedIndex<0)A.value="";if(B.selectedIndex<0)B.value="";
+  const best=bVoices[0];const tip=$("#vtip");
+  if(!bVoices.length)tip.innerHTML="Nenhuma voz em português foi encontrada neste aparelho. No Android, instale em <b>Configurações › Acessibilidade › Saída de texto para voz › Google</b> e baixe <b>Português (Brasil)</b>.";
+  else if(vScore(best)>=18)tip.innerHTML="Usando vozes naturais do aparelho. As marcadas com ★ soam mais humanas.";
+  else tip.innerHTML="Dica: para vozes bem mais naturais, abra no <b>Microsoft Edge</b> (vozes Francisca e Antonio, “Online Natural”) ou no <b>Chrome</b> (voz Google português do Brasil). No Android, use o mecanismo de voz do Google com a voz pt-BR baixada.";}
+function voiceFor(h){const pick=LS.get(h===2?"vB":"vA","");let v=pick&&bVoices.find(x=>x.voiceURI===pick);if(v)return v;
+  if(h===2){const otherPick=LS.get("vA","");const f=bVoices.find(x=>FEM.test(x.name)&&x.voiceURI!==otherPick);return f||bVoices.find(x=>x.voiceURI!==((voiceFor(1)||{}).voiceURI))||bVoices[0]}
+  const m=bVoices.find(x=>!FEM.test(x.name)&&vScore(x)>=vScore(bVoices[0])-3);return m||bVoices[0]}
 if("speechSynthesis" in window){loadVoices();try{speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
 function chunks(t){const parts=t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t];const out=[];let b="";parts.forEach(p=>{if((b+p).length>180&&b){out.push(b);b=p}else b+=p});if(b.trim())out.push(b);return out}
 function playBrowser(from){
   if(!("speechSynthesis" in window)){playing=false;updUI();pstat("Este aparelho não tem leitura em voz alta. Tente abrir no Chrome.",true);return}
   const synth=speechSynthesis;const run=runId;engine="browser";
   const rate=+$("#pvel").value;let i=from,parts=chunks(ep.lines[i].text),k=0,started=false;
-  $("#peng").textContent="Voz do aparelho"+(bVoices[0]?" ("+bVoices[0].name.replace(/\s*\(.*\)/,"")+")":"");
+  const vR=voiceFor(1),vBia=voiceFor(2);$("#peng").textContent="Voz do aparelho"+(vR?" ("+vLabel(vR).replace(" ★","")+(vBia&&vBia!==vR?" e "+vLabel(vBia).replace(" ★",""):"")+")":"");
   const say=()=>{
     if(run!==runId)return;
     if(k>=parts.length){i++;if(i>=ep.lines.length){finish();return}cur=i;updUI();parts=chunks(ep.lines[i].text);k=0}
     const u=new SpeechSynthesisUtterance(parts[k++]);u.lang="pt-BR";u.rate=rate;
-    const v=ep.lines[i].h===2?(bVoices[1]||bVoices[0]):bVoices[0];if(v)u.voice=v;
-    u.pitch=(ep.lines[i].h===2&&!bVoices[1])?1.25:1;
+    const v=voiceFor(ep.lines[i].h);if(v)u.voice=v;
+    u.pitch=(ep.lines[i].h===2&&(!vBia||vBia===vR))?1.2:1;
     u.onstart=()=>{started=true;pstat("")};
     u.onend=say;
     u.onerror=e=>{if(run!==runId||e.error==="interrupted"||e.error==="canceled")return;playing=false;updUI();pstat(e.error==="not-allowed"?"O navegador bloqueou o som. Toque no play de novo.":"A voz do aparelho falhou ("+e.error+"). Toque em Testar o som para conferir.",true)};
@@ -724,12 +1119,15 @@ function playFrom(i){
 }
 $("#pplay").onclick=()=>{if(playing){stopAll();pstat("Pausado. Toque no play para continuar desta fala.")}else playFrom(cur)};
 $("#ptest").onclick=()=>{stopAll();  if(!("speechSynthesis" in window)){pstat("Este navegador não tem leitura em voz alta.",true);return}
-  loadVoices();const u=new SpeechSynthesisUtterance("Teste de áudio. Se você está ouvindo, o podcast vai funcionar.");u.lang="pt-BR";if(bVoices[0])u.voice=bVoices[0];let ok=false;u.onstart=()=>{ok=true;pstat("Som funcionando"+(bVoices[0]?" com a voz "+bVoices[0].name:"")+".")};u.onerror=e=>pstat("O aparelho não conseguiu falar ("+e.error+").",true);speechSynthesis.speak(u);
+  loadVoices();const u=new SpeechSynthesisUtterance("Teste de áudio. Se você está ouvindo, o podcast vai funcionar.");u.lang="pt-BR";const tv=voiceFor(1);if(tv)u.voice=tv;u.rate=+$("#pvel").value;let ok=false;u.onstart=()=>{ok=true;pstat("Som funcionando"+(tv?" com a voz "+vLabel(tv).replace(" ★",""):"")+".")};u.onerror=e=>pstat("O aparelho não conseguiu falar ("+e.error+").",true);speechSynthesis.speak(u);
   setTimeout(()=>{if(!ok)pstat(IOS?"Sem som? No iPhone, aumente o volume com os botões laterais, desligue o modo silencioso e confira em Ajustes › Acessibilidade › Conteúdo Falado › Vozes se há voz em Português (Brasil).":"Sem som? Confira o volume e se há voz em português instalada.",true)},2500)};
 $("#pstop").onclick=()=>{stopAll();cur=0;updUI();pstat("")};
 $("#pprev").onclick=()=>{const was=playing;cur=Math.max(0,cur-1);if(was)playFrom(cur);else updUI()};
 $("#pnext").onclick=()=>{const was=playing;cur=Math.min(ep.lines.length-1,cur+1);if(was)playFrom(cur);else updUI()};
 $("#pvel").onchange=()=>{if(playing)playFrom(cur)};
+["#vA","#vB"].forEach(id=>{$(id).onchange=()=>{LS.set(id.slice(1),$(id).value);if(playing)playFrom(cur);else{stopAll();const v=voiceFor(id==="#vB"?2:1);if(v&&"speechSynthesis" in window){const u=new SpeechSynthesisUtterance(id==="#vB"?"Oi, eu sou a Bia.":"Oi, eu sou o Rafa.");u.lang="pt-BR";u.voice=v;u.rate=+$("#pvel").value;speechSynthesis.speak(u)}}}});
+$("#pvel").addEventListener("change",()=>LS.set("rate",+$("#pvel").value));
+$("#pvel").value=String(LS.get("rate",1));if($("#pvel").selectedIndex<0)$("#pvel").value="1";
 EPISODES.forEach(e=>e.builtin=true);
 (()=>{const saved=LS.get("eps",[]);if(Array.isArray(saved))saved.filter(e=>e&&Array.isArray(e.lines)&&e.lines.length).slice(0,6).reverse().forEach(e=>EPISODES.splice(0,0,e));ep=EPISODES[0]})();
 renderEpList();renderEp();
