@@ -434,7 +434,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
     <h2>Resumos para revisar</h2>
     <p class="lede">Os pontos que mais caem em cada área, em poucas linhas. Toque em “Ouvir” para escutar o resumo enquanto faz outra coisa.</p>
     <div class="chips" id="rchips" style="margin-top:14px"></div>
-    <div class="row" style="margin-top:12px"><div class="field"><label for="rbusca">Buscar nos resumos</label><input type="text" id="rbusca" class="searchbox" placeholder="Ex.: crase, PROCV, LIMPE, empenho"></div></div>
+    <div class="row" style="margin-top:12px"><div class="field"><label for="rbusca">Buscar nos resumos</label><input type="text" id="rbusca" class="searchbox" placeholder="Ex.: vírgula, PROCV, LIMPE, empenho"></div></div>
   </div>
   <div class="rgrid" id="rgrid"></div>
 </section>
@@ -718,7 +718,6 @@ const VIEWS=["questoes","simulado","podcast","resumos","desempenho"];
 function show(v){if(!VIEWS.includes(v))v="questoes";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;$("#t-"+x).setAttribute("aria-selected",x===v)});if(v==="desempenho")renderStats();if(v==="resumos")renderResumos();try{if(v!=="podcast"&&playing)stopAll()}catch(e){}stopSpeak();scrollTo({top:0})}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
 
 /* ---------- Seletores ---------- */
 function fillArea(sel){const v=sel.value;sel.innerHTML="";AREAS.forEach(([k,n])=>{const c=SEED.filter(q=>q.a===k&&(q.c==="*"||q.c===cargo)).length;const o=el("option",null,n+" ("+c+" questões)");o.value=k;sel.append(o)});if(v)sel.value=v}
@@ -733,7 +732,7 @@ $("#simFull").textContent="Simulado com todo o banco";
 
 /* ---------- Renderização de questão ---------- */
 
-const LOCK=/\b(Em|em|alternativa|letra|Alternativas?) [A-E]\b|\b[A-E] (e|ou) [A-E]\b|\b[A-E],? (está|estão)\b|\(alternativa [A-E]\)/;
+const LOCK=/\b(Em|em|alternativa|letra|Alternativas?) [A-E]\b|\b[A-E] (e|ou) [A-E]\b|\b[A-E],? (está|estão)(?![a-zà-ú])|\(alternativa [A-E]\)/;
 function mixAlts(q){q=Object.assign({},q);if(LOCK.test(q.e||"")||q.o.some(o=>/anteriores|alternativas/i.test(o)))return q;const idx=shuffle([0,1,2,3,4]);const why=q.why||[];q.o=idx.map(i=>q.o[i]);if(why.length)q.why=idx.map(i=>why[i]);q.r=idx.indexOf(q.r);return q}
 const LET="ABCDE";
 var speakRun=0,speakingBtn=null;
@@ -1131,6 +1130,8 @@ $("#pvel").value=String(LS.get("rate",1));if($("#pvel").selectedIndex<0)$("#pvel
 EPISODES.forEach(e=>e.builtin=true);
 (()=>{const saved=LS.get("eps",[]);if(Array.isArray(saved))saved.filter(e=>e&&Array.isArray(e.lines)&&e.lines.length).slice(0,6).reverse().forEach(e=>EPISODES.splice(0,0,e));ep=EPISODES[0]})();
 renderEpList();renderEp();
+/* só aqui: as abas usam constantes declaradas ao longo do script */
+show(location.hash.slice(1));
 
 </script>
 
