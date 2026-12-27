@@ -22,3 +22,7 @@ Agente Administrativo, Fiscal e Fiscal de Obras e Posturas. O cargo é escolhido
 ## Resumo do edital
 
 Veja [docs/edital.md](docs/edital.md).
+
+## Créditos
+
+Criado por **Lian Evangelista**, com a ajuda do [Claude](https://claude.com), a IA da Anthropic, na verificação de bugs e nos testes.
